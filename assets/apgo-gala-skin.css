@@ -28,6 +28,9 @@ body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page {
   --gala-wine-deep: #4f0614;
   --gala-wine-hi: #8c0925;
   --gala-sans: 'Poppins', sans-serif;
+  /* Every heading, price and number the clearance and ticket files set in
+     the condensed display face (Anton) takes the shop's Poppins instead. */
+  --crate-display: var(--gala-sans);
 
   --ticket-paper: var(--gala-ground);
   --ticket-white: var(--gala-panel);
