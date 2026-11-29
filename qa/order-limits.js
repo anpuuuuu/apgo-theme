@@ -42,7 +42,11 @@ async function run() {
     }
   }
   const code = ['snippets', 'sections', 'layout', 'blocks'].flatMap((dir) =>
+    // dir comes only from the literal theme-directory list; f is a local readdir entry, never request data.
+    // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal
     fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.liquid')).map((f) => path.join(dir, f)));
+  // Every path comes from the repository walk above. This developer-run CLI has no external caller.
+  // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal
   const named = code.filter((f) => /pocket-friendly-deals|15468443173018|15468456673434/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
   results.push({ ok: named.length === 0, detail: named.length ? '代码里还写死了商品：' + named.join('、') : '代码里没有写死的限购商品' });
   return results;
