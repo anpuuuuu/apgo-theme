@@ -14,7 +14,9 @@
 
 body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page {
   --gala-ground: #001028;
-  --gala-panel: #0f1a3d;
+  /* Cards and offer bars sit on the same deep navy as the page (the
+     banner's blue); the gold hairline is what separates them. */
+  --gala-panel: #001028;
   --gala-well: #050b1d;
   --gala-raised: #16244f;
   --gala-line: rgba(217, 180, 106, 0.3);
