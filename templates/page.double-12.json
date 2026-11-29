@@ -1,0 +1,262 @@
+{
+  "sections": {
+    "tape_top": {
+      "type": "apgo-clearance-tape",
+      "settings": {
+        "text": "5-in-1 Mega Celebration · 4th Anniversary · Birthday Special · 12.12 Mega Sale · Christmas Special",
+        "tilt": "left"
+      }
+    },
+    "hero": {
+      "type": "apgo-event-banner",
+      "name": "APGO Event Banner",
+      "settings": {
+        "image": "shopify://shop_images/main_banner_1920_x_1080.jpg",
+        "image_alt": "APGO Malaysia 5-in-1 Mega Celebration: 4th Anniversary, Birthday Special, 12.12 Mega Sale, Christmas Special",
+        "link": "#deals",
+        "image_alt_sg": "",
+        "link_sg": "",
+        "desktop_width_percent": 67,
+        "frame_style": "ticket",
+        "split_left_link": "",
+        "split_left_label": "",
+        "split_left_icon": "car",
+        "split_right_link": "",
+        "split_right_label": "",
+        "split_right_icon": "home",
+        "split_left_link_sg": "",
+        "split_right_link_sg": "",
+        "show_split_buttons": false,
+        "split_button_kicker": "Shop",
+        "color_scheme": "",
+        "autoplay": true,
+        "interval": 5
+      }
+    },
+    "intro": {
+      "type": "apgo-clearance-intro",
+      "blocks": {
+        "tag_shipping": {
+          "type": "tag",
+          "settings": {
+            "icon": "truck",
+            "text": "Free shipping",
+            "text_sg": ""
+          }
+        },
+        "tag_gifts": {
+          "type": "tag",
+          "settings": {
+            "icon": "gift",
+            "text": "Free gifts",
+            "text_sg": ""
+          }
+        },
+        "tag_return": {
+          "type": "tag",
+          "settings": {
+            "icon": "shield",
+            "text": "No results? Return it!",
+            "text_sg": ""
+          }
+        }
+      },
+      "block_order": [
+        "tag_shipping",
+        "tag_gifts",
+        "tag_return"
+      ],
+      "settings": {
+        "eyebrow": "APGO Malaysia · 12.12",
+        "heading": "Five celebrations.",
+        "heading_accent": "|One massive sale.",
+        "alignment": "center",
+        "text": "Our 4th anniversary, birthday, 12.12 and Christmas, all in one sale. Stock up on car care and household favourites while stocks last.",
+        "offer": "",
+        "offer_sg": "",
+        "button_label": "",
+        "button_link": "",
+        "countdown_end_at": "",
+        "countdown_label": "",
+        "stamp": "",
+        "sign": ""
+      }
+    },
+    "deals": {
+      "type": "apgo-event-collection-grid",
+      "blocks": {
+        "deal_anniversary": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "4th Anniversary Boss Bundle",
+            "message": "Four years of APGO Malaysia. Our once-a-year boss bundle is back.",
+            "anchor_id": "anniversary",
+            "banner": "shopify://shop_images/MY_Boss_Coating_Last_3_days.jpg",
+            "product": "apgo-atomic-titanium-crystal-car-nano-coating-premium",
+            "variant_id": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "add_buy",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts",
+            "show_counter": false,
+            "counter_milestone_total": "500",
+            "counter_release_total": "88",
+            "counter_manual_deduction": "0",
+            "counter_flow_baseline": "0"
+          }
+        },
+        "deal_birthday_aurora": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "Aurora Birthday Bundle",
+            "message": "Birthday treats on our premium coatings.",
+            "anchor_id": "birthday",
+            "banner": "shopify://shop_images/MY_Aurora_Last_3_days.jpg",
+            "product": "apgo-aurora-car-nano-coating-premium",
+            "variant_id": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "add_buy",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts",
+            "show_counter": false,
+            "counter_milestone_total": "500",
+            "counter_release_total": "88",
+            "counter_manual_deduction": "0",
+            "counter_flow_baseline": "0"
+          }
+        },
+        "deal_birthday_glaze": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "Coloured Glaze Birthday Bundle",
+            "message": "Birthday treats on our premium coatings.",
+            "anchor_id": "",
+            "banner": "shopify://shop_images/MY_ACG_Last_3_days.jpg",
+            "product": "atomic-coloured-glaze",
+            "variant_id": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "add_buy",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts",
+            "show_counter": false,
+            "counter_milestone_total": "500",
+            "counter_release_total": "88",
+            "counter_manual_deduction": "0",
+            "counter_flow_baseline": "0"
+          }
+        },
+        "row_mega": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "12.12 Mega Deals",
+            "message": "Everyday car care favourites at 12.12 prices. While stocks last.",
+            "sub_label": "",
+            "anchor_id": "mega-sale",
+            "badge_text": "12.12 Deal",
+            "badge_texts": "",
+            "banner": "shopify://shop_images/MY_Mega_Deals_Last_3_days.jpg",
+            "products": [
+              "apgo-atomic-car-nano-coating-standard",
+              "apgo-atomic-crystal-car-nano-coating",
+              "apgo-atomic-sealing-car-nano-coating",
+              "apgo-car-interior-eco-friendly-coating",
+              "apgo-car-windshield-oil-film-remover-perfect-glass-restorer",
+              "apgo-car-headlight-repair-polish-cream",
+              "apgo-pro-car-wash-towel-l-160cm-x-60cm",
+              "apgo-car-wash-foam-pressure-sprayer-version-2"
+            ],
+            "variant_ids": "",
+            "hide_compare_at": false,
+            "show_promo_limit": false,
+            "show_scroll_cue": true,
+            "view_all_link": ""
+          }
+        },
+        "row_christmas": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "Christmas Special",
+            "message": "Gift-ready picks for a sparkling home.",
+            "sub_label": "",
+            "anchor_id": "christmas",
+            "badge_text": "",
+            "badge_texts": "",
+            "banner": "shopify://shop_images/MY_Detergent_Last_3_days.jpg",
+            "products": [
+              "apgo-laundry-detergent-oceans海洋晨曦-copy",
+              "apgo-kitchen-cleaner",
+              "apgo-floor-cleaner-made-in-taiwan",
+              "apgo-white-shoe-cleaner-made-in-taiwan",
+              "apgo-water-spot-remover",
+              "apgo-kitchen-cleaner-refill-bag"
+            ],
+            "variant_ids": "",
+            "hide_compare_at": false,
+            "show_promo_limit": false,
+            "show_scroll_cue": true,
+            "view_all_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "deal_anniversary",
+        "deal_birthday_aurora",
+        "deal_birthday_glaze",
+        "row_mega",
+        "row_christmas"
+      ],
+      "name": "Event Collection Grid",
+      "settings": {
+        "anchor_id": "deals",
+        "coupon_label": "12.12 Coupon",
+        "show_countdown": false,
+        "countdown_label": "",
+        "countdown_end_at": "",
+        "heading": "",
+        "celebration_message": "",
+        "show_festive_lockup": false,
+        "anniversary_badge": "",
+        "overlap_enabled": false,
+        "overlap_offset": 16,
+        "panel_radius": 16,
+        "color_scheme": "scheme-3",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "tape_bottom": {
+      "type": "apgo-clearance-tape",
+      "settings": {
+        "text": "While stocks last · 12.12 Mega Sale · Free shipping · Merry Christmas",
+        "tilt": "right"
+      }
+    }
+  },
+  "order": [
+    "tape_top",
+    "hero",
+    "intro",
+    "deals",
+    "tape_bottom"
+  ]
+}
