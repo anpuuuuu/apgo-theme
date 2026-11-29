@@ -90,8 +90,11 @@
     {{ 'apgo-clearance-page.css' | asset_url | stylesheet_tag }}
     {%- if apgo_skin == 'ticket' -%}
       {{ 'apgo-ticket-skin.css' | asset_url | stylesheet_tag }}
-      {%- comment -%} Graphite Grey recolour of the ticket skin; drop this line for Red Ticket. {%- endcomment -%}
-      {{ 'apgo-graphite-skin.css' | asset_url | stylesheet_tag }}
+      {%- if template.suffix == 'double-12' -%}
+        {{ 'apgo-double12-skin.css' | asset_url | stylesheet_tag }}
+      {%- else -%}
+        {{ 'apgo-graphite-skin.css' | asset_url | stylesheet_tag }}
+      {%- endif -%}
     {%- endif -%}
     <script src="{{ 'apgo-clearance-page.js' | asset_url }}" defer></script>
   {%- endif %}
@@ -370,6 +373,9 @@
       # The 11.11 page keeps the clearance class (its layout, apgo-event-cart.js)
       # and adds apgo-ticket-page, which apgo-ticket-skin.css restyles.
       assign apgo_body_page_class = ' apgo-clearance-sale-page apgo-ticket-page'
+      if template.suffix == 'double-12'
+        assign apgo_body_page_class = apgo_body_page_class | append: ' apgo-double12-page'
+      endif
     endif
 
     # Carbon-weave page ground (assets/apgo-site-texture.css): All Products only.
