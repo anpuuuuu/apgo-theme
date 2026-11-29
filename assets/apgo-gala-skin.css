@@ -51,8 +51,42 @@ body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page {
   --crate-cta-ink: var(--gala-ground);
 }
 
+/* Ground: the banner navy with four faint gold fireworks, alternating
+   left and right down the page, a field of small gold sparkles and a wine
+   glow at the foot (assets/apgo-gala-firework.svg, apgo-gala-sparkle.svg).
+   Cards and banners keep solid fills, so the pattern only shows between
+   them. */
 .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page #MainContent {
-  background: var(--gala-ground);
+  background-color: var(--gala-ground);
+  background-image:
+    url('apgo-gala-firework.svg'),
+    url('apgo-gala-firework.svg'),
+    url('apgo-gala-firework.svg'),
+    url('apgo-gala-firework.svg'),
+    url('apgo-gala-sparkle.svg'),
+    radial-gradient(ellipse 80% 22% at 50% 100%, rgba(140, 9, 37, 0.4) 0%, rgba(140, 9, 37, 0) 70%);
+  background-position:
+    left -180px top 16%,
+    right -170px top 42%,
+    left -170px top 68%,
+    right -160px top 92%,
+    0 0,
+    0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  background-size: 360px 360px, 320px 320px, 340px 340px, 320px 320px, 300px 400px, 100% 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page #MainContent {
+    background-position:
+      left -260px top 16%,
+      right -280px top 42%,
+      left -240px top 68%,
+      right -260px top 92%,
+      0 0,
+      0 0;
+    background-size: 620px 620px, 560px 560px, 600px 600px, 540px 540px, 420px 560px, 100% 100%;
+  }
 }
 
 /* ── Ribbon: wine band, gold letters ───────────────────────────────── */
