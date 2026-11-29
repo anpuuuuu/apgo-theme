@@ -28,3 +28,16 @@ Annotations use exact rule IDs immediately at the reviewed lines. They do not ex
 PR and main Semgrep jobs now both scan the full tree. The previous PR-only baseline hid old findings until the main push; that inconsistency is removed. Gitleaks retains its existing history-range behavior.
 
 References: [HTML messaging target origins](https://html.spec.whatwg.org/dev/web-messaging.html), [Semgrep inline finding annotations](https://semgrep.dev/docs/ignoring-files-folders-code#ignore-code-through-nosemgrep).
+
+## Update on 2026-11-29: four additional QA findings
+
+PR #16 incorporates main `68e3981d61183db51ac29e065d5ef5e90dd654f6`. The [latest main scan 45163894069](https://github.com/anpuuuuu/apgo-theme/actions/runs/45163894069) reports the original sixteen findings plus four in `qa/order-limits.js`, added on 2026-11-23. The original line numbers below refer to that main scan.
+
+| # | Original location | Rule | Assessment and action |
+|---|---|---|---|
+| 17 | `qa/order-limits.js:45` (first result) | path-join-resolve-traversal | `path.join(ROOT, dir)` reads one of the four literal directories (`snippets`, `sections`, `layout`, `blocks`). `run()` accepts no arguments, and no URL, request or environment value supplies `dir`. False positive; annotate the exact line. |
+| 18 | `qa/order-limits.js:45` (second result) | path-join-resolve-traversal | `dir` in `path.join(dir, f)` has the same fixed-list provenance. False positive; the same line-specific annotation covers it. |
+| 19 | `qa/order-limits.js:45` (third result) | path-join-resolve-traversal | `f` in the same join is a single filename returned by the local directory listing, filtered to `.liquid`. It is not a customer-supplied path. False positive; the same annotation covers it. |
+| 20 | `qa/order-limits.js:46` | path-join-resolve-traversal | `f` in `path.join(ROOT, f)` comes only from that repository walk. The reader checks source code for old hardcoded product IDs; it is not a storefront server or a callable file API. False positive; annotate only this read. |
+
+No purchasing logic is changed for these four findings. The annotations suppress only this reviewed rule at the two specific lines, not the file or QA directory. CI now also runs the existing offline order-limit and campaign-tracking regressions, covering the current tag/settings behavior and the tracking updates incorporated from main.
