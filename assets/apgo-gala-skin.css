@@ -29,6 +29,7 @@ body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page {
   --gala-wine: #7a0820;
   --gala-wine-deep: #4f0614;
   --gala-wine-hi: #8c0925;
+  --gala-wine-lift: #a10f2e;
   --gala-sans: 'Poppins', sans-serif;
   /* Every heading, price and number the clearance and ticket files set in
      the condensed display face (Anton) takes the shop's Poppins instead. */
@@ -279,14 +280,15 @@ body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner
   background: var(--gala-gold-light);
 }
 
+/* Two-tone pair: wine-red cart button beside the gold Buy now. */
 .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone .apgo-event-linked-banner-zone__button--add {
-  border: 1.5px solid var(--gala-gold);
-  background: transparent;
-  color: var(--gala-gold);
+  border: 0;
+  background: var(--gala-wine-hi);
+  color: #ffffff;
 }
 
 .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone .apgo-event-linked-banner-zone__button--add:hover:not(:disabled) {
-  background: rgba(217, 180, 106, 0.12);
+  background: var(--gala-wine-lift);
 }
 
 @media screen and (min-width: 750px) {
@@ -419,14 +421,22 @@ body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner
   font-weight: 700;
 }
 
-.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__btn--add,
+.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__btn--add {
+  border: 0;
+  background: var(--gala-wine-hi);
+  color: #ffffff;
+}
+
+.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__btn--add:hover:not(:disabled) {
+  background: var(--gala-wine-lift);
+}
+
 .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__btn--buy {
   border: 0;
   background: var(--gala-gold);
   color: var(--gala-ground);
 }
 
-.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__btn--add:hover:not(:disabled),
 .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__btn--buy:hover:not(:disabled) {
   background: var(--gala-gold-light);
 }
