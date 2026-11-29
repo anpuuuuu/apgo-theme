@@ -1,0 +1,151 @@
+body.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page {
+  --celebration-night: #071426;
+  --celebration-panel: #102139;
+  --celebration-gold: #e8bd78;
+  --celebration-gold-soft: #f5ddb3;
+  --celebration-wine: #8b1831;
+  --celebration-wine-hover: #6b1025;
+  --celebration-cream: #fff9ef;
+  --ticket-paper: var(--celebration-night);
+  --ticket-white: var(--celebration-cream);
+  --ticket-red: var(--celebration-wine);
+  --ticket-red-deep: var(--celebration-wine-hover);
+  --ticket-ink: #192335;
+  --ticket-muted: #6c6263;
+  --ticket-line: #ddc8a9;
+  --ticket-tear: #ddc8a9;
+  --ticket-photo: #f4ecdf;
+  --ticket-shadow: 0 10px 28px rgb(0 0 0 / 12%);
+  --crate-floor: var(--celebration-night);
+  --crate-ink: var(--celebration-cream);
+  --crate-ink-soft: #d6d9df;
+  --crate-ink-muted: #b8c1d0;
+  --crate-kraft-muted: #b8c1d0;
+  --crate-tape: var(--celebration-wine);
+  --crate-tape-ink: var(--celebration-cream);
+  --crate-red-ink: var(--celebration-gold-soft);
+  --crate-red-fill-ink: var(--celebration-cream);
+  --crate-cta-ink: var(--celebration-cream);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page #MainContent {
+  background: radial-gradient(ellipse at 50% 0, #182c49 0, transparent 900px), var(--celebration-night);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-tape__band {
+  height: 38px;
+  border-block: 1px solid rgb(232 189 120 / 40%);
+  background: var(--celebration-wine);
+  background-image: none;
+  color: var(--celebration-cream);
+}
+
+body.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner.apgo-event-banner--ticket {
+  padding-block: 20px 12px;
+  background: transparent;
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner--ticket::after {
+  content: none;
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner--ticket .apgo-event-banner__frame {
+  padding: 0;
+  border: 1px solid rgb(232 189 120 / 50%);
+  background: var(--celebration-night);
+  box-shadow: 0 18px 64px rgb(0 0 0 / 20%);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner__jump {
+  border: 1px solid rgb(232 189 120 / 45%);
+  background: var(--celebration-panel);
+  color: var(--celebration-cream);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner__jump-kicker,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner__jump-icon {
+  color: var(--celebration-gold-soft);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro__title,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-label__title {
+  color: var(--celebration-cream);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro__title > span:first-child {
+  color: var(--celebration-gold-soft);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro__text,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone .apgo-event-linked-banner-zone__message,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone .apgo-crate-label__text {
+  color: #c8d0dc;
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro__chip {
+  border-color: rgb(232 189 120 / 45%);
+  color: var(--celebration-gold-soft);
+  background: transparent;
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-label__lot {
+  border: 1px solid rgb(232 189 120 / 65%);
+  background: var(--celebration-panel);
+  color: var(--celebration-gold-soft);
+  box-shadow: none;
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone[data-lot]::before,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro::before {
+  content: '12.12';
+  content: '12.12' / '';
+  -webkit-text-stroke-color: rgb(232 189 120 / 10%);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone .apgo-event-linked-banner-zone__offer,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone__banner,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card {
+  border-color: var(--ticket-line);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 12%);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-countdown__inner {
+  border-color: rgb(232 189 120 / 40%);
+  background: var(--celebration-panel);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-countdown__label,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-countdown__note {
+  color: var(--celebration-gold-soft);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-countdown__tile,
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-countdown__tile--hot {
+  border-bottom: 2px solid var(--celebration-gold);
+  background: #192d48;
+  color: var(--celebration-cream);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone__scrollbar::before {
+  background: #34445a;
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-zone__scrollbar-thumb::before {
+  background: var(--celebration-gold);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro--center .apgo-crate-intro__cta {
+  border-color: var(--celebration-gold);
+  background: transparent;
+  color: var(--celebration-gold-soft);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro--center .apgo-crate-intro__cta:hover {
+  background: var(--celebration-gold-soft);
+  color: var(--celebration-night);
+}
+
+.apgo-double12-page.apgo-ticket-page.apgo-clearance-sale-page :focus-visible {
+  outline: 3px solid #8fc9ff;
+  outline-offset: 4px;
+}

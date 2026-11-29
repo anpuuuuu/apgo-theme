@@ -1,0 +1,334 @@
+{
+  "sections": {
+    "tape_top": {
+      "type": "apgo-clearance-tape",
+      "settings": {
+        "text": "5 CELEBRATIONS · 1 MASSIVE SALE · APGO MALAYSIA",
+        "tilt": "left"
+      }
+    },
+    "hero": {
+      "type": "apgo-event-banner",
+      "name": "APGO Event Banner",
+      "settings": {
+        "image": "",
+        "image_alt": "APGO Malaysia 5-in-1 Mega Celebration: 4th Anniversary, Birthday Special, 12.12 Mega Sale, Christmas Special and 2027 Countdown",
+        "link": "#deals",
+        "image_alt_sg": "",
+        "link_sg": "",
+        "desktop_width_percent": 67,
+        "frame_style": "ticket",
+        "split_left_link": "#car-care",
+        "split_left_label": "Car Care Deals",
+        "split_left_icon": "car",
+        "split_right_link": "#household",
+        "split_right_label": "Household Deals",
+        "split_right_icon": "home",
+        "split_left_link_sg": "#car-care",
+        "split_right_link_sg": "#household",
+        "show_split_buttons": true,
+        "split_button_kicker": "Shop",
+        "color_scheme": "",
+        "autoplay": true,
+        "interval": 5
+      }
+    },
+    "intro": {
+      "type": "apgo-clearance-intro",
+      "blocks": {
+        "tag_shipping": {
+          "type": "tag",
+          "settings": {
+            "icon": "gift",
+            "text": "4th Anniversary",
+            "text_sg": ""
+          }
+        },
+        "tag_b1f2": {
+          "type": "tag",
+          "settings": {
+            "icon": "gift",
+            "text": "Birthday Special",
+            "text_sg": ""
+          }
+        },
+        "tag_return": {
+          "type": "tag",
+          "settings": {
+            "icon": "gift",
+            "text": "Christmas & Countdown",
+            "text_sg": ""
+          }
+        }
+      },
+      "block_order": [
+        "tag_shipping",
+        "tag_b1f2",
+        "tag_return"
+      ],
+      "disabled": false,
+      "settings": {
+        "eyebrow": "APGO MALAYSIA · 12.12",
+        "heading": "5-IN-1",
+        "heading_accent": "MEGA|CELEBRATION",
+        "alignment": "left",
+        "text": "Five celebrations. One massive sale. Explore car care and household favourites.",
+        "offer": "",
+        "offer_sg": "",
+        "button_label": "",
+        "button_link": "",
+        "countdown_end_at": "",
+        "countdown_label": "Celebration ends in",
+        "stamp": "",
+        "sign": ""
+      }
+    },
+    "deals": {
+      "type": "apgo-event-collection-grid",
+      "blocks": {
+        "deal_boss": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "Anniversary Specials",
+            "message": "",
+            "anchor_id": "anniversary",
+            "banner": "",
+            "product": "",
+            "variant_id": "",
+            "banner_sg": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "add_buy",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts",
+            "show_counter": false,
+            "counter_milestone_total": "500",
+            "counter_release_total": "88",
+            "counter_manual_deduction": "0",
+            "counter_flow_baseline": "0"
+          }
+        },
+        "promo_banner_9j6cKe": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "my",
+            "heading": "Birthday Specials",
+            "message": "",
+            "anchor_id": "birthday",
+            "banner": "",
+            "product": "",
+            "variant_id": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "add_buy",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts",
+            "show_counter": false,
+            "counter_milestone_total": "500",
+            "counter_release_total": "88",
+            "counter_manual_deduction": "0",
+            "counter_flow_baseline": "0"
+          }
+        },
+        "deal_aurora": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "12.12 Featured Offer",
+            "message": "",
+            "anchor_id": "featured",
+            "banner": "",
+            "product": "",
+            "variant_id": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "add_buy",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts",
+            "show_counter": false,
+            "counter_milestone_total": "500",
+            "counter_release_total": "88",
+            "counter_manual_deduction": "0",
+            "counter_flow_baseline": "0"
+          }
+        },
+        "row_b1f1": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "my",
+            "heading": "12.12 Car Care Deals",
+            "message": "",
+            "sub_label": "",
+            "anchor_id": "car-care",
+            "badge_text": "",
+            "badge_texts": "",
+            "banner": "",
+            "products": [],
+            "variant_ids": "",
+            "hide_compare_at": true,
+            "show_promo_limit": false,
+            "show_scroll_cue": true,
+            "view_all_link": ""
+          }
+        },
+        "product_carousel_jaYiQy": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "sg",
+            "heading": "12.12 Car Care Deals",
+            "message": "",
+            "sub_label": "",
+            "anchor_id": "car-care",
+            "badge_text": "",
+            "badge_texts": "",
+            "banner_sg": "",
+            "products": [],
+            "variant_ids": "",
+            "hide_compare_at": true,
+            "show_promo_limit": false,
+            "show_scroll_cue": true,
+            "view_all_link": ""
+          }
+        },
+        "product_carousel_gYTPpM": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "Celebration Exclusives",
+            "message": "",
+            "sub_label": "",
+            "anchor_id": "",
+            "badge_text": "",
+            "badge_texts": "",
+            "banner_sg": "",
+            "products": [],
+            "variant_ids": "",
+            "hide_compare_at": false,
+            "show_promo_limit": false,
+            "show_scroll_cue": false,
+            "view_all_link": ""
+          }
+        },
+        "promo_banner_3gj7WQ": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "my",
+            "heading": "Laundry Specials",
+            "message": "",
+            "anchor_id": "",
+            "banner": "",
+            "product": "",
+            "variant_id": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "product_link",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts",
+            "show_counter": false,
+            "counter_milestone_total": "500",
+            "counter_release_total": "88",
+            "counter_manual_deduction": "0",
+            "counter_flow_baseline": "0"
+          }
+        },
+        "row_household": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "Household Deals",
+            "message": "",
+            "sub_label": "",
+            "anchor_id": "household",
+            "badge_text": "",
+            "badge_texts": "",
+            "banner": "",
+            "products": [],
+            "variant_ids": "",
+            "hide_compare_at": true,
+            "show_promo_limit": false,
+            "show_scroll_cue": true,
+            "view_all_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "deal_boss",
+        "promo_banner_9j6cKe",
+        "deal_aurora",
+        "row_b1f1",
+        "product_carousel_jaYiQy",
+        "product_carousel_gYTPpM",
+        "promo_banner_3gj7WQ",
+        "row_household"
+      ],
+      "name": "Event Collection Grid",
+      "settings": {
+        "anchor_id": "deals",
+        "coupon_label": "Celebration offer",
+        "show_countdown": false,
+        "countdown_label": "",
+        "countdown_end_at": "",
+        "heading": "",
+        "celebration_message": "",
+        "show_festive_lockup": false,
+        "anniversary_badge": "",
+        "overlap_enabled": false,
+        "overlap_offset": 16,
+        "panel_radius": 16,
+        "color_scheme": "scheme-3",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "closing": {
+      "type": "apgo-clearance-intro",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Celebrate more.",
+        "heading_accent": "|Discover your favourites.",
+        "alignment": "center",
+        "text": "Car care and household favourites, together in one celebration.",
+        "offer": "",
+        "offer_sg": "",
+        "button_label": "Back to offers",
+        "button_link": "#deals",
+        "countdown_end_at": "",
+        "countdown_label": "Ends in",
+        "stamp": "",
+        "sign": ""
+      }
+    },
+    "tape_bottom": {
+      "type": "apgo-clearance-tape",
+      "settings": {
+        "text": "4TH ANNIVERSARY · BIRTHDAY · 12.12 · CHRISTMAS · 2027 COUNTDOWN",
+        "tilt": "right"
+      }
+    }
+  },
+  "order": [
+    "tape_top",
+    "hero",
+    "intro",
+    "deals",
+    "closing",
+    "tape_bottom"
+  ]
+}
