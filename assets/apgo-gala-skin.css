@@ -359,6 +359,10 @@ body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner
   transform: none;
 }
 
+.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__price-current > span {
+  font-weight: 700;
+}
+
 @media screen and (min-width: 990px) {
   .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__price-current {
     font-size: 20px;
@@ -430,6 +434,7 @@ body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner
 }
 
 .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro__title span {
+  font-weight: 700;
   background: none;
   color: var(--gala-gold);
   -webkit-text-fill-color: var(--gala-gold);
