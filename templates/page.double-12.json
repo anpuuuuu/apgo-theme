@@ -12,7 +12,7 @@
     "tape_top": {
       "type": "apgo-clearance-tape",
       "settings": {
-        "text": "5-in-1 Mega Celebration · 4th Anniversary · Birthday Special · 12.12 Mega Sale · Christmas Special",
+        "text": "Year End Mega Celebration · 4th Anniversary · Birthday Special · 12.12 Mega Sale · Christmas Special",
         "tilt": "left"
       }
     },
@@ -21,7 +21,7 @@
       "name": "APGO Event Banner",
       "settings": {
         "image": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp",
-        "image_alt": "APGO Malaysia 5-in-1 Mega Celebration: 4th Anniversary, Birthday Special, 12.12 Mega Sale, Christmas Special",
+        "image_alt": "APGO Malaysia Year End Mega Celebration: 4th Anniversary, Birthday Special, 12.12 Mega Sale, Christmas Special, 2027 Countdown",
         "link": "#deals",
         "image_alt_sg": "",
         "link_sg": "",
