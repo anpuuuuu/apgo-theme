@@ -1,0 +1,64 @@
+{%- doc -%}
+  The v3 product page's gallery slides, thumbnails and image count
+  (sections/apgo_product_page_v3.liquid, which is too close to Shopify's
+  size limit to grow, and snippets/apgo-cc-pdp-thumbs.liquid).
+
+  Leaves out images tagged for the other market (alt text starting [MY] or
+  [SG], snippets/apgo-market-media.liquid), as product cards and the share
+  image already do. 2026-12-02: the Car Paint Restorer "Buy 2 Free 2" image
+  is Malaysia's and was the product's first image, so Singapore saw it even
+  though that variant is hidden there.
+
+  The images left are numbered 0, 1, 2… so slides, thumbnails and the
+  "1 / 4" counter stay in step. Each slide carries data-media-id, which
+  assets/apgo-cc-pdp-picker.js uses to find a variant's image (Shopify's
+  image position still counts the hidden images).
+
+  @param {product} product - The product.
+  @param {string} part - 'slides', 'thumbs' or 'count' (prints how many images show).
+  @param {number} [thumb_width] - Thumbnail image width. Default 150.
+  @param {number} [eager] - How many thumbnails load eagerly. Default 0.
+{%- enddoc -%}
+{%- liquid
+  capture apgo_g_hidden
+    render 'apgo-market-media', product: product
+  endcapture
+  assign apgo_g_tw = thumb_width | default: 150
+  assign apgo_g_eager = eager | default: 0
+  assign apgo_g_i = 0
+-%}
+{%- for media in product.media -%}
+  {%- if media.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+  {%- assign apgo_g_key = ',' | append: media.id | append: ',' -%}
+  {%- if apgo_g_hidden contains apgo_g_key -%}{%- continue -%}{%- endif -%}
+  {%- assign apgo_g_n = apgo_g_i | plus: 1 -%}
+  {%- if part == 'slides' -%}
+    <div class="apgo-carousel-slide" data-media-id="{{ media.id }}">
+      <img
+        src="{{ media | image_url: width: 800 }}"
+        alt="{{ product.title | escape }} - {{ 'product.image_alt' | t: index: apgo_g_n }}"
+        class="apgo-product-image-main is-cover"
+        loading="{% if apgo_g_i == 0 %}eager{% else %}lazy{% endif %}"
+        width="{{ media.preview_image.width }}"
+        height="{{ media.preview_image.height }}"
+      >
+    </div>
+  {%- elsif part == 'thumbs' -%}
+    <div
+      class="apgo-thumbnail-item{% if apgo_g_i == 0 %} active{% endif %}"
+      onclick="apgoSelectThumbnail(this, '{{ media | image_url: width: 1200 }}')"
+      data-index="{{ apgo_g_i }}"
+    >
+      <img
+        src="{{ media | image_url: width: apgo_g_tw }}"
+        alt="{{ product.title | escape }} - {{ 'product.image_alt' | t: index: apgo_g_n }}"
+        class="apgo-thumbnail-image"
+        loading="{% if apgo_g_i < apgo_g_eager %}eager{% else %}lazy{% endif %}"
+        width="{{ media.preview_image.width }}"
+        height="{{ media.preview_image.height }}"
+      >
+    </div>
+  {%- endif -%}
+  {%- assign apgo_g_i = apgo_g_n -%}
+{%- endfor -%}
+{%- if part == 'count' -%}{{ apgo_g_i }}{%- endif -%}

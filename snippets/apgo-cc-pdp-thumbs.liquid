@@ -23,30 +23,22 @@
   if product.tags contains 'apgo-thumbs-on'
     assign apgo_thumbs_on = true
   endif
-  if product.images.size < 2
-    assign apgo_thumbs_on = false
+  if apgo_thumbs_on
+    # Same images as the gallery: those tagged for the other market are left out.
+    capture apgo_thumbs_count
+      render 'apgo-v3-gallery', product: product, part: 'count'
+    endcapture
+    assign apgo_thumbs_count = apgo_thumbs_count | plus: 0
+    if apgo_thumbs_count < 2
+      assign apgo_thumbs_on = false
+    endif
   endif
 -%}
 
 {%- if apgo_thumbs_on -%}
   <section class="apgo-product-thumbnails apgo-product-thumbnails--added" data-apgo-cc-thumbs hidden>
     <div class="apgo-thumbnails-container">
-      {%- for image in product.images -%}
-        <div
-          class="apgo-thumbnail-item{% if forloop.first %} active{% endif %}"
-          onclick="apgoSelectThumbnail(this, '{{ image | image_url: width: 1200 }}')"
-          data-index="{{ forloop.index0 }}"
-        >
-          <img
-            src="{{ image | image_url: width: 200 }}"
-            alt="{{ product.title | escape }} - {{ 'product.image_alt' | t: index: forloop.index }}"
-            class="apgo-thumbnail-image"
-            loading="{% if forloop.index <= 6 %}eager{% else %}lazy{% endif %}"
-            width="{{ image.width }}"
-            height="{{ image.height }}"
-          >
-        </div>
-      {%- endfor -%}
+      {%- render 'apgo-v3-gallery', product: product, part: 'thumbs', thumb_width: 200, eager: 6 -%}
     </div>
   </section>
   <style>

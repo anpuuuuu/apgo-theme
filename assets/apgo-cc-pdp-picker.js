@@ -516,14 +516,27 @@
       rendered in that same order, so goToSlide(position - 1) lands on it.
       Also sync the thumbnail strip's active highlight so it visually
       follows the variant switch.
+
+      Slides carry data-media-id (snippets/apgo-v3-gallery.liquid), and
+      the slide is found by the variant's media id first: images tagged
+      for the other market are left out of the gallery but still count in
+      Shopify's position, so the position alone can land one slide off.
     */
     var fimg = v.featured_image || v.featured_media || null;
     var pos = fimg && (fimg.position || (fimg.preview_image && fimg.preview_image.position));
-    if (pos && window.apgoCarousel && typeof window.apgoCarousel.goToSlide === 'function') {
-      var slideIdx = pos - 1;
+    var allSlides = document.querySelectorAll('#apgoCarouselTrack .apgo-carousel-slide');
+    var mediaId = v.featured_media && v.featured_media.id;
+    var slideIdx = pos ? pos - 1 : -1;
+    if (allSlides.length && allSlides[0].hasAttribute('data-media-id')) {
+      slideIdx = -1;
+      for (var si = 0; mediaId && si < allSlides.length; si++) {
+        if (allSlides[si].getAttribute('data-media-id') === String(mediaId)) { slideIdx = si; break; }
+      }
+    }
+    if (slideIdx >= 0 && slideIdx < allSlides.length && window.apgoCarousel && typeof window.apgoCarousel.goToSlide === 'function') {
       /* Slides are loading="lazy" and wait off-screen until they slide into
          view; start this photo now so it is there when the gallery lands. */
-      var slideImg = document.querySelectorAll('#apgoCarouselTrack .apgo-carousel-slide')[slideIdx];
+      var slideImg = allSlides[slideIdx];
       slideImg = slideImg && slideImg.querySelector('img');
       if (slideImg && slideImg.loading === 'lazy') slideImg.loading = 'eager';
       drivingCarousel = true;
@@ -1294,6 +1307,16 @@
   var drivingCarousel = false;
 
   function findVariantBySlide(idx) {
+    /* By the slide's media id when it has one (snippets/apgo-v3-gallery.liquid):
+       images tagged for the other market are left out, so positions can be off. */
+    var slide = document.querySelectorAll('#apgoCarouselTrack .apgo-carousel-slide')[idx];
+    var mid = slide && slide.getAttribute('data-media-id');
+    if (mid) {
+      for (var k = 0; k < variants.length; k++) {
+        if (variants[k].featured_media && String(variants[k].featured_media.id) === mid) return variants[k];
+      }
+      return null;
+    }
     var pos = idx + 1; /* Shopify featured_image.position is 1-indexed */
     for (var i = 0; i < variants.length; i++) {
       var vv = variants[i];

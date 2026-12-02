@@ -67,9 +67,16 @@
     document.querySelectorAll('#apgoCarouselTrack .apgo-carousel-slide img')
   );
 
-  /* The gallery slide showing this variant (Shopify's position is 1-based,
-     slides follow product.images order). */
+  /* The gallery slide showing this variant: by media id when slides carry
+     one (snippets/apgo-v3-gallery.liquid leaves out images tagged for the
+     other market, so positions can be off), else by Shopify's 1-based
+     position (slides follow product.images order). */
   function slideImgOf(v) {
+    var tagged = document.querySelector('#apgoCarouselTrack .apgo-carousel-slide[data-media-id]');
+    if (tagged) {
+      var mid = v.featured_media && v.featured_media.id;
+      return (mid && document.querySelector('#apgoCarouselTrack .apgo-carousel-slide[data-media-id="' + mid + '"] img')) || null;
+    }
     var f = v.featured_image || v.featured_media;
     var pos = f && (f.position || (f.preview_image && f.preview_image.position));
     return (pos && slideImgs[pos - 1]) || null;

@@ -4680,18 +4680,22 @@
       <div class="apgo-product-showcase" id="apgoProductShowcase">
         <div class="apgo-carousel-container">
           <div class="apgo-carousel-track" id="apgoCarouselTrack">
-            {% for image in product.images %}
-              <div class="apgo-carousel-slide">
-                <img
-                  src="{{ image | image_url: width: 800 }}"
-                  alt="{{ product.title }} - {{ 'product.image_alt' | t: index: forloop.index }}"
-                  class="apgo-product-image-main is-cover"
-                  loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-                  width="{{ image.width }}"
-                  height="{{ image.height }}"
-                >
-              </div>
-            {% endfor %}
+            {%- liquid
+              # Slides, thumbnails, count and main image skip images tagged for the other market (snippets/apgo-v3-gallery.liquid).
+              render 'apgo-v3-gallery', product: product, part: 'slides'
+              capture apgo_gc
+                render 'apgo-v3-gallery', product: product, part: 'count'
+              endcapture
+              assign apgo_gc = apgo_gc | plus: 0
+              assign apgo_fm = product.featured_media
+              capture apgo_fid
+                render 'apgo-market-media', product: product, first: true
+              endcapture
+              if apgo_fid != blank
+                assign apgo_fid = apgo_fid | plus: 0
+                assign apgo_fm = product.media | where: 'id', apgo_fid | first
+              endif
+            -%}
           </div>
         </div>
 
@@ -4700,12 +4704,12 @@
           shrink to identical specks that say neither where you are nor how
           much is left; "3 / 8" answers both at any image count.
         {%- endcomment -%}
-        {% if product.images.size > 1 %}
+        {% if apgo_gc > 1 %}
           <div class="apgo-swipe-indicator">
             <div class="apgo-swipe-counter" data-apgo-slide-counter aria-live="polite" aria-atomic="true">
               <span data-apgo-slide-current>1</span>
               <span class="apgo-swipe-counter__sep" aria-hidden="true">/</span>
-              <span>{{ product.images.size }}</span>
+              <span>{{ apgo_gc }}</span>
             </div>
           </div>
         {% endif %}
@@ -4730,22 +4734,7 @@
     {% if section.settings.show_thumbnails %}
     <section class="apgo-product-thumbnails{% if subtitle_display == blank %} apgo-product-thumbnails--no-subtitle-below{% endif %}">
       <div class="apgo-thumbnails-container">
-        {% for image in product.images %}
-          <div
-            class="apgo-thumbnail-item {% if forloop.first %}active{% endif %}"
-            onclick="apgoSelectThumbnail(this, '{{ image | image_url: width: 1200 }}')"
-            data-index="{{ forloop.index0 }}"
-          >
-            <img
-              src="{{ image | image_url: width: 150 }}"
-              alt="{{ product.title }} - {{ 'product.image_alt' | t: index: forloop.index }}"
-              class="apgo-thumbnail-image"
-              loading="lazy"
-              width="{{ image.width }}"
-              height="{{ image.height }}"
-            >
-          </div>
-        {% endfor %}
+        {%- render 'apgo-v3-gallery', product: product, part: 'thumbs' -%}
       </div>
     </section>
     {% endif %}
@@ -5878,8 +5867,10 @@
               <a class="apgo-related-mf-card" href="{{ rp.url }}">
                 <div class="apgo-related-mf-media">
                   {% if rp.featured_image %}
+                    {%- capture apgo_rp_src -%}{%- render 'apgo-market-first-image-url', product: rp, width: 600 -%}{%- endcapture -%}
+                    {%- if apgo_rp_src == blank -%}{%- assign apgo_rp_src = rp.featured_image | image_url: width: 600 -%}{%- endif -%}
                     <img
-                      src="{{ rp.featured_image | image_url: width: 600 }}"
+                      src="{{ apgo_rp_src }}"
                       alt="{{ rp.title | escape }}"
                       width="600"
                       height="600"
@@ -5997,7 +5988,7 @@
     <!-- 產品預覽 -->
     <div class="apgo-modal-product-preview">
       <img
-  src="{{ product.featured_media | image_url: width: 800 }}"
+  src="{{ apgo_fm | image_url: width: 800 }}"
   alt="{{ product.title }}"
   class="apgo-modal-product-image"
   id="apgoModalImage"
@@ -6005,9 +5996,9 @@
   height="200"
   loading="lazy"
   onclick="apgoOpenCurrentImageLightbox()"
-  data-default-src="{{ product.featured_media | image_url: width: 800 }}"
-  data-default-high-res="{{ product.featured_media | image_url: width: 1200 }}"
-  data-current-high-res="{{ product.featured_media | image_url: width: 1200 }}"
+  data-default-src="{{ apgo_fm | image_url: width: 800 }}"
+  data-default-high-res="{{ apgo_fm | image_url: width: 1200 }}"
+  data-current-high-res="{{ apgo_fm | image_url: width: 1200 }}"
 >
 
             {% comment %} <img
@@ -7556,7 +7547,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="apgo-cc-confirm-modal__thumb">
           {%- comment -%} 125px box on a 2x screen needs a 250px source. {%- endcomment -%}
           <img data-apgo-cc-confirm-image
-               src="{{ product.featured_image | image_url: width: 320 }}"
+               src="{{ apgo_fm | default: product.featured_media | image_url: width: 320 }}"
                alt="{{ product.title | escape }}"
                loading="lazy"
                width="125" height="125">
