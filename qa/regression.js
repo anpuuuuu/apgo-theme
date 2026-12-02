@@ -148,11 +148,15 @@ const CHECKS = [
     id: 'R16',
     title: 'v3 商品页：图片 alt 标 [MY]/[SG] 的只在该市场出现，选规格跳到该规格的图（17aee83、c6fde14）',
     async run() {
-      // Car Paint Restorer: its "Buy 2 Free 2" image is tagged [MY] (2026-12-02).
-      // If no image on it is tagged any more, the hiding part passes with a note.
-      const P = '/products/apgo-car-paint-polish-cream-white-restorer';
+      // Tagged 2026-12-02: Car Paint Restorer's "Buy 2 Free 2" image [MY];
+      // Glass Oil Film Remover's "Buy 2 Free 2" [MY] and "Buy 2 Free 1" [SG].
+      // If no image on a product is tagged any more, the hiding part passes with a note.
+      const PRODUCTS = {
+        'Paint Restorer': '/products/apgo-car-paint-polish-cream-white-restorer',
+        'Oil Film': '/products/apgo-car-windshield-oil-film-remover-perfect-glass-restorer',
+      };
       const out = [];
-      for (const c of ['MY', 'SG']) {
+      for (const [name, P] of Object.entries(PRODUCTS)) for (const c of ['MY', 'SG']) {
         const { browser, page } = await open('desktop-chrome');
         await goto(page, '/', { country: c });
         await goto(page, P);
@@ -160,7 +164,8 @@ const CHECKS = [
           const p = await (await fetch(location.pathname + '.js')).json();
           const other = p.media.filter((m) => /^\[(MY|SG)\]/i.test(m.alt || '') && !(m.alt || '').toUpperCase().startsWith('[' + here + ']'));
           const html = document.documentElement.outerHTML;
-          const leaked = other.filter((m) => html.includes((m.src || m.preview_image.src).split('/').pop().split('?')[0]));
+          // With the slash, OilFilm.jpg does not match SGOilFilm.jpg.
+          const leaked = other.filter((m) => html.includes('/' + (m.src || m.preview_image.src).split('/').pop().split('?')[0]));
           const slides = [...document.querySelectorAll('#apgoCarouselTrack .apgo-carousel-slide')];
           const counter = document.querySelector('[data-apgo-slide-counter] span:last-child');
           const wrong = [];
@@ -186,9 +191,10 @@ const CHECKS = [
           };
         }, c);
         await browser.close();
-        out.push({ ok: r.leaked === 0, detail: `${c}: 另一市场的图 ${r.tagged} 张${r.tagged ? '，页面上出现 ' + r.leaked + ' 张' : '（没有标记，略过）'}` });
-        out.push({ ok: r.ids && r.counter === r.slides, detail: `${c}: ${r.slides} 张图都有 data-media-id=${r.ids}，计数 ${r.counter}` });
-        out.push({ ok: r.wrong.length === 0, detail: `${c}: 选规格跳图${r.wrong.length ? '错：' + r.wrong.join('、') : '都对'}` });
+        const at = `${name} ${c}`;
+        out.push({ ok: r.leaked === 0, detail: `${at}: 另一市场的图 ${r.tagged} 张${r.tagged ? '，页面上出现 ' + r.leaked + ' 张' : '（没有标记，略过）'}` });
+        out.push({ ok: r.ids && r.counter === r.slides, detail: `${at}: ${r.slides} 张图都有 data-media-id=${r.ids}，计数 ${r.counter}` });
+        out.push({ ok: r.wrong.length === 0, detail: `${at}: 选规格跳图${r.wrong.length ? '错：' + r.wrong.join('、') : '都对'}` });
       }
       return out;
     },
