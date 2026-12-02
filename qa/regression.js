@@ -200,6 +200,59 @@ const CHECKS = [
     },
   },
   {
+    id: 'R17',
+    title: 'v3 商品页 Variation 文字：选规格显示后台同位置的那段，中间有规格只在另一市场卖时总表不列它（2026-12-02）',
+    async run() {
+      // Oil Film Remover: 4th Anniversary is MY-only, Year End SG-only, Bundle sold in neither.
+      // Paint Restorer: 4th Anniversary MY-only, Bundle SG-only.
+      const PRODUCTS = {
+        'Oil Film': '/products/apgo-car-windshield-oil-film-remover-perfect-glass-restorer',
+        'Paint Restorer': '/products/apgo-car-paint-polish-cream-white-restorer',
+      };
+      const out = [];
+      for (const [name, P] of Object.entries(PRODUCTS)) for (const c of ['MY', 'SG']) {
+        const { browser, page } = await open('desktop-chrome');
+        await goto(page, '/', { country: c });
+        await goto(page, P);
+        const r = await page.evaluate(async () => {
+          const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+          const j = await (await fetch(location.pathname + '.json')).json();
+          const pos = {};
+          j.product.variants.forEach((v) => { pos[v.id] = v.position; });
+          const srcEl = document.querySelector('[data-apgo-cc-variation-source]');
+          if (!srcEl) return { skip: '没有 Variation 文字' };
+          const heads = JSON.parse(srcEl.textContent).replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/)
+            .map((s) => s.trim()).filter(Boolean).map((s) => s.split('\n')[0].trim());
+          const root = document.querySelector('[data-apgo-cc-variation-sections]');
+          for (let i = 0; i < 30 && getComputedStyle(root).visibility === 'hidden'; i++) await wait(100);
+          const wrong = [];
+          const chips = [...document.querySelectorAll('.apgo-cc-pdp__chip')];
+          for (const [ci, chip] of chips.entries()) {
+            if (chips.length > 1) { chips[(ci + 1) % chips.length].click(); await wait(300); }
+            chip.click();
+            await wait(300);
+            const want = heads[pos[window.currentVariantId] - 1];
+            const act = document.querySelector('.apgo-cc-pdp__variation-section.is-active');
+            const got = act && act.innerText.split('\n')[0].trim();
+            if (want && got !== want) wrong.push(`${chip.textContent.trim()} 显示「${got}」`);
+          }
+          const sold = Object.values(pos);
+          const gap = Math.max(...sold) > sold.length;
+          const wantLead = gap ? heads.filter((h, i) => sold.includes(i + 1)) : heads;
+          const lead = document.querySelector('.apgo-lead-variation__body');
+          const gotLead = lead ? lead.innerText.split(/\n\s*\n/).map((s) => s.trim().split('\n')[0].trim()).filter(Boolean) : [];
+          return { wrong, wantLead, gotLead, visible: getComputedStyle(root).visibility };
+        });
+        await browser.close();
+        const at = `${name} ${c}`;
+        if (r.skip) { out.push({ ok: true, detail: `${at}: ${r.skip}，略过` }); continue; }
+        out.push({ ok: r.wrong.length === 0 && r.visible !== 'hidden', detail: `${at}: 选规格显示的段落${r.wrong.length ? '错：' + r.wrong.join('、') : '都对'}${r.visible === 'hidden' ? '，文字一直没显示' : ''}` });
+        out.push({ ok: JSON.stringify(r.wantLead) === JSON.stringify(r.gotLead), detail: `${at}: 总表 ${r.gotLead.join(' | ')}${JSON.stringify(r.wantLead) === JSON.stringify(r.gotLead) ? '' : '（应为 ' + r.wantLead.join(' | ') + '）'}` });
+      }
+      return out;
+    },
+  },
+  {
     id: 'R9',
     title: '清仓页对新加坡开放（10/8 重新开放）',
     async run() {

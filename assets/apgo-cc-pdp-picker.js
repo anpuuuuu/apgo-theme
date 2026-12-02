@@ -7,17 +7,12 @@
   var variants = [];
   try { variants = JSON.parse((dataEl && dataEl.textContent) || '[]'); } catch (e) {}
 
-  /* Each variant's position in the product editor { id: 1-based } and the
-     product's variant count, from sections/apgo_product_page_v3.liquid.
+  /* Each variant's position in the product editor { id: 1-based }.
      `variants` leaves out variants not sold in this market, so its indexes
-     can differ from the editor order the Variation text is written in. */
+     can differ from the editor order the Variation text is written in.
+     Liquid has no such position; /products/<handle>.json does, and is read
+     by loadVariantPositions() below only when it can matter. */
   var variantPos = {};
-  var variantTotal = 0;
-  try {
-    var posData = JSON.parse((document.querySelector('[data-apgo-cc-variant-pos]') || {}).textContent || '{}');
-    variantPos = posData.pos || {};
-    variantTotal = posData.total || 0;
-  } catch (e) {}
 
   /* Server-emitted inventory map { variant_id: qty | null }.
      Used to enrich the variants array with inventory_quantity (which
@@ -425,26 +420,73 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   /* The full Variation list under the description prints every section.
-     Leave out the sections of variants not sold in this market (2026-12-02:
+     When options in the middle are not sold in this market, it keeps only
+     the sections at the editor positions of options sold here (2026-12-02:
      Glass Oil Film Remover listed its MY-only and SG-only promos in both).
-     Section N belongs to the variant at editor position N; sections past the
-     last variant stay. Skipped when there are fewer sections than variants,
-     since then they do not line up with the variants anyway. */
+     With no gap, a hidden last option cannot be told from an extra note
+     section (Atomic Coloured Glaze has 2 sections for 1 option), so the list
+     stays whole. */
   function trimLeadVariation(secs) {
     var body = document.querySelector('.apgo-lead-variation__body');
     var sold = {};
+    var n = 0;
     var maxPos = 0;
     Object.keys(variantPos).forEach(function (id) {
       sold[variantPos[id]] = true;
+      n++;
       maxPos = Math.max(maxPos, variantPos[id]);
     });
-    var total = Math.max(variantTotal, maxPos);
-    if (!body || !maxPos || secs.length < 2 || secs.length < total) return;
-    var keep = secs.filter(function (sec, i) { return i >= total || sold[i + 1]; });
-    if (keep.length === secs.length) return;
-    body.innerHTML = keep.map(function (sec) {
+    if (!body || maxPos <= n || secs.length < maxPos) return;
+    body.innerHTML = secs.filter(function (sec, i) { return sold[i + 1]; }).map(function (sec) {
       return escapeHtmlText(sec).replace(/\n/g, '<br/>');
     }).join('<br/><br/>');
+  }
+
+  /* Highlights the chosen option's section: section N for the option at
+     editor position N. Clamps to the first section if options outnumber
+     sections. Position matching, not matching names: token overlap was tried
+     and put "Atomic Coating Bundle" on the "Atomic Coating 360° Bundle"
+     section. Until the positions are known, the option's place on the page
+     is used, which is the same when every option is sold here. */
+  function syncVariationSection(v) {
+    var sectionsRoot = document.querySelector('[data-apgo-cc-variation-sections]');
+    if (!sectionsRoot) return;
+    var sections = Array.prototype.slice.call(
+      sectionsRoot.querySelectorAll('.apgo-cc-pdp__variation-section')
+    );
+    var variantIdx = variants.indexOf(v);
+    if (v && variantPos[v.id]) variantIdx = variantPos[v.id] - 1;
+    var targetIdx = (variantIdx >= 0 && variantIdx < sections.length) ? variantIdx : 0;
+    sections.forEach(function (s, i) { s.classList.toggle('is-active', i === targetIdx); });
+  }
+
+  /* Reads the editor positions when the Variation text has more sections
+     than this market has options, i.e. when an option left off the page may
+     have shifted the rest. The text is held back (its space kept) until then,
+     at most 2.5s, so it never shows another option's contents first. */
+  function loadVariantPositions(secs, sectionsRoot) {
+    var handle = (location.pathname.match(/\/products\/([^\/?#]+)/) || [])[1];
+    if (!handle || !window.fetch) return;
+    var shown = false;
+    function show() {
+      if (shown) return;
+      shown = true;
+      sectionsRoot.style.visibility = '';
+    }
+    sectionsRoot.style.visibility = 'hidden';
+    setTimeout(show, 2500);
+    var root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+    fetch(root + 'products/' + handle + '.json', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        ((d && d.product && d.product.variants) || []).forEach(function (pv) {
+          if (pv && pv.id && pv.position) variantPos[pv.id] = pv.position;
+        });
+        trimLeadVariation(secs);
+        syncVariationSection(getCurrentVariant());
+      })
+      .catch(function () {})
+      .then(show);
   }
   function buildVariationSections() {
     var sourceEl = document.querySelector('[data-apgo-cc-variation-source]');
@@ -460,7 +502,9 @@
     var rawSections = normalised.split(/\n\s*\n/)
       .map(function (sec) { return sec.trim(); })
       .filter(Boolean);
-    trimLeadVariation(rawSections);
+    if (rawSections.length > 1 && rawSections.length > variants.length) {
+      loadVariantPositions(rawSections, sectionsRoot);
+    }
 
     rawSections.forEach(function (trimmed) {
       var firstLine = trimmed.split('\n')[0].trim();
@@ -582,31 +626,9 @@
       });
     }
 
-    /*
-      Variant-aware Variation block.
-      Strict positional mapping: variant N → section N.
-      Token-overlap matching was tried earlier but produced surprising
-      results when section names share many words with variants other than
-      their own (e.g. "Atomic Coating Bundle" variant scoring higher against
-      "Atomic Coating 360° Bundle" section than against its real match).
-      Positional is deterministic and easy for admin to reason about:
-      write the metafield sections in the SAME ORDER as the variants in
-      the Shopify product editor, separated by blank lines.
-      Clamps to the first section if variants outnumber sections.
-      N is the editor position, not the place among the variants on the
-      page: a variant not sold in this market is left off the page and
-      used to shift every later variant onto its neighbour's section.
-    */
-    var sectionsRoot = document.querySelector('[data-apgo-cc-variation-sections]');
-    if (sectionsRoot) {
-      var sections = Array.prototype.slice.call(
-        sectionsRoot.querySelectorAll('.apgo-cc-pdp__variation-section')
-      );
-      var variantIdx = variants.indexOf(v);
-      if (v && variantPos[v.id]) variantIdx = variantPos[v.id] - 1;
-      var targetIdx = (variantIdx >= 0 && variantIdx < sections.length) ? variantIdx : 0;
-      sections.forEach(function (s, i) { s.classList.toggle('is-active', i === targetIdx); });
-    }
+    /* Variation block: admin writes the metafield sections in the same
+       order as the options in the product editor (syncVariationSection). */
+    syncVariationSection(v);
 
     /* Tell other parts of the page (e.g. the buy bar's "selected item" peek,
        assets/apgo-cc-variant-peek.js) which variant is now selected. */

@@ -5050,9 +5050,9 @@
           Source: product.metafields.custom.variation, one section per
           variant, separated by a blank line, in the same order as the
           variants in the product editor. assets/apgo-cc-pdp-picker.js splits
-          it and highlights the chosen variant's section by its admin position
-          (data-apgo-cc-variant-pos), so variants not sold in this market do
-          not shift the others. A single section shows for every variant.
+          it and highlights the chosen variant's section by its editor
+          position, so variants not sold in this market do not shift the
+          others. A single section shows for every variant.
         {%- endcomment -%}
         {%- assign variation_inline_raw = product.metafields.custom.variation.value | default: '' | strip -%}
         {%- if variation_inline_raw != blank -%}
@@ -5164,8 +5164,6 @@
       <script type="application/json" data-apgo-cc-variants>
         {{ product.variants | json }}
       </script>
-      {%- comment -%} Admin position per variant; product.variants leaves out those not sold in this market, total counts all. {%- endcomment -%}
-      <script type="application/json" data-apgo-cc-variant-pos>{"total":{{ product.variants_count | default: 0 }},"pos":{ {%- for v in product.variants -%}"{{ v.id }}":{{ v.position }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }}</script>
 
       {%- comment -%}
         Server-side inventory snapshot — Shopify strips inventory_quantity
