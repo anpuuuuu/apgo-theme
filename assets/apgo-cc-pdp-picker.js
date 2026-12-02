@@ -7,6 +7,18 @@
   var variants = [];
   try { variants = JSON.parse((dataEl && dataEl.textContent) || '[]'); } catch (e) {}
 
+  /* Each variant's position in the product editor { id: 1-based } and the
+     product's variant count, from sections/apgo_product_page_v3.liquid.
+     `variants` leaves out variants not sold in this market, so its indexes
+     can differ from the editor order the Variation text is written in. */
+  var variantPos = {};
+  var variantTotal = 0;
+  try {
+    var posData = JSON.parse((document.querySelector('[data-apgo-cc-variant-pos]') || {}).textContent || '{}');
+    variantPos = posData.pos || {};
+    variantTotal = posData.total || 0;
+  } catch (e) {}
+
   /* Server-emitted inventory map { variant_id: qty | null }.
      Used to enrich the variants array with inventory_quantity (which
      Shopify strips from the public variants JSON for privacy). */
@@ -412,6 +424,28 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  /* The full Variation list under the description prints every section.
+     Leave out the sections of variants not sold in this market (2026-12-02:
+     Glass Oil Film Remover listed its MY-only and SG-only promos in both).
+     Section N belongs to the variant at editor position N; sections past the
+     last variant stay. Skipped when there are fewer sections than variants,
+     since then they do not line up with the variants anyway. */
+  function trimLeadVariation(secs) {
+    var body = document.querySelector('.apgo-lead-variation__body');
+    var sold = {};
+    var maxPos = 0;
+    Object.keys(variantPos).forEach(function (id) {
+      sold[variantPos[id]] = true;
+      maxPos = Math.max(maxPos, variantPos[id]);
+    });
+    var total = Math.max(variantTotal, maxPos);
+    if (!body || !maxPos || secs.length < 2 || secs.length < total) return;
+    var keep = secs.filter(function (sec, i) { return i >= total || sold[i + 1]; });
+    if (keep.length === secs.length) return;
+    body.innerHTML = keep.map(function (sec) {
+      return escapeHtmlText(sec).replace(/\n/g, '<br/>');
+    }).join('<br/><br/>');
+  }
   function buildVariationSections() {
     var sourceEl = document.querySelector('[data-apgo-cc-variation-source]');
     var sectionsRoot = document.querySelector('[data-apgo-cc-variation-sections]');
@@ -423,11 +457,12 @@
 
     /* Normalise line endings, split on blank lines (any whitespace allowed) */
     var normalised = raw.replace(/\r\n?/g, '\n').trim();
-    var rawSections = normalised.split(/\n\s*\n/);
+    var rawSections = normalised.split(/\n\s*\n/)
+      .map(function (sec) { return sec.trim(); })
+      .filter(Boolean);
+    trimLeadVariation(rawSections);
 
-    rawSections.forEach(function (sec) {
-      var trimmed = sec.trim();
-      if (!trimmed) return;
+    rawSections.forEach(function (trimmed) {
       var firstLine = trimmed.split('\n')[0].trim();
       var div = document.createElement('div');
       div.className = 'apgo-cc-pdp__variation-section apgo-cc-pdp__variation-body';
@@ -558,6 +593,9 @@
       write the metafield sections in the SAME ORDER as the variants in
       the Shopify product editor, separated by blank lines.
       Clamps to the first section if variants outnumber sections.
+      N is the editor position, not the place among the variants on the
+      page: a variant not sold in this market is left off the page and
+      used to shift every later variant onto its neighbour's section.
     */
     var sectionsRoot = document.querySelector('[data-apgo-cc-variation-sections]');
     if (sectionsRoot) {
@@ -565,6 +603,7 @@
         sectionsRoot.querySelectorAll('.apgo-cc-pdp__variation-section')
       );
       var variantIdx = variants.indexOf(v);
+      if (v && variantPos[v.id]) variantIdx = variantPos[v.id] - 1;
       var targetIdx = (variantIdx >= 0 && variantIdx < sections.length) ? variantIdx : 0;
       sections.forEach(function (s, i) { s.classList.toggle('is-active', i === targetIdx); });
     }

@@ -5047,32 +5047,12 @@
 
         {%- comment -%}
           Variation block — variant-aware.
-          Source: product.metafields.custom.variation. Admin writes each
-          variant's bundle contents separated by a BLANK LINE, e.g.:
-
-            Atomic Sealing Bottle
-            Bundle includes:
-            ✅ Atomic Coating ×1
-            ✅ Coating Cloth ×1
-                                    ← blank line splits sections
-            Atomic Sealing Bundle
-            Bundle includes:
-            ✅ Atomic Coating ×1
-            ...
-
-          Pipeline:
-            1. escape → newline_to_br: turn raw text into HTML-safe markup
-               where each \n becomes <br />, so two consecutive newlines
-               (blank line) become <br /><br />.
-            2. split on <br /><br /> → array of per-variant section strings.
-            3. For each section, the first line (before any <br />) is the
-               variant key. Stored on data-variant-key (lowercased).
-            4. All sections rendered into the DOM with `hidden` attribute.
-               apgo_product_page_v3 inline JS reads v.title and toggles
-               `hidden` so only the matching section is visible at a time.
-
-          Fallback: if the metafield has no blank lines (single section),
-          render exactly as before — the whole body shows for every variant.
+          Source: product.metafields.custom.variation, one section per
+          variant, separated by a blank line, in the same order as the
+          variants in the product editor. assets/apgo-cc-pdp-picker.js splits
+          it and highlights the chosen variant's section by its admin position
+          (data-apgo-cc-variant-pos), so variants not sold in this market do
+          not shift the others. A single section shows for every variant.
         {%- endcomment -%}
         {%- assign variation_inline_raw = product.metafields.custom.variation.value | default: '' | strip -%}
         {%- if variation_inline_raw != blank -%}
@@ -5184,6 +5164,8 @@
       <script type="application/json" data-apgo-cc-variants>
         {{ product.variants | json }}
       </script>
+      {%- comment -%} Admin position per variant; product.variants leaves out those not sold in this market, total counts all. {%- endcomment -%}
+      <script type="application/json" data-apgo-cc-variant-pos>{"total":{{ product.variants_count | default: 0 }},"pos":{ {%- for v in product.variants -%}"{{ v.id }}":{{ v.position }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }}</script>
 
       {%- comment -%}
         Server-side inventory snapshot — Shopify strips inventory_quantity
