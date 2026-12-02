@@ -145,6 +145,55 @@ const CHECKS = [
     },
   },
   {
+    id: 'R16',
+    title: 'v3 商品页：图片 alt 标 [MY]/[SG] 的只在该市场出现，选规格跳到该规格的图（17aee83、c6fde14）',
+    async run() {
+      // Car Paint Restorer: its "Buy 2 Free 2" image is tagged [MY] (2026-12-02).
+      // If no image on it is tagged any more, the hiding part passes with a note.
+      const P = '/products/apgo-car-paint-polish-cream-white-restorer';
+      const out = [];
+      for (const c of ['MY', 'SG']) {
+        const { browser, page } = await open('desktop-chrome');
+        await goto(page, '/', { country: c });
+        await goto(page, P);
+        const r = await page.evaluate(async (here) => {
+          const p = await (await fetch(location.pathname + '.js')).json();
+          const other = p.media.filter((m) => /^\[(MY|SG)\]/i.test(m.alt || '') && !(m.alt || '').toUpperCase().startsWith('[' + here + ']'));
+          const html = document.documentElement.outerHTML;
+          const leaked = other.filter((m) => html.includes((m.src || m.preview_image.src).split('/').pop().split('?')[0]));
+          const slides = [...document.querySelectorAll('#apgoCarouselTrack .apgo-carousel-slide')];
+          const counter = document.querySelector('[data-apgo-slide-counter] span:last-child');
+          const wrong = [];
+          const chips = [...document.querySelectorAll('.apgo-cc-pdp__chip')];
+          for (const [ci, chip] of chips.entries()) {
+            // Tapping the option already chosen does nothing, so switch away first.
+            if (chips.length > 1) {
+              chips[(ci + 1) % chips.length].click();
+              await new Promise((res) => setTimeout(res, 400));
+            }
+            chip.click();
+            await new Promise((res) => setTimeout(res, 600));
+            const id = window.currentVariantId;
+            const v = p.variants.find((x) => x.id === id);
+            const want = v && v.featured_media && String(v.featured_media.id);
+            const at = slides[window.apgoCarousel ? window.apgoCarousel.currentIndex : -1];
+            if (want && (!at || at.getAttribute('data-media-id') !== want)) wrong.push(chip.textContent.trim());
+          }
+          return {
+            tagged: other.length, leaked: leaked.length, slides: slides.length,
+            ids: slides.every((s) => s.hasAttribute('data-media-id')),
+            counter: counter ? Number(counter.textContent) : slides.length, wrong,
+          };
+        }, c);
+        await browser.close();
+        out.push({ ok: r.leaked === 0, detail: `${c}: 另一市场的图 ${r.tagged} 张${r.tagged ? '，页面上出现 ' + r.leaked + ' 张' : '（没有标记，略过）'}` });
+        out.push({ ok: r.ids && r.counter === r.slides, detail: `${c}: ${r.slides} 张图都有 data-media-id=${r.ids}，计数 ${r.counter}` });
+        out.push({ ok: r.wrong.length === 0, detail: `${c}: 选规格跳图${r.wrong.length ? '错：' + r.wrong.join('、') : '都对'}` });
+      }
+      return out;
+    },
+  },
+  {
     id: 'R9',
     title: '清仓页对新加坡开放（10/8 重新开放）',
     async run() {
