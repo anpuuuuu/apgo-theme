@@ -55,6 +55,17 @@
   {%- endif -%}
 </div>
 {%- else -%}
+{%- liquid
+  # The drawer's main image skips images tagged for the other market (snippets/apgo-market-media.liquid).
+  assign apgo_cd_media = product.featured_media
+  capture apgo_cd_media_id
+    render 'apgo-market-media', product: product, first: true
+  endcapture
+  if apgo_cd_media_id != blank
+    assign apgo_cd_media_id = apgo_cd_media_id | plus: 0
+    assign apgo_cd_media = product.media | where: 'id', apgo_cd_media_id | first
+  endif
+-%}
 {% capture apgo_coll_drawer_json %}
 {
   "product_id": {{ product.id }},
@@ -62,8 +73,8 @@
   "title": {{ product.title | json }},
   "subtitle": {{ product.metafields.apgo.subtitle.value | default: '' | json }},
   "currency": {{ cart.currency.iso_code | json }},
-  "featured_image": {% if product.featured_media %}{{ product.featured_media | image_url: width: 800 | json }}{% else %}null{% endif %},
-  "featured_image_high": {% if product.featured_media %}{{ product.featured_media | image_url: width: 1200 | json }}{% else %}null{% endif %},
+  "featured_image": {% if apgo_cd_media %}{{ apgo_cd_media | image_url: width: 800 | json }}{% else %}null{% endif %},
+  "featured_image_high": {% if apgo_cd_media %}{{ apgo_cd_media | image_url: width: 1200 | json }}{% else %}null{% endif %},
   "variants": [
     {% for v in product.variants %}
       {%- capture apgo_variant_limit_text -%}
