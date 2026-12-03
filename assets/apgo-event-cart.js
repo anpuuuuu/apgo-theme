@@ -128,6 +128,21 @@
     });
   }
 
+  /* Order attribution: once the item is in the cart, add the block's
+     promotion id (e.g. year_end_mega_celebration_promo-deal_titanium_buy)
+     to the cart attribute apgo_promo_clicked, the same list banner clicks
+     go on (assets/apgo-campaign-tracking.js). Called only after the add
+     succeeds: the cart exists by then, so a first-time visitor does not
+     get a second cart from a parallel write. */
+  function rememberBlock(btn, intent) {
+    if (typeof window.apgoRememberPromotion !== 'function' || !btn) return;
+    try {
+      var block = btn.closest('[data-apgo-campaign-section]');
+      var id = block && block.getAttribute('data-promotion-id');
+      if (id) window.apgoRememberPromotion(id + '_' + intent);
+    } catch (error) { /* never turn a successful add into an error */ }
+  }
+
   /* Browser history can restore the exact pre-navigation DOM without marking
      the pageshow event as persisted (browser-dependent). Always re-read the
      cart on pageshow so Buy-now cannot leave a stale header badge behind. */
@@ -393,6 +408,7 @@
         if (!r.ok) return r.json().then(function (err) { throw err; });
         return r.json();
       }).then(function () {
+        rememberBlock(giftTriggerBtn, intent);
         if (intent === 'buy') {
           return refreshCartUiThenNavigate();
         }
@@ -487,6 +503,7 @@
     if (limit) pendingLimitedVariants[variantId] = true;
 
     postAdd(variantId, limit, limitMessage).then(function () {
+      rememberBlock(btn, buyBtn ? 'buy' : 'add');
       if (buyBtn) {
         /* Buy now: jump straight to the cart page (NOT /checkout, so
            the customer can still see / verify discounts before

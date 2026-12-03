@@ -253,6 +253,40 @@ const CHECKS = [
     },
   },
   {
+    id: 'R18',
+    title: '活动页的 Add to cart 加购后，订单属性 apgo_promo_clicked 记下是哪个区块（banner 和商品列各测一个，2026-12-03）',
+    until: 'Year End 活动页下架',
+    async run() {
+      const out = [];
+      for (const c of ['MY', 'SG']) {
+        const { browser, page } = await open('desktop-chrome');
+        await goto(page, '/pages/year-end-mega-celebration', { country: c });
+        const picks = await page.evaluate(() => {
+          const first = (sel) => [...document.querySelectorAll(sel)].find((b) => !b.disabled);
+          return [first('.apgo-event-linked-banner-zone__button--add'), first('.apgo-event-listing-card__btn--add')]
+            .filter(Boolean)
+            .map((b) => {
+              const block = b.closest('[data-apgo-campaign-section]');
+              b.setAttribute('data-qa-pick', block.getAttribute('data-section-id'));
+              return { section: block.getAttribute('data-section-id'), want: block.getAttribute('data-promotion-id') + '_add' };
+            });
+        });
+        for (const pick of picks) {
+          await page.click(`[data-qa-pick="${pick.section}"]`);
+          await sleep(3000);
+        }
+        const got = ((await cart(page)).attributes || {}).apgo_promo_clicked || '';
+        await clearCart(page);
+        await browser.close();
+        if (!picks.length) { out.push({ ok: false, detail: `${c}: 页面上找不到 Add to cart 按钮` }); continue; }
+        for (const pick of picks) {
+          out.push({ ok: got.split(', ').includes(pick.want), detail: `${c} ${pick.section}: ${got.split(', ').includes(pick.want) ? '记下 ' + pick.want : '没记到（属性是「' + got + '」）'}` });
+        }
+      }
+      return out;
+    },
+  },
+  {
     id: 'R9',
     title: '清仓页对新加坡开放（10/8 重新开放）',
     async run() {

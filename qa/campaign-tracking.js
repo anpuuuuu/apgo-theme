@@ -4,6 +4,8 @@
 //   (shopify_ZZ_<product>_<variant>), so GA4 can match them to cart items.
 // - Clicked banners go on the cart attribute apgo_promo_clicked (newest
 //   last, no repeats), and the list restarts when the cart changes.
+//   Event-page Add/Buy buttons add to the same list after the item is in
+//   the cart (2026-12-03, window.apgoRememberPromotion).
 // - The exit event is not sent after 25+ idle minutes (it would open a GA4
 //   session with no source).
 const assert = require('node:assert/strict');
@@ -132,6 +134,11 @@ async function run() {
   p.win.document.cookie = 'cart=tokB%3Fkey%3Dxyz';
   p.clickHome();
   check('购物车换了（例如下单后）：清单重新开始', () => assert.equal(p.lastAttribute(), 'homepage_hero'));
+  p.win.apgoRememberPromotion('11-11_deal01_buy');
+  check('活动页 Add/Buy 加购成功后（apgo-event-cart.js 调用 apgoRememberPromotion）：记进同一个清单', () => {
+    assert.equal(p.lastAttribute(), 'homepage_hero, 11-11_deal01_buy');
+    assert.equal(p.fetches[p.fetches.length - 1].init.keepalive, true);
+  });
 
   const idle = page();
   idle.wait(26);

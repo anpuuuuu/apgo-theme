@@ -127,6 +127,11 @@
     } catch (error) {}
   }
 
+  // Event-page Add to cart / Buy now (assets/apgo-event-cart.js) call this
+  // once the item is in the cart, so orders bought with those buttons also
+  // show the block they came from.
+  window.apgoRememberPromotion = rememberPromotionClick;
+
   function gaEvent(name, payload) {
     var params = Object.assign({}, payload);
     var eventName = name;
