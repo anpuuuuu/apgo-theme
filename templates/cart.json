@@ -163,6 +163,34 @@
             "max_quantity": 2
           }
         },
+        "offer_item_pwp_wiper": {
+          "type": "offer_item",
+          "settings": {
+            "tab_slot": "tab_1",
+            "card_image": "shopify://shop_images/PWP_MY_Wiper_Fluid.jpg",
+            "card_image_sg": "shopify://shop_images/PWP_SG_Wiper_Fluid.jpg",
+            "product": "apgo-car-wiper-fluid-refill-pack",
+            "variant_id": "46516524417178",
+            "price_mode": "promo",
+            "promo_price_my": "RM 7.5",
+            "promo_price_sg": "$ 3.5",
+            "max_quantity": 3
+          }
+        },
+        "offer_item_pwp_shampoo": {
+          "type": "offer_item",
+          "settings": {
+            "tab_slot": "tab_1",
+            "card_image": "shopify://shop_images/PWP_MY_Car_Wash_Shampoo.jpg",
+            "card_image_sg": "shopify://shop_images/PWP_SG_Car_Wash_Shampoo.jpg",
+            "product": "apgo-car-wash-shampoo-special-formula-refill-pack",
+            "variant_id": "46516355006618",
+            "price_mode": "promo",
+            "promo_price_my": "RM 8.8",
+            "promo_price_sg": "$ 3.9",
+            "max_quantity": 3
+          }
+        },
         "glaze_paint": {
           "type": "offer_item",
           "settings": {
@@ -278,6 +306,8 @@
         "tab_RdreJB",
         "offer_item_fQrQqb",
         "offer_item_9rfGFA",
+        "offer_item_pwp_wiper",
+        "offer_item_pwp_shampoo",
         "glaze_paint",
         "glaze_wheel",
         "glaze_sprayer",

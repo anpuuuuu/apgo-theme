@@ -88,13 +88,53 @@
             "image_sg": "shopify://shop_images/PWP_SG_Interior_Set.jpg",
             "price_sg": "$16.90"
           }
+        },
+        "pwp_wiper_fluid": {
+          "type": "pwp_item",
+          "settings": {
+            "title": "Wiper Fluid",
+            "products": [
+              "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
+              "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
+              "apgo-4th-anniversary-special-aurora-coating"
+            ],
+            "market": "all",
+            "pwp_product": "apgo-car-wiper-fluid-refill-pack",
+            "variant_id": "46516524417178",
+            "limit": 3,
+            "image": "shopify://shop_images/PWP_MY_Wiper_Fluid.jpg",
+            "price": "RM7.50",
+            "image_sg": "shopify://shop_images/PWP_SG_Wiper_Fluid.jpg",
+            "price_sg": "$3.50"
+          }
+        },
+        "pwp_car_wash_shampoo": {
+          "type": "pwp_item",
+          "settings": {
+            "title": "Car Wash Shampoo",
+            "products": [
+              "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
+              "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
+              "apgo-4th-anniversary-special-aurora-coating"
+            ],
+            "market": "all",
+            "pwp_product": "apgo-car-wash-shampoo-special-formula-refill-pack",
+            "variant_id": "46516355006618",
+            "limit": 3,
+            "image": "shopify://shop_images/PWP_MY_Car_Wash_Shampoo.jpg",
+            "price": "RM8.80",
+            "image_sg": "shopify://shop_images/PWP_SG_Car_Wash_Shampoo.jpg",
+            "price_sg": "$3.90"
+          }
         }
       },
       "block_order": [
         "product_banner_ThUmci",
         "product_banner_PUGwRX",
         "pwp_glass_hard_set",
-        "pwp_interior_set"
+        "pwp_interior_set",
+        "pwp_wiper_fluid",
+        "pwp_car_wash_shampoo"
       ],
       "name": "APGO 商品頁 (v3)",
       "settings": {
