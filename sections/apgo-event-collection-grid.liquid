@@ -201,11 +201,6 @@
                 box: apgo_box,
                 heading: block.settings.heading,
                 message: block.settings.message,
-                show_counter: block.settings.show_counter,
-                counter_release_total: block.settings.counter_release_total,
-                counter_manual_deduction: block.settings.counter_manual_deduction,
-                counter_milestone_total: block.settings.counter_milestone_total,
-                counter_flow_baseline: block.settings.counter_flow_baseline,
                 banner_image: apgo_banner,
                 product: apgo_product,
                 variant_id: apgo_variant,
@@ -656,45 +651,6 @@
           "label": "Gift picker heading",
           "default": "Choose your free gifts",
           "visible_if": "{{ block.settings.gift_enabled }}"
-        },
-        {
-          "type": "header",
-          "content": "Optional stock counter"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_counter",
-          "label": "Show inventory counter",
-          "default": false
-        },
-        {
-          "type": "text",
-          "id": "counter_milestone_total",
-          "label": "Previous milestone",
-          "default": "500",
-          "visible_if": "{{ block.settings.show_counter }}"
-        },
-        {
-          "type": "text",
-          "id": "counter_release_total",
-          "label": "Release total",
-          "default": "88",
-          "visible_if": "{{ block.settings.show_counter }}"
-        },
-        {
-          "type": "text",
-          "id": "counter_manual_deduction",
-          "label": "Manual deduction",
-          "default": "0",
-          "visible_if": "{{ block.settings.show_counter }}"
-        },
-        {
-          "type": "text",
-          "id": "counter_flow_baseline",
-          "label": "Flow baseline",
-          "info": "Keep 0 for a fully manual counter.",
-          "default": "0",
-          "visible_if": "{{ block.settings.show_counter }}"
         }
       ]
     },

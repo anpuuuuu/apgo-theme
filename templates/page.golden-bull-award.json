@@ -92,12 +92,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "promo_banner_gewygY": {
@@ -117,12 +112,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "promo_banner_aCnrUD": {
@@ -143,12 +133,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "promo_banner_L3JjXC": {
@@ -168,12 +153,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "promo_banner_midmonth": {
@@ -194,12 +174,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "promo_banner_glaze": {
@@ -226,12 +201,7 @@
               "apgo-car-wiper-fluid-refill-pack"
             ],
             "gift_count": 2,
-            "gift_heading": "Choose 2 gifts — FREE",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose 2 gifts — FREE"
           }
         },
         "promo_banner_detergent": {
@@ -251,12 +221,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "product_carousel_discount": {
@@ -340,12 +305,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "88",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         }
       },

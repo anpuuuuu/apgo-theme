@@ -3,11 +3,6 @@
 
   @param {string} heading - Zone heading text.
   @param {string} message - Promotional message shown above the banner.
-  @param {boolean} show_counter - Whether to render the campaign stock counter.
-  @param {string} counter_release_total - Sets allocated to the current release.
-  @param {number} counter_manual_deduction - Additional sets subtracted in the theme editor.
-  @param {number} counter_milestone_total - Previous sold-out allocation shown as a milestone.
-  @param {number} [counter_flow_baseline] - aurora_paid_sets value when Flow is connected; paid sets beyond it reduce the counter live.
   @param {image} banner_image - Promotional banner image.
   @param {product} product - Product opened when the banner is selected.
   @param {string} variant_id - Optional numeric ID of the promoted product variant.
@@ -19,7 +14,7 @@
   @param {string} [gift_modal_id] - Optional id of the gift picker controlled by this zone.
   @param {string} [block_attributes] - Shopify editor attributes for the owning block.
   @param {boolean} [crate] - Clearance page look: shipping-label heading, content in the
-                             page container, no Aurora stock counter.
+                             page container.
   @param {string} [lot] - Clearance page only: two-digit lot number, blank when there is no heading.
   @param {string} [box] - Clearance page only: two-digit box number printed on the tape across the top.
   @param {string} [skin] - 'ticket' on the 11.11 page (with crate): a numbered stamp instead of the
@@ -32,7 +27,6 @@
   {% liquid
     assign action_variant = product.selected_or_first_available_variant
     assign requested_variant_id = variant_id | default: '' | strip | plus: 0
-    assign apgo_counter_visible = show_counter
     assign apgo_variant_picked = false
     if requested_variant_id != 0
       for candidate_variant in product.variants
@@ -104,9 +98,7 @@
       endif
     endif
 
-    # Clearance page: the Aurora counter is styled for Golden Bull only.
     if crate
-      assign apgo_counter_visible = false
       assign apgo_lot_code = blank
       assign apgo_tilt = 'tilt-left'
       if lot != blank
@@ -159,15 +151,6 @@
 
     {% if message != blank %}
       <p class="apgo-event-linked-banner-zone__message">{{ message | escape }}</p>
-    {% endif %}
-
-    {% if apgo_counter_visible %}
-      {% render 'apgo-aurora-stock-counter',
-        release_total: counter_release_total,
-        manual_deduction: counter_manual_deduction,
-        milestone_total: counter_milestone_total,
-        flow_baseline: counter_flow_baseline
-      %}
     {% endif %}
 
     <div class="apgo-event-scroll-zone__banner apgo-event-linked-banner-zone__offer">

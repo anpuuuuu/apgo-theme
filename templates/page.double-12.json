@@ -113,12 +113,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "deal_glaze": {
@@ -139,12 +134,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "deal_aurora": {
@@ -165,12 +155,7 @@
             "gift_enabled": false,
             "gift_pool": [],
             "gift_count": 2,
-            "gift_heading": "Choose your free gifts",
-            "show_counter": false,
-            "counter_milestone_total": "500",
-            "counter_release_total": "88",
-            "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "gift_heading": "Choose your free gifts"
           }
         },
         "product_carousel_kEdhgy": {
