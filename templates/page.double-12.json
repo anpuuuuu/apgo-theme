@@ -147,29 +147,6 @@
             "counter_flow_baseline": "0"
           }
         },
-        "product_carousel_kEdhgy": {
-          "type": "product_carousel",
-          "settings": {
-            "market_visibility": "my",
-            "heading": "PROMOTION DEALS",
-            "message": "",
-            "sub_label": "",
-            "anchor_id": "",
-            "badge_text": "",
-            "badge_texts": "",
-            "banner": "shopify://shop_images/Celebration_Specials.jpg",
-            "products": [
-              "apgo-car-windshield-oil-film-remover-perfect-glass-restorer",
-              "apgo-windshield-oil-film-remover-perfect-glass-restorer-quartz-glass-coating",
-              "apgo-car-paint-polish-cream-white-restorer"
-            ],
-            "variant_ids": "",
-            "hide_compare_at": false,
-            "show_promo_limit": false,
-            "show_scroll_cue": false,
-            "view_all_link": ""
-          }
-        },
         "deal_aurora": {
           "type": "promo_banner",
           "settings": {
@@ -196,8 +173,32 @@
             "counter_flow_baseline": "0"
           }
         },
+        "product_carousel_kEdhgy": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "PROMOTION DEALS",
+            "message": "",
+            "sub_label": "",
+            "anchor_id": "",
+            "badge_text": "",
+            "badge_texts": "",
+            "banner": "shopify://shop_images/Celebration_Specials.jpg",
+            "products": [
+              "apgo-car-windshield-oil-film-remover-perfect-glass-restorer",
+              "apgo-windshield-oil-film-remover-perfect-glass-restorer-quartz-glass-coating",
+              "apgo-car-paint-polish-cream-white-restorer"
+            ],
+            "variant_ids": "",
+            "hide_compare_at": false,
+            "show_promo_limit": false,
+            "show_scroll_cue": false,
+            "view_all_link": ""
+          }
+        },
         "product_carousel_6th8CL": {
           "type": "product_carousel",
+          "disabled": true,
           "settings": {
             "market_visibility": "sg",
             "heading": "PROMOTION DEALS",
@@ -221,8 +222,8 @@
       "block_order": [
         "deal_titanium",
         "deal_glaze",
-        "product_carousel_kEdhgy",
         "deal_aurora",
+        "product_carousel_kEdhgy",
         "product_carousel_6th8CL"
       ],
       "name": "Event Collection Grid",
