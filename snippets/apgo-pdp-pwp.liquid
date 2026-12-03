@@ -9,7 +9,7 @@
     file picked in the block, not product media, so it shows here and on the
     PWP line in the cart page; the item's own page, collections and checkout
     keep its normal image. The picture links to the item's page.
-  Add stays off ("Add coating first") until one of the block's product pages
+  Add stays off ("Add the coating first") until one of the block's product pages
   (the coatings) is in the cart; in Malaysia either coating unlocks it.
   Add puts only that item in the cart, quantity 1, with hidden line
   properties: _apgo_pwp_max (snippets/cart-products.liquid caps the line at
@@ -150,9 +150,11 @@
           {% unless apgo_pwp_variant.available %}data-sold-out="true" {% endunless %}
           {% unless apgo_pwp_variant.available and apgo_pwp_open %}disabled{% endunless %}
         >
-          {%- if apgo_pwp_variant.available == false -%}Sold out{%- elsif apgo_pwp_open -%}+ Add{%- else -%}Add coating first{%- endif -%}
+          {%- if apgo_pwp_variant.available -%}+ Add{%- else -%}Sold out{%- endif -%}
         </button>
-        <p class="apgo-pdp-pwp__count is-info" data-apgo-pwp-count>Limit {{ apgo_pwp_max }} per order</p>
+        <p class="apgo-pdp-pwp__count is-info" data-apgo-pwp-count>
+          {%- if apgo_pwp_open or apgo_pwp_variant.available == false -%}Limit {{ apgo_pwp_max }} per order{%- else -%}Add the coating first{%- endif -%}
+        </p>
       </div>
     </li>
   {%- endfor -%}
@@ -295,6 +297,21 @@
       text-align: center;
     }
     .apgo-pdp-pwp__count.is-info { color: rgba(255, 255, 255, 0.6); font-weight: 600; }
+    /* Phones: cards are ~130px wide, so a smaller one-line button. */
+    @media (max-width: 749px) {
+      .apgo-pdp-pwp__foot { gap: 6px; padding: 8px; }
+      .apgo-pdp-pwp__price strong { font-size: 16px; }
+      .apgo-pdp-pwp__price s { font-size: 12px; }
+      .apgo-pdp-pwp__add {
+        min-height: 32px;
+        padding: 6px 8px;
+        border-width: 1.5px;
+        border-radius: 8px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .apgo-pdp-pwp__count { font-size: 11.5px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .apgo-pdp-pwp__add { transition: none; }
     }

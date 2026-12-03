@@ -6,7 +6,7 @@
  * the line (snippets/cart-products.liquid). The PWP price itself comes from
  * an AIOD discount; nothing here changes prices.
  *
- * Add stays off ("Add coating first") until one of the card's coatings
+ * Add stays off ("Add the coating first") until one of the card's coatings
  * (data-needs, product ids) is in the cart.
  *
  * The card shows how many are already in the cart ("1 of 2 in your cart")
@@ -80,13 +80,14 @@
       var full = c.max > 0 && n >= c.max;
       var open = unlocked(cart, c.needs);
       btn.disabled = full || !open;
-      if (!open) btn.textContent = 'Add coating first';
-      else if (full) btn.textContent = c.max === 1 ? '✓ In your cart' : 'Limit reached';
-      else btn.textContent = n > 0 ? '+ Add another' : '+ Add';
+      /* Short labels: the cards are narrow on phones. */
+      btn.textContent = full ? (c.max === 1 ? '✓ In your cart' : 'Limit reached') : '+ Add';
       if (count) {
-        /* Before adding: the limit as a grey note. After: how many are in. */
+        /* Before adding: why it's off, or the limit, as a grey note.
+           After: how many are in. */
         count.classList.toggle('is-info', n === 0);
-        if (n === 0) count.textContent = c.max > 0 ? 'Limit ' + c.max + ' per order' : '';
+        if (n === 0 && !open) count.textContent = 'Add the coating first';
+        else if (n === 0) count.textContent = c.max > 0 ? 'Limit ' + c.max + ' per order' : '';
         else if (c.max === 1) count.textContent = 'Limit 1 per order';
         else count.textContent = c.max > 0 ? n + ' of ' + c.max + ' in your cart' : n + ' in your cart';
         count.hidden = !count.textContent;
