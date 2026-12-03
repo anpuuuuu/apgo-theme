@@ -304,11 +304,17 @@ class CartOffersTabs extends HTMLElement {
       if (component.dataset.sectionId) sectionIds.add(component.dataset.sectionId);
     });
 
-    /* A card with its own image (Malaysia only, set in the card's Liquid)
-       hands it to the line, so the cart shows the PWP picture for it. */
+    /* A card with its own images (Malaysia, Singapore) hands them to the
+       line, so the cart shows that market's PWP picture for it. */
     const item = { id: variantId, quantity: 1 };
-    const offerImage = button.closest('[data-offer-card]')?.dataset.offerImage;
-    if (offerImage) item.properties = { _apgo_offer_image: offerImage };
+    const card = button.closest('[data-offer-card]');
+    const offerImage = card?.dataset.offerImage;
+    const offerImageSg = card?.dataset.offerImageSg;
+    if (offerImage || offerImageSg) {
+      item.properties = {};
+      if (offerImage) item.properties._apgo_offer_image = offerImage;
+      if (offerImageSg) item.properties._apgo_offer_image_sg = offerImageSg;
+    }
 
     try {
       const root = window.Shopify?.routes?.root || '/';

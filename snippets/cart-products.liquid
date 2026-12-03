@@ -200,10 +200,15 @@
                   headers="productImage"
                 >
                   {%- liquid
-                    # Added from a cart add-on card with its own image (e.g. an 11.11
-                    # PWP graphic, assets/cart-offers-tabs.js): show that picture.
-                    # Malaysia only, and only Shopify-hosted files.
+                    # Added from a card with its own PWP image (cart add-on cards,
+                    # assets/cart-offers-tabs.js; product page PWP cards,
+                    # assets/apgo-pdp-pwp.js): show that picture. The line carries
+                    # the Malaysia image and, if there is one, the Singapore image;
+                    # Singapore shows only its own. Only Shopify-hosted files.
                     assign apgo_offer_img = item.properties._apgo_offer_image | default: '' | strip
+                    if localization.country.iso_code == 'SG'
+                      assign apgo_offer_img = item.properties._apgo_offer_image_sg | default: '' | strip
+                    endif
                     assign apgo_offer_prefix = apgo_offer_img | slice: 0, 2
                     if apgo_offer_prefix == '//'
                       assign apgo_offer_img = 'https:' | append: apgo_offer_img
@@ -214,7 +219,7 @@
                     if apgo_offer_host == request.host or apgo_offer_host == shop.permanent_domain or apgo_offer_host == 'cdn.shopify.com'
                       assign apgo_offer_host_allowed = true
                     endif
-                    unless apgo_offer_prefix == 'https://' and apgo_offer_host_allowed and apgo_offer_img contains '/cdn/shop/files/' and localization.country.iso_code != 'SG'
+                    unless apgo_offer_prefix == 'https://' and apgo_offer_host_allowed and apgo_offer_img contains '/cdn/shop/files/'
                       assign apgo_offer_img = ''
                     endunless
                   -%}

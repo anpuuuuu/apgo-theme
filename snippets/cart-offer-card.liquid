@@ -55,9 +55,14 @@
     assign can_add_more = true
   endif
 
-  # A card image of its own (e.g. an 11.11 PWP graphic) shows only on this
-  # card; the product keeps its usual pictures everywhere else.
-  assign offer_image = offer_block.settings.card_image | default: display_variant.featured_image | default: offer_product.featured_image
+  # A card image of its own (e.g. a PWP graphic) shows on this card and on the
+  # line it adds to the cart; the product keeps its usual pictures elsewhere.
+  # Singapore uses its own card image when there is one.
+  assign offer_card_image = offer_block.settings.card_image
+  if is_sg and offer_block.settings.card_image_sg != blank
+    assign offer_card_image = offer_block.settings.card_image_sg
+  endif
+  assign offer_image = offer_card_image | default: display_variant.featured_image | default: offer_product.featured_image
   assign product_url = offer_product.url
   if offer_variant != blank and configured_variant_id != blank
     assign product_url = offer_variant.url
@@ -171,8 +176,13 @@
     data-offer-card
     data-product-id="{{ offer_product.id }}"
     data-max-quantity="{{ max_quantity }}"
-    {%- comment -%} Malaysia only: the line added from this card keeps the card image in the cart (snippets/cart-products). {%- endcomment -%}
-    {% if offer_block.settings.card_image != blank and is_sg == false %}data-offer-image="{{ offer_block.settings.card_image | image_url: width: 500 }}"{% endif %}
+    {%- comment -%}
+      The line added from this card keeps the card images (Malaysia, Singapore)
+      and the cart shows that market's one (snippets/cart-products). Singapore
+      gets a picture in the cart only from its own card image.
+    {%- endcomment -%}
+    {% if offer_block.settings.card_image != blank %}data-offer-image="{{ offer_block.settings.card_image | image_url: width: 500 }}"{% endif %}
+    {% if offer_block.settings.card_image_sg != blank %}data-offer-image-sg="{{ offer_block.settings.card_image_sg | image_url: width: 500 }}"{% endif %}
     {{ offer_block.shopify_attributes }}
   >
     <a class="cart-offers-tabs__card-link" href="{{ product_url }}">

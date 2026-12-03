@@ -42,8 +42,19 @@
     return {
       id: parseInt(card.getAttribute('data-variant-id'), 10),
       max: parseInt(card.getAttribute('data-max'), 10) || 0,
-      title: card.getAttribute('data-title') || 'PWP item'
+      title: card.getAttribute('data-title') || 'PWP item',
+      image: card.getAttribute('data-image') || '',
+      imageSg: card.getAttribute('data-image-sg') || ''
     };
+  }
+
+  /* Hidden line properties: the limit, and the PWP pictures the cart page
+     shows for this line (Malaysia / Singapore, snippets/cart-products.liquid). */
+  function lineProperties(c) {
+    var props = { _apgo_pwp_max: String(c.max) };
+    if (c.image) props._apgo_offer_image = c.image;
+    if (c.imageSg) props._apgo_offer_image_sg = c.imageSg;
+    return props;
   }
 
   function render(cart) {
@@ -129,7 +140,7 @@
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            items: [{ id: c.id, quantity: 1, properties: { _apgo_pwp_max: String(c.max) } }]
+            items: [{ id: c.id, quantity: 1, properties: lineProperties(c) }]
           })
         }).then(function (r) {
           return r.json().then(function (data) {

@@ -140,6 +140,11 @@ async function main() {
   assert.equal((await renderImage('//store.invalid/cdn/shop/files/pwp.jpg')).trim(), 'https://store.invalid/cdn/shop/files/pwp.jpg');
   assert.equal((await renderImage('https://evil.invalid/cdn/shop/files/pwp.jpg')).trim(), '');
   assert.equal((await renderImage('https://store.invalid@evil.invalid/cdn/shop/files/pwp.jpg')).trim(), '');
+  // Singapore shows only the line's Singapore image, checked the same way.
+  const renderImageSg = props => liquid.parseAndRender(imageTemplate, { ...context, localization: { country: { iso_code: 'SG' } }, item: { properties: props } });
+  assert.equal((await renderImageSg({ _apgo_offer_image: '//store.invalid/cdn/shop/files/my.jpg' })).trim(), '');
+  assert.equal((await renderImageSg({ _apgo_offer_image: '//store.invalid/cdn/shop/files/my.jpg', _apgo_offer_image_sg: '//store.invalid/cdn/shop/files/sg.jpg' })).trim(), 'https://store.invalid/cdn/shop/files/sg.jpg');
+  assert.equal((await renderImageSg({ _apgo_offer_image_sg: 'https://evil.invalid/cdn/shop/files/sg.jpg' })).trim(), '');
   for (const file of ['Store-Pickup-Modal', 'invoice-selector', 'cvs-selector']) assert.ok(!fs.existsSync(path.join(ROOT, 'sections', file + '.liquid')));
   console.log('PASS: telemetry privacy, error reports, campaign analytics, cart output encoding, upload URL validation, and legacy section removal.');
 }

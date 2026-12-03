@@ -6,11 +6,13 @@
   - the item that goes into the cart (product, and an option id if it should
     not be the first available one);
   - its own PWP image (Malaysia, and Singapore if different). The image is a
-    file picked in the block, not product media, so it shows only here: the
-    product page gallery, collections, the cart and checkout keep the item's
-    normal image.
-  Add puts only that item in the cart, quantity 1, with the hidden line
-  property _apgo_pwp_max (snippets/cart-products.liquid caps the line at it).
+    file picked in the block, not product media, so it shows here and on the
+    PWP line in the cart page; the item's own page, collections and checkout
+    keep its normal image. The picture links to the item's page.
+  Add puts only that item in the cart, quantity 1, with hidden line
+  properties: _apgo_pwp_max (snippets/cart-products.liquid caps the line at
+  it) and _apgo_offer_image / _apgo_offer_image_sg (the cart shows that
+  market's picture for the line).
   The PWP price is an AIOD discount set up separately; the price text in the
   block is display only, next to the item's own price struck through.
 
@@ -81,11 +83,10 @@
       endif
 
       assign apgo_pwp_image = apgo_pwp_s.image
+      assign apgo_pwp_image_sg = apgo_pwp_s.image_sg | default: apgo_pwp_s.image
       assign apgo_pwp_price = apgo_pwp_s.price | strip
       if apgo_pwp_market == 'SG'
-        if apgo_pwp_s.image_sg != blank
-          assign apgo_pwp_image = apgo_pwp_s.image_sg
-        endif
+        assign apgo_pwp_image = apgo_pwp_image_sg
         assign apgo_pwp_price = apgo_pwp_s.price_sg | strip
       endif
       if apgo_pwp_image == blank
@@ -103,17 +104,21 @@
       data-variant-id="{{ apgo_pwp_variant.id }}"
       data-max="{{ apgo_pwp_max }}"
       data-title="{{ apgo_pwp_name | escape }}"
+      {%- if apgo_pwp_s.image != blank %} data-image="{{ apgo_pwp_s.image | image_url: width: 500 }}"{% endif %}
+      {%- if apgo_pwp_image_sg != blank %} data-image-sg="{{ apgo_pwp_image_sg | image_url: width: 500 }}"{% endif %}
       {{ apgo_pwp_block.shopify_attributes }}
     >
-      {{ apgo_pwp_image
-        | image_url: width: 800
-        | image_tag:
-          class: 'apgo-pdp-pwp__img',
-          widths: '300, 400, 600, 800',
-          sizes: '(min-width: 1024px) 240px, calc(50vw - 30px)',
-          loading: 'lazy',
-          alt: apgo_pwp_image.alt
-      }}
+      <a class="apgo-pdp-pwp__link" href="{{ apgo_pwp_variant.url }}">
+        {{ apgo_pwp_image
+          | image_url: width: 800
+          | image_tag:
+            class: 'apgo-pdp-pwp__img',
+            widths: '300, 400, 600, 800',
+            sizes: '(min-width: 1024px) 240px, calc(50vw - 30px)',
+            loading: 'lazy',
+            alt: apgo_pwp_image.alt
+        }}
+      </a>
       <div class="apgo-pdp-pwp__foot">
         {%- if apgo_pwp_price != blank -%}
           <p class="apgo-pdp-pwp__price">
@@ -197,6 +202,8 @@
       border-radius: 10px;
       background: #0b0b0b;
     }
+    .apgo-pdp-pwp__link { display: block; }
+    .apgo-pdp-pwp__link:focus-visible { outline: 2px solid #f08418; outline-offset: -2px; }
     .apgo-pdp-pwp__img {
       display: block;
       width: 100%;
