@@ -139,6 +139,8 @@
           "type": "offer_item",
           "settings": {
             "tab_slot": "tab_1",
+            "card_image": "shopify://shop_images/PWP_MY_Glass_Hard_Set.jpg",
+            "card_image_sg": "shopify://shop_images/PWP_SG_Glass_Hard_Set.jpg",
             "product": "apgo-windshield-oil-film-remover-perfect-glass-restorer-quartz-glass-coating",
             "variant_id": "46971481260186",
             "price_mode": "promo",
@@ -151,6 +153,8 @@
           "type": "offer_item",
           "settings": {
             "tab_slot": "tab_1",
+            "card_image": "shopify://shop_images/PWP_MY_Interior_Set.jpg",
+            "card_image_sg": "shopify://shop_images/PWP_SG_Interior_Set.jpg",
             "product": "pwp-apgo-car-interior-bundle",
             "variant_id": "68489429942426",
             "price_mode": "promo",
