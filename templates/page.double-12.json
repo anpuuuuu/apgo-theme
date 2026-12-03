@@ -102,7 +102,7 @@
             "heading": "Titanium Coating",
             "message": "4th Anniversary special: free gifts and free shipping.",
             "anchor_id": "titanium",
-            "banner": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp",
+            "banner": "shopify://shop_images/MY_Titanium.jpg",
             "product": "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
             "variant_id": "",
             "product_sg": "",
@@ -118,8 +118,7 @@
             "counter_milestone_total": "500",
             "counter_release_total": "88",
             "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0",
-            "banner_sg": ""
+            "counter_flow_baseline": "0"
           }
         },
         "deal_glaze": {
@@ -129,7 +128,7 @@
             "heading": "Atomic Glaze Coating",
             "message": "4th Anniversary special: buy 2, get free gifts and free shipping.",
             "anchor_id": "glaze",
-            "banner": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp",
+            "banner": "shopify://shop_images/MY_Glaze.jpg",
             "product": "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
             "variant_id": "",
             "product_sg": "",
@@ -145,20 +144,41 @@
             "counter_milestone_total": "500",
             "counter_release_total": "88",
             "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0",
-            "banner_sg": ""
+            "counter_flow_baseline": "0"
+          }
+        },
+        "product_carousel_kEdhgy": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "PROMOTION DEALS",
+            "message": "",
+            "sub_label": "",
+            "anchor_id": "",
+            "badge_text": "",
+            "badge_texts": "",
+            "products": [
+              "apgo-car-windshield-oil-film-remover-perfect-glass-restorer",
+              "apgo-windshield-oil-film-remover-perfect-glass-restorer-quartz-glass-coating",
+              "apgo-car-paint-polish-cream-white-restorer"
+            ],
+            "variant_ids": "",
+            "hide_compare_at": false,
+            "show_promo_limit": false,
+            "show_scroll_cue": false,
+            "view_all_link": ""
           }
         },
         "deal_aurora": {
           "type": "promo_banner",
           "settings": {
-            "market_visibility": "sg",
+            "market_visibility": "both",
             "heading": "Atomic Aurora Coating",
             "message": "Year End special: free gifts and free shipping.",
             "anchor_id": "aurora",
-            "banner": "",
             "product": "",
             "variant_id": "",
+            "banner_sg": "shopify://shop_images/SG_Aurora.jpg",
             "product_sg": "apgo-4th-anniversary-special-aurora-coating",
             "variant_id_sg": "",
             "cta_mode": "add_buy",
@@ -172,14 +192,14 @@
             "counter_milestone_total": "500",
             "counter_release_total": "88",
             "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0",
-            "banner_sg": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp"
+            "counter_flow_baseline": "0"
           }
         }
       },
       "block_order": [
         "deal_titanium",
         "deal_glaze",
+        "product_carousel_kEdhgy",
         "deal_aurora"
       ],
       "name": "Event Collection Grid",
