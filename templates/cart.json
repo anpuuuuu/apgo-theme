@@ -75,6 +75,27 @@
     "cart_offers_tabs": {
       "type": "cart-offers-tabs",
       "blocks": {
+        "tab_bHyPrh": {
+          "type": "tab",
+          "settings": {
+            "enabled": true,
+            "market_visibility": "all",
+            "slot": "tab_1",
+            "label": "4th Anniversary PWP",
+            "subtitle_my": "",
+            "subtitle_sg": "",
+            "audience": "all",
+            "trigger_products": [
+              "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
+              "apgo-4th-anniversary-special-aurora-coating",
+              "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp"
+            ],
+            "trigger_variant_ids": "",
+            "trigger_min_quantity": 1,
+            "view_all_label": "",
+            "view_all_url": ""
+          }
+        },
         "tab_glaze": {
           "type": "tab",
           "settings": {
@@ -90,25 +111,6 @@
             ],
             "trigger_variant_ids": "47521770668186",
             "trigger_min_quantity": 1,
-            "view_all_label": "",
-            "view_all_url": ""
-          }
-        },
-        "tab_detergent": {
-          "type": "tab",
-          "settings": {
-            "enabled": true,
-            "market_visibility": "my",
-            "slot": "tab_3",
-            "label": "11.11 PWP",
-            "subtitle_my": "Exclusive add-on with Laundry Value Bundle · RM11.11 each, 1 per order",
-            "subtitle_sg": "",
-            "audience": "trigger",
-            "trigger_products": [
-              "apgo-laundry-detergent-1l-promotion-copy"
-            ],
-            "trigger_variant_ids": "",
-            "trigger_min_quantity": 4,
             "view_all_label": "",
             "view_all_url": ""
           }
@@ -133,23 +135,16 @@
             "view_all_url": ""
           }
         },
-        "tab_pxghyY": {
-          "type": "tab",
+        "offer_item_fQrQqb": {
+          "type": "offer_item",
           "settings": {
-            "enabled": false,
-            "market_visibility": "all",
-            "slot": "tab_5",
-            "label": "Crystal PWP",
-            "subtitle_my": "Special price for Merdeka Promo · 2 set per product, per order",
-            "subtitle_sg": "Special price for merdeka Promo · 2 set per product, per order",
-            "audience": "trigger",
-            "trigger_products": [
-              "jc-birthday-special-atomic-crystal-plus-promotion"
-            ],
-            "trigger_variant_ids": "",
-            "trigger_min_quantity": 1,
-            "view_all_label": "",
-            "view_all_url": ""
+            "tab_slot": "tab_1",
+            "product": "apgo-windshield-oil-film-remover-perfect-glass-restorer-quartz-glass-coating",
+            "variant_id": "46971481260186",
+            "price_mode": "promo",
+            "promo_price_my": "RM 88",
+            "promo_price_sg": "$ 39.9",
+            "max_quantity": 0
           }
         },
         "glaze_paint": {
@@ -198,66 +193,6 @@
             "promo_price_my": "RM 9.90",
             "promo_price_sg": "",
             "max_quantity": 2
-          }
-        },
-        "detergent_floor": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_3",
-            "product": "apgo-floor-cleaner-500ml-copy",
-            "variant_id": "",
-            "price_mode": "promo",
-            "promo_price_my": "RM11.11",
-            "promo_price_sg": "",
-            "max_quantity": 1
-          }
-        },
-        "pwp_kitchen_cleaner": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_3",
-            "product": "apgo-kitchen-cleaner-500ml-copy",
-            "variant_id": "",
-            "price_mode": "promo",
-            "promo_price_my": "RM11.11",
-            "promo_price_sg": "",
-            "max_quantity": 1
-          }
-        },
-        "detergent_shoe": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_3",
-            "product": "apgo-shoe-cleaner-300ml-copy",
-            "variant_id": "",
-            "price_mode": "promo",
-            "promo_price_my": "RM11.11",
-            "promo_price_sg": "",
-            "max_quantity": 1
-          }
-        },
-        "pwp_water_spot": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_3",
-            "product": "pwp-apgo-household-water-spot-remover-300ml",
-            "variant_id": "",
-            "price_mode": "promo",
-            "promo_price_my": "RM11.11",
-            "promo_price_sg": "",
-            "max_quantity": 1
-          }
-        },
-        "detergent_tencel": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_3",
-            "product": "apgo-tencel-laundry-detergent-500ml-copy-1",
-            "variant_id": "",
-            "price_mode": "promo",
-            "promo_price_my": "RM11.11",
-            "promo_price_sg": "",
-            "max_quantity": 1
           }
         },
         "offer_item_XVrdXC": {
@@ -319,92 +254,22 @@
             "promo_price_sg": "$ 3.9",
             "max_quantity": 0
           }
-        },
-        "offer_item_cWQE7G": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_5",
-            "product": "apgo-car-interior-eco-friendly-cleaner",
-            "variant_id": "46971435679898",
-            "price_mode": "promo",
-            "promo_price_my": "RM 18.8",
-            "promo_price_sg": "$ 7.9",
-            "max_quantity": 2
-          }
-        },
-        "offer_item_anEBA6": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_5",
-            "product": "apgo-atomic-crystal-car-nano-coating-refill-pack",
-            "variant_id": "",
-            "price_mode": "promo",
-            "promo_price_my": "RM 19.9",
-            "promo_price_sg": "$ 8.8",
-            "max_quantity": 2
-          }
-        },
-        "offer_item_VdcC9d": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_5",
-            "product": "apgo-car-wash-shampoo-special-formula-refill-pack",
-            "variant_id": "",
-            "price_mode": "promo",
-            "promo_price_my": "RM 8.8",
-            "promo_price_sg": "$ 3.9",
-            "max_quantity": 2
-          }
-        },
-        "offer_item_9nMDRk": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_5",
-            "product": "apgo-glass-cleaner-500ml",
-            "variant_id": "46901363081370",
-            "price_mode": "promo",
-            "promo_price_my": "RM 15.8",
-            "promo_price_sg": "$ 6.9",
-            "max_quantity": 2
-          }
-        },
-        "offer_item_Dat3yQ": {
-          "type": "offer_item",
-          "settings": {
-            "tab_slot": "tab_5",
-            "product": "apgo-microfiber-pro-car-coating-cloth-30cm-x-30cm-1-pcs",
-            "variant_id": "",
-            "price_mode": "promo",
-            "promo_price_my": "RM 9.9",
-            "promo_price_sg": "$ 3.9",
-            "max_quantity": 2
-          }
         }
       },
       "block_order": [
+        "tab_bHyPrh",
         "tab_glaze",
-        "tab_detergent",
         "tab_RdreJB",
-        "tab_pxghyY",
+        "offer_item_fQrQqb",
         "glaze_paint",
         "glaze_wheel",
         "glaze_sprayer",
         "offer_item_V8Xzyb",
-        "detergent_floor",
-        "pwp_kitchen_cleaner",
-        "detergent_shoe",
-        "pwp_water_spot",
-        "detergent_tencel",
         "offer_item_XVrdXC",
         "offer_item_U3FEd8",
         "offer_item_X8EMPn",
         "offer_item_HxKrDn",
-        "offer_item_fwnJge",
-        "offer_item_cWQE7G",
-        "offer_item_anEBA6",
-        "offer_item_VdcC9d",
-        "offer_item_9nMDRk",
-        "offer_item_Dat3yQ"
+        "offer_item_fwnJge"
       ],
       "name": "Cart offers tabs",
       "settings": {
