@@ -144,7 +144,19 @@
             "price_mode": "promo",
             "promo_price_my": "RM 88",
             "promo_price_sg": "$ 39.9",
-            "max_quantity": 0
+            "max_quantity": 2
+          }
+        },
+        "offer_item_9rfGFA": {
+          "type": "offer_item",
+          "settings": {
+            "tab_slot": "tab_1",
+            "product": "pwp-apgo-car-interior-bundle",
+            "variant_id": "68489429942426",
+            "price_mode": "promo",
+            "promo_price_my": "RM 35",
+            "promo_price_sg": "$ 16.9",
+            "max_quantity": 2
           }
         },
         "glaze_paint": {
@@ -261,6 +273,7 @@
         "tab_glaze",
         "tab_RdreJB",
         "offer_item_fQrQqb",
+        "offer_item_9rfGFA",
         "glaze_paint",
         "glaze_wheel",
         "glaze_sprayer",
