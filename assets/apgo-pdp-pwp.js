@@ -6,6 +6,9 @@
  * the line (snippets/cart-products.liquid). The PWP price itself comes from
  * an AIOD discount; nothing here changes prices.
  *
+ * Add stays off ("Add coating first") until one of the card's coatings
+ * (data-needs, product ids) is in the cart.
+ *
  * The card shows how many are already in the cart ("1 of 2 in your cart")
  * and turns the button off at the limit. It reads /cart.js once on load and
  * again after each add or any cart:updated event.
@@ -44,8 +47,18 @@
       max: parseInt(card.getAttribute('data-max'), 10) || 0,
       title: card.getAttribute('data-title') || 'PWP item',
       image: card.getAttribute('data-image') || '',
-      imageSg: card.getAttribute('data-image-sg') || ''
+      imageSg: card.getAttribute('data-image-sg') || '',
+      needs: (card.getAttribute('data-needs') || '').split(',').map(Number).filter(Boolean)
     };
+  }
+
+  /* PWP opens only once one of the card's coatings (product ids in
+     data-needs) is in the cart; PWP lines themselves don't count. */
+  function unlocked(cart, needs) {
+    if (!needs.length) return true;
+    return (cart && cart.items ? cart.items : []).some(function (item) {
+      return needs.indexOf(item.product_id) !== -1 && !(item.properties || {})._apgo_pwp_max;
+    });
   }
 
   /* Hidden line properties: the limit, and the PWP pictures the cart page
@@ -65,8 +78,10 @@
       if (!btn || btn.getAttribute('data-sold-out') === 'true') return;
       var n = pwpQuantity(cart, c.id);
       var full = c.max > 0 && n >= c.max;
-      btn.disabled = full;
-      if (full) btn.textContent = c.max === 1 ? '✓ In your cart' : 'Limit reached';
+      var open = unlocked(cart, c.needs);
+      btn.disabled = full || !open;
+      if (!open) btn.textContent = 'Add coating first';
+      else if (full) btn.textContent = c.max === 1 ? '✓ In your cart' : 'Limit reached';
       else btn.textContent = n > 0 ? '+ Add another' : '+ Add';
       if (count) {
         /* Before adding: the limit as a grey note. After: how many are in. */
@@ -103,12 +118,6 @@
     }
   }
 
-  /* Sold-out cards are rendered disabled; keep them that way. */
-  cards.forEach(function (card) {
-    var btn = card.querySelector('[data-apgo-pwp-add]');
-    if (btn && btn.disabled) btn.setAttribute('data-sold-out', 'true');
-  });
-
   readCart().then(render).catch(function () {});
   document.addEventListener('cart:updated', function (event) {
     var cart = event && event.detail && event.detail.cart;
@@ -131,6 +140,10 @@
 
     readCart()
       .then(function (cart) {
+        if (!unlocked(cart, c.needs)) {
+          render(cart);
+          return Promise.reject({ code: 'locked' });
+        }
         if (c.max > 0 && pwpQuantity(cart, c.id) >= c.max) {
           render(cart);
           return Promise.reject({ code: 'max', max: c.max });
@@ -157,6 +170,10 @@
       .catch(function (error) {
         if (error && error.code === 'max') {
           errorToast('Limited to ' + error.max + ' per order.');
+          return;
+        }
+        if (error && error.code === 'locked') {
+          errorToast('Add the coating to your cart first.');
           return;
         }
         btn.textContent = label;
