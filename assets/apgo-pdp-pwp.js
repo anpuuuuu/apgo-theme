@@ -1,0 +1,158 @@
+/*
+ * PWP cards on v3 product pages (snippets/apgo-pdp-pwp.liquid).
+ *
+ * Each card's Add button puts only that PWP item in the cart (quantity 1)
+ * with the hidden line property _apgo_pwp_max, which the cart uses to cap
+ * the line (snippets/cart-products.liquid). The PWP price itself comes from
+ * an AIOD discount; nothing here changes prices.
+ *
+ * The card shows how many are already in the cart ("1 of 2 in your cart")
+ * and turns the button off at the limit. It reads /cart.js once on load and
+ * again after each add or any cart:updated event.
+ *
+ * Header count, toasts: window.apgoSyncCartUi / apgoShowCartToast /
+ * apgoShowCartErrorToast from assets/apgo-cc-pdp-picker.js, with a plain
+ * fallback if that script has not run.
+ */
+(function () {
+  var root = document.querySelector('[data-apgo-pdp-pwp]');
+  if (!root) return;
+  var cards = Array.prototype.slice.call(root.querySelectorAll('[data-apgo-pwp-card]'));
+  if (!cards.length) return;
+  var busy = false;
+
+  function readCart() {
+    return fetch('/cart.js', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      .then(function (r) {
+        if (!r.ok) return Promise.reject({ status: r.status });
+        return r.json();
+      });
+  }
+
+  /* Only lines added from these cards count toward the PWP limit; the same
+     item bought on its own is a separate line without the property. */
+  function pwpQuantity(cart, variantId) {
+    return (cart && cart.items ? cart.items : []).reduce(function (n, item) {
+      var props = item.properties || {};
+      return item.variant_id === variantId && props._apgo_pwp_max ? n + item.quantity : n;
+    }, 0);
+  }
+
+  function cardState(card) {
+    return {
+      id: parseInt(card.getAttribute('data-variant-id'), 10),
+      max: parseInt(card.getAttribute('data-max'), 10) || 0,
+      title: card.getAttribute('data-title') || 'PWP item'
+    };
+  }
+
+  function render(cart) {
+    cards.forEach(function (card) {
+      var c = cardState(card);
+      var btn = card.querySelector('[data-apgo-pwp-add]');
+      var count = card.querySelector('[data-apgo-pwp-count]');
+      if (!btn || btn.getAttribute('data-sold-out') === 'true') return;
+      var n = pwpQuantity(cart, c.id);
+      var full = c.max > 0 && n >= c.max;
+      btn.disabled = full;
+      btn.textContent = full ? 'Limit reached' : (n > 0 ? '+ Add another' : '+ Add');
+      if (count) {
+        count.hidden = n === 0;
+        count.textContent = n === 0 ? '' : (c.max > 0 ? n + ' of ' + c.max + ' in your cart' : n + ' in your cart');
+      }
+    });
+  }
+
+  function syncUi(cart) {
+    if (typeof window.apgoSyncCartUi === 'function') {
+      window.apgoSyncCartUi(cart);
+      return;
+    }
+    document.dispatchEvent(new CustomEvent('cart:update', {
+      bubbles: true,
+      detail: { resource: cart, sourceId: 'apgo-pdp-pwp', data: { itemCount: cart.item_count, source: 'apgo-pdp-pwp', sections: {} } }
+    }));
+    document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
+  }
+
+  function toast(title, sub) {
+    if (typeof window.apgoShowCartToast === 'function') window.apgoShowCartToast(title, sub);
+  }
+
+  function errorToast(message) {
+    if (typeof window.apgoShowCartErrorToast === 'function') {
+      window.apgoShowCartErrorToast(message);
+    } else {
+      window.alert(message);
+    }
+  }
+
+  /* Sold-out cards are rendered disabled; keep them that way. */
+  cards.forEach(function (card) {
+    var btn = card.querySelector('[data-apgo-pwp-add]');
+    if (btn && btn.disabled) btn.setAttribute('data-sold-out', 'true');
+  });
+
+  readCart().then(render).catch(function () {});
+  document.addEventListener('cart:updated', function (event) {
+    var cart = event && event.detail && event.detail.cart;
+    if (cart && cart.items) render(cart);
+    else readCart().then(render).catch(function () {});
+  });
+
+  root.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-apgo-pwp-add]');
+    if (!btn || btn.disabled || busy) return;
+    var card = btn.closest('[data-apgo-pwp-card]');
+    if (!card) return;
+    var c = cardState(card);
+    if (!c.id) return;
+
+    busy = true;
+    btn.setAttribute('aria-busy', 'true');
+    var label = btn.textContent;
+    btn.textContent = 'Adding…';
+
+    readCart()
+      .then(function (cart) {
+        if (c.max > 0 && pwpQuantity(cart, c.id) >= c.max) {
+          render(cart);
+          return Promise.reject({ code: 'max', max: c.max });
+        }
+        return fetch('/cart/add.js', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            items: [{ id: c.id, quantity: 1, properties: { _apgo_pwp_max: String(c.max) } }]
+          })
+        }).then(function (r) {
+          return r.json().then(function (data) {
+            return r.ok ? data : Promise.reject(data);
+          });
+        });
+      })
+      .then(readCart)
+      .then(function (cart) {
+        syncUi(cart);
+        render(cart);
+        toast(c.title, 'Added to cart · PWP');
+      })
+      .catch(function (error) {
+        if (error && error.code === 'max') {
+          errorToast('Limited to ' + error.max + ' per order.');
+          return;
+        }
+        btn.textContent = label;
+        var message = error && (error.description || error.message);
+        errorToast(message && !/failed to fetch|network|load failed/i.test(String(message))
+          ? String(message)
+          : 'Please check your connection and try again.');
+        readCart().then(render).catch(function () {});
+      })
+      .then(function () {
+        busy = false;
+        btn.removeAttribute('aria-busy');
+      });
+  });
+})();

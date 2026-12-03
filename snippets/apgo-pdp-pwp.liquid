@@ -1,0 +1,268 @@
+{%- doc -%}
+  PWP (purchase with purchase) cards under the product banner on APGO v3
+  product pages (2026-12-03, first used for the 4th Anniversary coating
+  promos). Each "PWP item" block of the section picks:
+  - the product pages it shows on, and for which market;
+  - the item that goes into the cart (product, and an option id if it should
+    not be the first available one);
+  - its own PWP image (Malaysia, and Singapore if different). The image is a
+    file picked in the block, not product media, so it shows only here: the
+    product page gallery, collections, the cart and checkout keep the item's
+    normal image.
+  Add puts only that item in the cart, quantity 1, with the hidden line
+  property _apgo_pwp_max (snippets/cart-products.liquid caps the line at it).
+  The PWP price is an AIOD discount set up separately; the price text in the
+  block is display only, next to the item's own price struck through.
+
+  Left out: an item the shopper's market can't buy (all_products is empty for
+  it there), a block without an image for this market, or a missing option.
+
+  Rendered right after snippets/apgo-pdp-banner.liquid at the end of
+  .apgo-cc-pdp__buy-col (sections/apgo_product_page_v3.liquid). Script:
+  assets/apgo-pdp-pwp.js.
+
+  @param {array} blocks - Section blocks; uses those of type pwp_item.
+  @param {product} product - Current product.
+  @param {string} [heading] - Title above the cards.
+  @param {string} [note] - Small line next to the title.
+{%- enddoc -%}
+{%- liquid
+  assign apgo_pwp_market = localization.country.iso_code
+  assign apgo_pwp_count = 0
+-%}
+{%- capture apgo_pwp_cards -%}
+  {%- for apgo_pwp_block in blocks -%}
+    {%- liquid
+      if apgo_pwp_block.type != 'pwp_item'
+        continue
+      endif
+      assign apgo_pwp_s = apgo_pwp_block.settings
+      if apgo_pwp_s.market == 'my' and apgo_pwp_market != 'MY'
+        continue
+      endif
+      if apgo_pwp_s.market == 'sg' and apgo_pwp_market != 'SG'
+        continue
+      endif
+
+      assign apgo_pwp_here = false
+      for apgo_pwp_page in apgo_pwp_s.products
+        if apgo_pwp_page.id == product.id
+          assign apgo_pwp_here = true
+          break
+        endif
+      endfor
+      unless apgo_pwp_here
+        continue
+      endunless
+
+      assign apgo_pwp_item = apgo_pwp_s.pwp_product
+      if apgo_pwp_item == blank
+        continue
+      endif
+      assign apgo_pwp_live = all_products[apgo_pwp_item.handle]
+      if apgo_pwp_live == blank or apgo_pwp_live.id == blank
+        continue
+      endif
+
+      assign apgo_pwp_variant = blank
+      assign apgo_pwp_variant_id = apgo_pwp_s.variant_id | strip | plus: 0
+      if apgo_pwp_variant_id > 0
+        for apgo_pwp_v in apgo_pwp_live.variants
+          if apgo_pwp_v.id == apgo_pwp_variant_id
+            assign apgo_pwp_variant = apgo_pwp_v
+            break
+          endif
+        endfor
+      else
+        assign apgo_pwp_variant = apgo_pwp_live.selected_or_first_available_variant
+      endif
+      if apgo_pwp_variant == blank
+        continue
+      endif
+
+      assign apgo_pwp_image = apgo_pwp_s.image
+      assign apgo_pwp_price = apgo_pwp_s.price | strip
+      if apgo_pwp_market == 'SG'
+        if apgo_pwp_s.image_sg != blank
+          assign apgo_pwp_image = apgo_pwp_s.image_sg
+        endif
+        assign apgo_pwp_price = apgo_pwp_s.price_sg | strip
+      endif
+      if apgo_pwp_image == blank
+        continue
+      endif
+
+      assign apgo_pwp_name = apgo_pwp_s.title | strip | default: apgo_pwp_live.title
+      assign apgo_pwp_max = apgo_pwp_s.limit | plus: 0 | at_least: 1
+      assign apgo_pwp_was = apgo_pwp_variant.price | money | replace: ' MYR', '' | replace: 'MYR', '' | strip
+      assign apgo_pwp_count = apgo_pwp_count | plus: 1
+    -%}
+    <li
+      class="apgo-pdp-pwp__card"
+      data-apgo-pwp-card
+      data-variant-id="{{ apgo_pwp_variant.id }}"
+      data-max="{{ apgo_pwp_max }}"
+      data-title="{{ apgo_pwp_name | escape }}"
+      {{ apgo_pwp_block.shopify_attributes }}
+    >
+      {{ apgo_pwp_image
+        | image_url: width: 800
+        | image_tag:
+          class: 'apgo-pdp-pwp__img',
+          widths: '300, 400, 600, 800',
+          sizes: '(min-width: 1024px) 240px, calc(50vw - 30px)',
+          loading: 'lazy',
+          alt: apgo_pwp_image.alt
+      }}
+      <div class="apgo-pdp-pwp__foot">
+        {%- if apgo_pwp_price != blank -%}
+          <p class="apgo-pdp-pwp__price">
+            <strong>{{ apgo_pwp_price | escape }}</strong>
+            {%- if apgo_pwp_was != apgo_pwp_price %} <s>{{ apgo_pwp_was }}</s>{% endif -%}
+          </p>
+        {%- endif -%}
+        <button
+          type="button"
+          class="apgo-pdp-pwp__add"
+          data-apgo-pwp-add
+          aria-label="Add {{ apgo_pwp_name | escape }} to cart"
+          {% unless apgo_pwp_variant.available %}disabled{% endunless %}
+        >
+          {%- if apgo_pwp_variant.available -%}+ Add{%- else -%}Sold out{%- endif -%}
+        </button>
+        <p class="apgo-pdp-pwp__count" data-apgo-pwp-count hidden></p>
+      </div>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if apgo_pwp_count > 0 -%}
+  <section class="apgo-pdp-pwp" data-apgo-pdp-pwp aria-labelledby="ApgoPdpPwpTitle">
+    <div class="apgo-pdp-pwp__head">
+      <h2 class="apgo-pdp-pwp__title" id="ApgoPdpPwpTitle">{{ heading | default: 'Purchase with Purchase' | escape }}</h2>
+      {%- if note != blank -%}
+        <p class="apgo-pdp-pwp__note">{{ note | escape }}</p>
+      {%- endif -%}
+    </div>
+    <ul class="apgo-pdp-pwp__grid{% if apgo_pwp_count == 1 %} apgo-pdp-pwp__grid--single{% endif %}" role="list">
+      {{- apgo_pwp_cards -}}
+    </ul>
+  </section>
+  <style>
+    .apgo-pdp-pwp {
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid rgba(240, 132, 24, 0.35);
+      border-radius: 12px;
+      background: #141414;
+      color: #f4f4f5;
+    }
+    .apgo-pdp-pwp__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .apgo-pdp-pwp__title {
+      margin: 0;
+      color: #f08418;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .apgo-pdp-pwp__note {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .apgo-pdp-pwp__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .apgo-pdp-pwp__grid--single { grid-template-columns: minmax(0, 260px); }
+    .apgo-pdp-pwp__card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: #0b0b0b;
+    }
+    .apgo-pdp-pwp__img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+    .apgo-pdp-pwp__foot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+      padding: 10px;
+    }
+    .apgo-pdp-pwp__price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 6px;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .apgo-pdp-pwp__price strong {
+      color: #f08418;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .apgo-pdp-pwp__price s {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .apgo-pdp-pwp__add {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 2px solid #f08418;
+      border-radius: 10px;
+      background: transparent;
+      color: #f08418;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, opacity .15s ease;
+    }
+    .apgo-pdp-pwp__add:hover:not(:disabled) { background: #f08418; color: #0b0b0b; }
+    .apgo-pdp-pwp__add:focus-visible { outline: 2px solid #f08418; outline-offset: 3px; }
+    .apgo-pdp-pwp__add:disabled {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.55);
+      cursor: not-allowed;
+    }
+    .apgo-pdp-pwp__add[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+    .apgo-pdp-pwp__count {
+      margin: 0;
+      color: #8be39a;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .apgo-pdp-pwp__add { transition: none; }
+    }
+  </style>
+  <script src="{{ 'apgo-pdp-pwp.js' | asset_url }}" defer></script>
+{%- endif -%}

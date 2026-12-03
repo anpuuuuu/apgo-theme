@@ -4593,34 +4593,21 @@
       </div>
 
       {%- comment -%}
-        ============================================================
-        Car Care inline price / promo / variant / qty / shipping / CTA
-        (Phase 2: replaces the old modal-only variant flow.)
-        - Money values use Shopify's `money` filter so MY/SG/TW currencies
-          render correctly per the active market.
-        - Labels in English (Limited time deal / Save / Quantity / In stock /
-          Out of stock / Add to cart / Buy now) per user direction.
-        - Wraps in <form.apgo-cc-pdp__form> so apgo-cc-buybar.js can read
-          variant id + quantity via FormData.
-        ============================================================
+        Inline price / promo / variant / qty / shipping / CTA. Money via `money`
+        (per market); English labels; <form.apgo-cc-pdp__form> feeds apgo-cc-buybar.js.
       {%- endcomment -%}
       {%- assign on_sale = false -%}
       {%- if product.compare_at_price > product.price -%}{%- assign on_sale = true -%}{%- endif -%}
       {%- assign save_amount = product.compare_at_price | minus: product.price -%}
 
       {%- comment -%}
-        Buy column wrapper — groups price card + promos + form + variants JSON so the
-        desktop 2-col grid can pull this entire block to the right (col 2) while leaving
-        the gallery + thumbs + title on the left. On mobile this wrapper is just a passive
-        block (display:contents-equivalent), no styles applied.
+        Buy column: price card, promos, form, banner, PWP. Desktop column 2; no styles on mobile.
       {%- endcomment -%}
       <div class="apgo-cc-pdp__buy-col">
 
       {%- comment -%}
-        Price card — boxed style with orange left border on sale; plain large on regular.
-        data-cents attributes carry raw cents so the inline JS can re-render via Intl.NumberFormat
-        using the active market currency (Liquid's `| money` defaults to shop currency, which can
-        mismatch the buyer's market in multi-market stores).
+        Price card (orange border on sale). data-cents lets the inline JS re-render in the
+        market's currency via Intl.NumberFormat.
       {%- endcomment -%}
       <div class="apgo-cc-pdp__price-card{% if on_sale %} apgo-cc-pdp__price-card--sale{% endif %}">
         {%- if on_sale -%}
@@ -5031,6 +5018,7 @@
       {%- endif -%}
 
       {%- render 'apgo-pdp-banner', banner_blocks: section.blocks, product: product -%}
+      {%- render 'apgo-pdp-pwp', blocks: section.blocks, product: product, heading: section.settings.pwp_heading, note: section.settings.pwp_note -%}
       </div>{%- comment -%} / .apgo-cc-pdp__buy-col {%- endcomment -%}
 
       {% if product.metafields.apgo.performance_metrics.value %}
@@ -7742,7 +7730,10 @@ document.addEventListener('DOMContentLoaded', function() {
     {
       "type": "paragraph",
       "content": "**上方 Description 區：** looping（**custom.looping_video**）、圖組（**custom.tab_description_images**）、主說明（description / **looping_description** / 副標）、其下為規格短文 **custom.variation**。**Description 分頁：** 圖組 **custom.description_pic**（列表・圖片檔）；未填維持空白占位。"
-    }
+    },
+    { "type": "header", "content": "PWP (purchase with purchase)" },
+    { "type": "text", "id": "pwp_heading", "label": "PWP title", "default": "Purchase with Purchase" },
+    { "type": "text", "id": "pwp_note", "label": "PWP note", "default": "PWP price applies with this coating in the same order." }
   ],
   "blocks": [
     {
@@ -7773,6 +7764,25 @@ document.addEventListener('DOMContentLoaded', function() {
         { "type": "url", "id": "link_sg", "label": "Singapore link (optional)", "info": "Leave empty to use the Malaysia / default link." },
         { "type": "text", "id": "cta_sg", "label": "Singapore button text (optional)", "info": "Leave empty to use the Malaysia / default button text." },
         { "type": "text", "id": "alt_sg", "label": "Singapore alt text (optional)" }
+      ]
+    },
+    {
+      "type": "pwp_item",
+      "name": "PWP item",
+      "limit": 20,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Name", "default": "PWP item" },
+        { "type": "product_list", "id": "products", "label": "Show on these products", "limit": 50 },
+        { "type": "select", "id": "market", "label": "Show to", "options": [{ "value": "all", "label": "Malaysia and Singapore" }, { "value": "my", "label": "Malaysia only" }, { "value": "sg", "label": "Singapore only" }], "default": "all" },
+        { "type": "product", "id": "pwp_product", "label": "PWP product (added to cart)" },
+        { "type": "text", "id": "variant_id", "label": "Option ID (empty = first available)" },
+        { "type": "number", "id": "limit", "label": "Limit per order", "default": 2 },
+        { "type": "header", "content": "Malaysia / default" },
+        { "type": "image_picker", "id": "image", "label": "PWP image (only shown here)" },
+        { "type": "text", "id": "price", "label": "PWP price text", "info": "e.g. RM88.00. Real price: AIOD." },
+        { "type": "header", "content": "Singapore" },
+        { "type": "image_picker", "id": "image_sg", "label": "Singapore image (empty = Malaysia's)" },
+        { "type": "text", "id": "price_sg", "label": "Singapore price text", "info": "e.g. $39.90" }
       ]
     },
     {

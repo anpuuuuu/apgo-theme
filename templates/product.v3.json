@@ -50,11 +50,51 @@
             "cta_sg": "",
             "alt_sg": ""
           }
+        },
+        "pwp_glass_hard_set": {
+          "type": "pwp_item",
+          "settings": {
+            "title": "Glass Hard Set",
+            "products": [
+              "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
+              "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
+              "apgo-4th-anniversary-special-aurora-coating"
+            ],
+            "market": "all",
+            "pwp_product": "apgo-windshield-oil-film-remover-perfect-glass-restorer-quartz-glass-coating",
+            "variant_id": "46971481260186",
+            "limit": 2,
+            "image": "shopify://shop_images/PWP_MY_Glass_Hard_Set.jpg",
+            "price": "RM88.00",
+            "image_sg": "shopify://shop_images/PWP_SG_Glass_Hard_Set.jpg",
+            "price_sg": "$39.90"
+          }
+        },
+        "pwp_interior_set": {
+          "type": "pwp_item",
+          "settings": {
+            "title": "Car Interior Set",
+            "products": [
+              "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
+              "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
+              "apgo-4th-anniversary-special-aurora-coating"
+            ],
+            "market": "all",
+            "pwp_product": "pwp-apgo-car-interior-bundle",
+            "variant_id": "68489429942426",
+            "limit": 2,
+            "image": "shopify://shop_images/PWP_MY_Interior_Set.jpg",
+            "price": "RM35.00",
+            "image_sg": "shopify://shop_images/PWP_SG_Interior_Set.jpg",
+            "price_sg": "$16.90"
+          }
         }
       },
       "block_order": [
         "product_banner_ThUmci",
-        "product_banner_PUGwRX"
+        "product_banner_PUGwRX",
+        "pwp_glass_hard_set",
+        "pwp_interior_set"
       ],
       "name": "APGO 商品頁 (v3)",
       "settings": {
@@ -92,7 +132,9 @@
         "deal_end_weekday": "off",
         "deal_end_time": "",
         "deal_loading_text": "Ends soon",
-        "deal_aria_label": "Deal countdown"
+        "deal_aria_label": "Deal countdown",
+        "pwp_heading": "Purchase with Purchase",
+        "pwp_note": "PWP price applies with this coating in the same order."
       }
     }
   },

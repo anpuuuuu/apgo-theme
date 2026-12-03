@@ -768,6 +768,70 @@
     }, 5200);
   }
 
+  /* The PWP cards under the product banner (assets/apgo-pdp-pwp.js) add
+     their own items and reuse these so the header count and toasts match. */
+  window.apgoShowCartToast = showAddedToCartToast;
+  window.apgoShowCartErrorToast = showCartErrorToast;
+  window.apgoSyncCartUi = syncCartUi;
+
+  /* Header count, cart-icon events and the stored count after a cart write. */
+  function syncCartUi(cart) {
+    /*
+      Cart update event — ONE properly-shaped CustomEvent matching
+      Horizon's <cart-icon> contract.
+        event.detail.data.itemCount  → number of items
+        event.detail.data.source     → 'apgo-cc-pdp' (NOT 'product-form-component',
+                                        so cart-icon treats itemCount as the
+                                        absolute new total, not a delta to add)
+      ⚠️ DO NOT dispatch a parallel `{ detail: { cart } }` shape on the
+      same event name — cart-icon reads `detail.data?.itemCount`, gets
+      undefined ?? 0, and HIDES the badge.
+      ⚠️ DO NOT `import('@theme/events')` — bare specifier, browsers can't
+      resolve it without a registered importmap; the dynamic import
+      rejects silently and the supposed "fallback" never fires.
+    */
+    document.dispatchEvent(new CustomEvent('cart:update', {
+      bubbles: true,
+      detail: {
+        resource: cart,
+        sourceId: 'apgo-cc-pdp',
+        data: {
+          itemCount: cart.item_count,
+          source: 'apgo-cc-pdp',
+          sections: {}
+        }
+      }
+    }));
+    /* Legacy event names for any app/theme code still listening to them */
+    document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { cart: cart } }));
+    document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
+
+    /* Direct DOM update — belt-and-braces in case the custom-element
+       upgrade is still pending or any other listener overrides things. */
+    try {
+      var count = cart.item_count || 0;
+      var cartIconEls = document.querySelectorAll('cart-icon, .header-actions__cart-icon');
+      cartIconEls.forEach(function (icon) {
+        var countEl = icon.querySelector('[ref="cartBubbleCount"], .cart-bubble__text-count');
+        var bubbleEl = icon.querySelector('[ref="cartBubble"], .cart-bubble');
+        if (countEl) {
+          countEl.textContent = count < 100 ? String(count) : '';
+          countEl.classList.toggle('hidden', count === 0);
+        }
+        if (bubbleEl) bubbleEl.classList.toggle('visually-hidden', count === 0);
+        icon.classList.toggle('header-actions__cart-icon--has-cart', count > 0);
+      });
+    } catch (_) {}
+
+    /* Persist for cart-icon's ensureCartBubbleIsCorrect on next nav (<10s). */
+    try {
+      sessionStorage.setItem('cart-count', JSON.stringify({
+        value: String(cart.item_count || 0),
+        timestamp: Date.now()
+      }));
+    } catch (_) {}
+  }
+
   function cartErrorMessage(error) {
     var raw = error && (error.description || error.message);
     if (!raw || /failed to fetch|network\s*error|load failed/i.test(String(raw))) {
@@ -1216,60 +1280,7 @@
         return confirmUnknownAddOutcome(error, cartBeforeAdd, xId, xQty);
       })
       .then(function (cart) {
-        /*
-          Cart update event — ONE properly-shaped CustomEvent matching
-          Horizon's <cart-icon> contract.
-            event.detail.data.itemCount  → number of items
-            event.detail.data.source     → 'apgo-cc-pdp' (NOT 'product-form-component',
-                                            so cart-icon treats itemCount as the
-                                            absolute new total, not a delta to add)
-          ⚠️ DO NOT dispatch a parallel `{ detail: { cart } }` shape on the
-          same event name — cart-icon reads `detail.data?.itemCount`, gets
-          undefined ?? 0, and HIDES the badge.
-          ⚠️ DO NOT `import('@theme/events')` — bare specifier, browsers can't
-          resolve it without a registered importmap; the dynamic import
-          rejects silently and the supposed "fallback" never fires.
-        */
-        document.dispatchEvent(new CustomEvent('cart:update', {
-          bubbles: true,
-          detail: {
-            resource: cart,
-            sourceId: 'apgo-cc-pdp',
-            data: {
-              itemCount: cart.item_count,
-              source: 'apgo-cc-pdp',
-              sections: {}
-            }
-          }
-        }));
-        /* Legacy event names for any app/theme code still listening to them */
-        document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { cart: cart } }));
-        document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
-
-        /* Direct DOM update — belt-and-braces in case the custom-element
-           upgrade is still pending or any other listener overrides things. */
-        try {
-          var count = cart.item_count || 0;
-          var cartIconEls = document.querySelectorAll('cart-icon, .header-actions__cart-icon');
-          cartIconEls.forEach(function (icon) {
-            var countEl = icon.querySelector('[ref="cartBubbleCount"], .cart-bubble__text-count');
-            var bubbleEl = icon.querySelector('[ref="cartBubble"], .cart-bubble');
-            if (countEl) {
-              countEl.textContent = count < 100 ? String(count) : '';
-              countEl.classList.toggle('hidden', count === 0);
-            }
-            if (bubbleEl) bubbleEl.classList.toggle('visually-hidden', count === 0);
-            icon.classList.toggle('header-actions__cart-icon--has-cart', count > 0);
-          });
-        } catch (_) {}
-
-        /* Persist for cart-icon's ensureCartBubbleIsCorrect on next nav (<10s). */
-        try {
-          sessionStorage.setItem('cart-count', JSON.stringify({
-            value: String(cart.item_count || 0),
-            timestamp: Date.now()
-          }));
-        } catch (_) {}
+        syncCartUi(cart);
         /* Fly-to-cart animation — animates a tiny "ghost" of the product
            thumbnail from the clicked button to the header cart icon for
            visual confirmation. No-op on mobile or if either DOM target

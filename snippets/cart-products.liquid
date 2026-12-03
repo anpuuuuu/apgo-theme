@@ -357,6 +357,11 @@
                   {%- if item.properties._apgo_addon_pwp == 'cart-addon' -%}
                     {%- assign apgo_line_max = 1 -%}
                   {%- endif -%}
+                  {%- comment -%} Product-page PWP line (snippets/apgo-pdp-pwp.liquid): its own per-order limit. {%- endcomment -%}
+                  {%- assign apgo_pwp_max = item.properties._apgo_pwp_max | plus: 0 -%}
+                  {%- if apgo_pwp_max > 0 -%}
+                    {%- assign apgo_line_max = apgo_pwp_max -%}
+                  {%- endif -%}
                   {% render 'quantity-selector',
                     product: item.product,
                     in_cart_quantity: item.quantity,
