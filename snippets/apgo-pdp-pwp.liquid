@@ -130,7 +130,7 @@
           | image_tag:
             class: 'apgo-pdp-pwp__img',
             widths: '300, 400, 600, 800',
-            sizes: '(min-width: 1024px) 220px, calc(42vw - 10px)',
+            sizes: '(min-width: 1024px) 200px, calc(46vw - 10px)',
             loading: 'lazy',
             alt: apgo_pwp_image.alt
         }}
@@ -172,12 +172,9 @@
     </ul>
   </section>
   <style>
+    /* No box around the area: the cards get the column's full width. */
     .apgo-pdp-pwp {
       margin-top: 16px;
-      padding: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      background: #141414;
       color: #f4f4f5;
     }
     .apgo-pdp-pwp__head {
@@ -297,8 +294,12 @@
       text-align: center;
     }
     .apgo-pdp-pwp__count.is-info { color: rgba(255, 255, 255, 0.6); font-weight: 600; }
-    /* Phones: cards are ~130px wide, so a smaller one-line button. */
+    /* Phones: two cards fill the view (~155px each) with a sliver of the
+       third; a smaller one-line button. */
     @media (max-width: 749px) {
+      .apgo-pdp-pwp__grid { gap: 8px; grid-auto-columns: calc((100% - 16px) / 2.1); }
+      .apgo-pdp-pwp__grid--pair { grid-auto-columns: calc((100% - 8px) / 2); }
+      .apgo-pdp-pwp__grid--single { grid-auto-columns: minmax(0, 260px); }
       .apgo-pdp-pwp__foot { gap: 6px; padding: 8px; }
       .apgo-pdp-pwp__price strong { font-size: 16px; }
       .apgo-pdp-pwp__price s { font-size: 12px; }
