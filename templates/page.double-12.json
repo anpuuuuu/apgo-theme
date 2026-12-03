@@ -150,7 +150,7 @@
         "product_carousel_kEdhgy": {
           "type": "product_carousel",
           "settings": {
-            "market_visibility": "both",
+            "market_visibility": "my",
             "heading": "PROMOTION DEALS",
             "message": "",
             "sub_label": "",
@@ -194,13 +194,35 @@
             "counter_manual_deduction": "0",
             "counter_flow_baseline": "0"
           }
+        },
+        "product_carousel_6th8CL": {
+          "type": "product_carousel",
+          "settings": {
+            "market_visibility": "sg",
+            "heading": "PROMOTION DEALS",
+            "message": "",
+            "sub_label": "",
+            "anchor_id": "",
+            "badge_text": "",
+            "badge_texts": "",
+            "products": [
+              "apgo-car-windshield-oil-film-remover-perfect-glass-restorer",
+              "apgo-windshield-oil-film-remover-perfect-glass-restorer-quartz-glass-coating"
+            ],
+            "variant_ids": "",
+            "hide_compare_at": false,
+            "show_promo_limit": false,
+            "show_scroll_cue": false,
+            "view_all_link": ""
+          }
         }
       },
       "block_order": [
         "deal_titanium",
         "deal_glaze",
         "product_carousel_kEdhgy",
-        "deal_aurora"
+        "deal_aurora",
+        "product_carousel_6th8CL"
       ],
       "name": "Event Collection Grid",
       "settings": {
