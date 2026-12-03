@@ -9,7 +9,7 @@ const path = require('path');
 const acorn = require('acorn');
 
 const ROOT = path.join(__dirname, '..');
-const LIQUID_LIMIT = 256 * 1024; // characters, Shopify's per-file limit
+const LIQUID_LIMIT = 256 * 1024; // Shopify's per-file limit (checked in bytes, see below)
 const LIQUID_WARN = 250 * 1000;
 
 const failures = [];
@@ -69,9 +69,12 @@ for (const dir of ['layout', 'sections', 'snippets', 'blocks', 'templates']) {
   for (const rel of files(dir, '.liquid')) {
     counts.liquid++;
     const src = read(rel);
-    const chars = [...src].length;
-    if (chars > LIQUID_LIMIT) failures.push(`${rel}: ${chars} 字元，超过 Shopify 单档上限 ${LIQUID_LIMIT}`);
-    else if (chars > LIQUID_WARN) warnings.push(`${rel}: ${chars} 字元，接近单档上限 ${LIQUID_LIMIT}（别再加长）`);
+    // Counted the way Shopify stores the file: LF line endings, UTF-8 bytes.
+    // Bytes are never fewer than characters, so this covers either reading
+    // of the limit (Chinese text takes 3 bytes a character).
+    const bytes = Buffer.byteLength(src.replace(/\r\n/g, '\n'), 'utf8');
+    if (bytes > LIQUID_LIMIT) failures.push(`${rel}: ${bytes} 字节，超过 Shopify 单档上限 ${LIQUID_LIMIT}`);
+    else if (bytes > LIQUID_WARN) warnings.push(`${rel}: ${bytes} 字节，接近单档上限 ${LIQUID_LIMIT}（别再加长）`);
 
     const re = /{%-?\s*javascript\s*-?%}([\s\S]*?){%-?\s*endjavascript\s*-?%}/g;
     let m;
