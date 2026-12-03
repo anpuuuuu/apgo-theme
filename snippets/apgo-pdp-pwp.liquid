@@ -130,7 +130,7 @@
         >
           {%- if apgo_pwp_variant.available -%}+ Add{%- else -%}Sold out{%- endif -%}
         </button>
-        <p class="apgo-pdp-pwp__count" data-apgo-pwp-count hidden></p>
+        <p class="apgo-pdp-pwp__count is-info" data-apgo-pwp-count>Limit {{ apgo_pwp_max }} per order</p>
       </div>
     </li>
   {%- endfor -%}
@@ -260,6 +260,7 @@
       line-height: 1.3;
       text-align: center;
     }
+    .apgo-pdp-pwp__count.is-info { color: rgba(255, 255, 255, 0.6); font-weight: 600; }
     @media (prefers-reduced-motion: reduce) {
       .apgo-pdp-pwp__add { transition: none; }
     }

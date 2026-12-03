@@ -55,10 +55,15 @@
       var n = pwpQuantity(cart, c.id);
       var full = c.max > 0 && n >= c.max;
       btn.disabled = full;
-      btn.textContent = full ? 'Limit reached' : (n > 0 ? '+ Add another' : '+ Add');
+      if (full) btn.textContent = c.max === 1 ? '✓ In your cart' : 'Limit reached';
+      else btn.textContent = n > 0 ? '+ Add another' : '+ Add';
       if (count) {
-        count.hidden = n === 0;
-        count.textContent = n === 0 ? '' : (c.max > 0 ? n + ' of ' + c.max + ' in your cart' : n + ' in your cart');
+        /* Before adding: the limit as a grey note. After: how many are in. */
+        count.classList.toggle('is-info', n === 0);
+        if (n === 0) count.textContent = c.max > 0 ? 'Limit ' + c.max + ' per order' : '';
+        else if (c.max === 1) count.textContent = 'Limit 1 per order';
+        else count.textContent = c.max > 0 ? n + ' of ' + c.max + ' in your cart' : n + ' in your cart';
+        count.hidden = !count.textContent;
       }
     });
   }
