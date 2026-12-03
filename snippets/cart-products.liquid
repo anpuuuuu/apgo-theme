@@ -209,6 +209,9 @@
                     if localization.country.iso_code == 'SG'
                       assign apgo_offer_img = item.properties._apgo_offer_image_sg | default: '' | strip
                     endif
+                    # Shopify hands property values over already escaped; undo it so
+                    # the output escape below doesn't double it (&amp;amp;width=).
+                    assign apgo_offer_img = apgo_offer_img | replace: '&amp;', '&'
                     assign apgo_offer_prefix = apgo_offer_img | slice: 0, 2
                     if apgo_offer_prefix == '//'
                       assign apgo_offer_img = 'https:' | append: apgo_offer_img
