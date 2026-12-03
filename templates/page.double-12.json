@@ -95,15 +95,15 @@
     "deals": {
       "type": "apgo-event-collection-grid",
       "blocks": {
-        "deal_anniversary": {
+        "deal_titanium": {
           "type": "promo_banner",
           "settings": {
-            "market_visibility": "both",
-            "heading": "4th Anniversary Boss Bundle",
-            "message": "Four years of APGO Malaysia. Our once-a-year boss bundle is back.",
-            "anchor_id": "anniversary",
+            "market_visibility": "my",
+            "heading": "Titanium Coating",
+            "message": "4th Anniversary special: free gifts and free shipping.",
+            "anchor_id": "titanium",
             "banner": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp",
-            "product": "apgo-atomic-titanium-crystal-car-nano-coating-premium",
+            "product": "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
             "variant_id": "",
             "product_sg": "",
             "variant_id_sg": "",
@@ -118,18 +118,19 @@
             "counter_milestone_total": "500",
             "counter_release_total": "88",
             "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "counter_flow_baseline": "0",
+            "banner_sg": ""
           }
         },
-        "deal_birthday_aurora": {
+        "deal_glaze": {
           "type": "promo_banner",
           "settings": {
-            "market_visibility": "both",
-            "heading": "Aurora Birthday Bundle",
-            "message": "Birthday treats on our premium coatings.",
-            "anchor_id": "birthday",
+            "market_visibility": "my",
+            "heading": "Atomic Glaze Coating",
+            "message": "4th Anniversary special: buy 2, get free gifts and free shipping.",
+            "anchor_id": "glaze",
             "banner": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp",
-            "product": "apgo-aurora-car-nano-coating-premium",
+            "product": "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
             "variant_id": "",
             "product_sg": "",
             "variant_id_sg": "",
@@ -144,20 +145,21 @@
             "counter_milestone_total": "500",
             "counter_release_total": "88",
             "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
+            "counter_flow_baseline": "0",
+            "banner_sg": ""
           }
         },
-        "deal_birthday_glaze": {
+        "deal_aurora": {
           "type": "promo_banner",
           "settings": {
-            "market_visibility": "both",
-            "heading": "Coloured Glaze Birthday Bundle",
-            "message": "Birthday treats on our premium coatings.",
-            "anchor_id": "",
-            "banner": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp",
-            "product": "atomic-coloured-glaze",
+            "market_visibility": "sg",
+            "heading": "Atomic Aurora Coating",
+            "message": "Year End special: free gifts and free shipping.",
+            "anchor_id": "aurora",
+            "banner": "",
+            "product": "",
             "variant_id": "",
-            "product_sg": "",
+            "product_sg": "apgo-4th-anniversary-special-aurora-coating",
             "variant_id_sg": "",
             "cta_mode": "add_buy",
             "single_cta_label": "Grab Deals Now",
@@ -170,70 +172,15 @@
             "counter_milestone_total": "500",
             "counter_release_total": "88",
             "counter_manual_deduction": "0",
-            "counter_flow_baseline": "0"
-          }
-        },
-        "row_mega": {
-          "type": "product_carousel",
-          "settings": {
-            "market_visibility": "both",
-            "heading": "12.12 Mega Deals",
-            "message": "Everyday car care favourites at 12.12 prices. While stocks last.",
-            "sub_label": "",
-            "anchor_id": "mega-sale",
-            "badge_text": "12.12 Deal",
-            "badge_texts": "",
-            "banner": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp",
-            "products": [
-              "apgo-atomic-car-nano-coating-standard",
-              "apgo-atomic-crystal-car-nano-coating",
-              "apgo-atomic-sealing-car-nano-coating",
-              "apgo-car-interior-eco-friendly-coating",
-              "apgo-car-windshield-oil-film-remover-perfect-glass-restorer",
-              "apgo-car-headlight-repair-polish-cream",
-              "apgo-pro-car-wash-towel-l-160cm-x-60cm",
-              "apgo-car-wash-foam-pressure-sprayer-version-2"
-            ],
-            "variant_ids": "",
-            "hide_compare_at": false,
-            "show_promo_limit": false,
-            "show_scroll_cue": true,
-            "view_all_link": ""
-          }
-        },
-        "row_christmas": {
-          "type": "product_carousel",
-          "settings": {
-            "market_visibility": "both",
-            "heading": "Christmas Special",
-            "message": "Gift-ready picks for a sparkling home.",
-            "sub_label": "",
-            "anchor_id": "christmas",
-            "badge_text": "",
-            "badge_texts": "",
-            "banner": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp",
-            "products": [
-              "apgo-laundry-detergent-oceans海洋晨曦-copy",
-              "apgo-kitchen-cleaner",
-              "apgo-floor-cleaner-made-in-taiwan",
-              "apgo-white-shoe-cleaner-made-in-taiwan",
-              "apgo-water-spot-remover",
-              "apgo-kitchen-cleaner-refill-bag"
-            ],
-            "variant_ids": "",
-            "hide_compare_at": false,
-            "show_promo_limit": false,
-            "show_scroll_cue": true,
-            "view_all_link": ""
+            "counter_flow_baseline": "0",
+            "banner_sg": "shopify://shop_images/apgo-year-end-mega-celebration-banner.webp"
           }
         }
       },
       "block_order": [
-        "deal_anniversary",
-        "deal_birthday_aurora",
-        "deal_birthday_glaze",
-        "row_mega",
-        "row_christmas"
+        "deal_titanium",
+        "deal_glaze",
+        "deal_aurora"
       ],
       "name": "Event Collection Grid",
       "settings": {
