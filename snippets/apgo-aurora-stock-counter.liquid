@@ -5,7 +5,6 @@
   @param {number} [manual_deduction] - Additional sets to subtract in the theme editor.
   @param {number} [milestone_total] - Previous sold-out allocation shown as a milestone.
   @param {number} [flow_baseline] - apgo_campaign.aurora_paid_sets value when Flow is connected. Paid sets beyond this baseline reduce the counter live. Leave blank to disable the flow decrement.
-  @param {string} [mode] - Use "compact" on the Aurora product page.
 {% enddoc %}
 
 {% liquid
@@ -41,33 +40,6 @@
   assign low_stock_threshold = campaign_release_total | times: 0.25
 %}
 
-{% if mode == 'compact' %}
-  <aside
-    class="apgo-aurora-mini-counter{% if campaign_remaining <= low_stock_threshold %} is-low{% endif %}"
-    data-aurora-stock-counter
-    data-total="{{ campaign_release_total }}"
-    data-claimed="{{ campaign_claimed }}"
-    data-remaining="{{ campaign_remaining }}"
-    aria-label="{{ 'apgo_event.aurora_counter.progress_label' | t: remaining: campaign_remaining, total: campaign_release_total }}"
-  >
-    <span class="apgo-aurora-mini-counter__pulse" aria-hidden="true"></span>
-    <strong class="apgo-aurora-mini-counter__number" data-aurora-stock-number>{{ campaign_remaining }}</strong>
-    <span class="apgo-aurora-mini-counter__label">
-      {% if campaign_remaining > 0 %}
-        {{ 'apgo_event.aurora_counter.sets_remaining' | t }}
-      {% else %}
-        {{ 'apgo_event.aurora_counter.extra_release_sold_out' | t }}
-      {% endif %}
-    </span>
-    <span class="apgo-aurora-mini-counter__track" aria-hidden="true">
-      <span
-        class="apgo-aurora-mini-counter__fill"
-        style="--apgo-stock-progress: {{ campaign_progress }}%;"
-      ></span>
-    </span>
-  </aside>
-  <small class="apgo-aurora-mini-counter__promo-note">*For 1+2 promo</small>
-{% else %}
   <div
     class="apgo-event-stock-counter{% if campaign_remaining <= low_stock_threshold %} is-low{% endif %}{% if campaign_has_milestone %} is-extension{% endif %}"
     data-aurora-stock-counter
@@ -133,4 +105,3 @@
   <p class="apgo-event-stock-counter__notice">
     {{ 'apgo_event.aurora_counter.stock_update_notice' | t }}
   </p>
-{% endif %}
