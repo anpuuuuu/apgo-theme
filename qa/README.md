@@ -11,7 +11,7 @@
 
 推送前：
 
-1. `node qa/static.js`：所有 JSON 能解析、模板里每个区块都在 `block_order` 里（有一个不在，Shopify 就整个档拒收、线上停在旧版，见 2c9aa4d）、所有 JS 和 `{% javascript %}` 区块没有语法错误、Liquid 档没超过大小上限。
+1. `node qa/static.js`：所有 JSON 能解析、模板里每个区块都在 `block_order` 里（有一个不在，Shopify 就整个档拒收、线上停在旧版，见 2c9aa4d）、所有 JS 和 `{% javascript %}` 区块没有语法错误、`{% stylesheet %}`／`{% javascript %}` 里没写 Liquid（写了也会被整档拒收，sections/_blocks.liquid 就停在 4/17 的版本）、Liquid 档没超过大小上限。
    （`{% javascript %}` 有一个语法错误，全站各区块的脚本都会一起坏掉，所以这项比看起来重要。）
 2. `shopify theme check --path . --output json`：只看这次新增的 error。
 

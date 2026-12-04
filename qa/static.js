@@ -112,6 +112,19 @@ for (const dir of ['layout', 'sections', 'snippets', 'blocks', 'templates']) {
         failures.push(`${rel}:${line}: {% javascript %} 语法错误 — ${err.message}`);
       }
     }
+
+    // Liquid is not rendered inside {% stylesheet %} / {% javascript %}, and
+    // the GitHub sync refuses the whole file when it finds any: the theme keeps
+    // its old copy and a theme made from the branch has none
+    // (sections/_blocks.liquid, 4/17 to 12/4). {% %} is only checked in
+    // stylesheets: a JS comment in main-collection quotes it and is accepted.
+    const assetRe = /{%-?\s*(stylesheet|javascript)\s*-?%}([\s\S]*?){%-?\s*end\1\s*-?%}/g;
+    while ((m = assetRe.exec(src))) {
+      if (/{{/.test(m[2]) || (m[1] === 'stylesheet' && /{%/.test(m[2]))) {
+        const line = src.slice(0, m.index).split('\n').length;
+        failures.push(`${rel}:${line}: {% ${m[1]} %} 里有 Liquid（Shopify 会拒收整个档）`);
+      }
+    }
   }
 }
 
