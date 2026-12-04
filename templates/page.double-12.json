@@ -204,6 +204,27 @@
             "show_scroll_cue": false,
             "view_all_link": ""
           }
+        },
+        "promo_banner_rYmmhH": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "my",
+            "heading": "Detergent Deals",
+            "message": "",
+            "anchor_id": "",
+            "banner": "shopify://shop_images/4th_anniversary_Detergent_Banner.jpg",
+            "product": "apgo-laundry-detergent-special-promotion-1",
+            "variant_id": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "product_link",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts"
+          }
         }
       },
       "block_order": [
@@ -211,7 +232,8 @@
         "deal_glaze",
         "deal_aurora",
         "product_carousel_kEdhgy",
-        "product_carousel_6th8CL"
+        "product_carousel_6th8CL",
+        "promo_banner_rYmmhH"
       ],
       "name": "Event Collection Grid",
       "settings": {
