@@ -168,6 +168,7 @@ class CartOffersTabs extends HTMLElement {
        product (the 11.11 bundle's free Floor Cleaner 500ml) doesn't mark
        its RM11.11 add-on card as already ADDED. */
     const offerQuantities = new Map();
+    const offerVariantQuantities = new Map();
 
     cart.items.forEach((item) => {
       const qty = Number(item.quantity || 0);
@@ -178,6 +179,7 @@ class CartOffersTabs extends HTMLElement {
       /* In cart.js a line item's own id IS the variant id. */
       const variantId = String(item.variant_id || item.id || '');
       if (variantId) variantQuantities.set(variantId, (variantQuantities.get(variantId) || 0) + qty);
+      if (variantId && !isGift) offerVariantQuantities.set(variantId, (offerVariantQuantities.get(variantId) || 0) + qty);
     });
 
     const eligibleGroups = this.groups.filter((group) => this.isDesignMode || this.groupIsEligible(group, quantities, variantQuantities));
@@ -201,7 +203,15 @@ class CartOffersTabs extends HTMLElement {
     this.activateGroup(stillActive ? this.activeGroupId : eligibleGroups[0].dataset.groupId);
 
     this.querySelectorAll('[data-offer-card]').forEach((card) => {
-      const productQuantity = offerQuantities.get(String(card.dataset.productId)) || 0;
+      /* "Show only with these variants in the cart" (e.g. the Glass PWP
+         needs a coating, not just the Glass set's own 4th Anniversary
+         option that also opens the group). */
+      const needIds = (card.dataset.needVariantIds || '').split(',').map((id) => id.trim()).filter(Boolean);
+      if (!this.isDesignMode) card.hidden = needIds.length > 0 && !needIds.some((id) => variantQuantities.has(id));
+      /* A card set to one variant counts only that variant. */
+      const productQuantity = card.dataset.countVariantId
+        ? offerVariantQuantities.get(String(card.dataset.countVariantId)) || 0
+        : offerQuantities.get(String(card.dataset.productId)) || 0;
       const maximum = Number(card.dataset.maxQuantity || 0);
       const button = card.querySelector('[data-offer-add]');
       if (!button) return;

@@ -90,7 +90,7 @@
               "apgo-4th-anniversary-special-aurora-coating",
               "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp"
             ],
-            "trigger_variant_ids": "",
+            "trigger_variant_ids": "68487225082010,68487510917274,68488981184666,68487562920090",
             "trigger_min_quantity": 1,
             "view_all_label": "",
             "view_all_url": ""
@@ -146,7 +146,8 @@
             "price_mode": "promo",
             "promo_price_my": "RM 88",
             "promo_price_sg": "$ 39.9",
-            "max_quantity": 2
+            "max_quantity": 2,
+            "need_variant_ids": "68487225082010,68487510917274,68488981184666"
           }
         },
         "offer_item_9rfGFA": {

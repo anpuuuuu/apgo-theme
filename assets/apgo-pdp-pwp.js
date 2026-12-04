@@ -7,7 +7,9 @@
  * an AIOD discount; nothing here changes prices.
  *
  * Add stays off ("Add the coating first") until one of the card's coatings
- * (data-needs, product ids) is in the cart.
+ * (data-needs, product ids) or one of the block's extra options
+ * (data-needs-variants, variant ids, e.g. the Glass set's 4th Anniversary
+ * option but not its plain one) is in the cart.
  *
  * The card shows how many are already in the cart ("1 of 2 in your cart")
  * and turns the button off at the limit. It reads /cart.js once on load and
@@ -48,16 +50,23 @@
       title: card.getAttribute('data-title') || 'PWP item',
       image: card.getAttribute('data-image') || '',
       imageSg: card.getAttribute('data-image-sg') || '',
-      needs: (card.getAttribute('data-needs') || '').split(',').map(Number).filter(Boolean)
+      needs: ids(card.getAttribute('data-needs')),
+      needsVariants: ids(card.getAttribute('data-needs-variants'))
     };
   }
 
+  function ids(text) {
+    return (text || '').split(',').map(Number).filter(Boolean);
+  }
+
   /* PWP opens only once one of the card's coatings (product ids in
-     data-needs) is in the cart; PWP lines themselves don't count. */
-  function unlocked(cart, needs) {
-    if (!needs.length) return true;
+     data-needs) or one of its extra options (variant ids in
+     data-needs-variants) is in the cart; PWP lines themselves don't count. */
+  function unlocked(cart, c) {
+    if (!c.needs.length && !c.needsVariants.length) return true;
     return (cart && cart.items ? cart.items : []).some(function (item) {
-      return needs.indexOf(item.product_id) !== -1 && !(item.properties || {})._apgo_pwp_max;
+      if ((item.properties || {})._apgo_pwp_max) return false;
+      return c.needs.indexOf(item.product_id) !== -1 || c.needsVariants.indexOf(item.variant_id) !== -1;
     });
   }
 
@@ -78,7 +87,7 @@
       if (!btn || btn.getAttribute('data-sold-out') === 'true') return;
       var n = pwpQuantity(cart, c.id);
       var full = c.max > 0 && n >= c.max;
-      var open = unlocked(cart, c.needs);
+      var open = unlocked(cart, c);
       btn.disabled = full || !open;
       /* Short labels: the cards are narrow on phones. */
       btn.textContent = full ? (c.max === 1 ? '✓ In your cart' : 'Limit reached') : '+ Add';
@@ -141,7 +150,7 @@
 
     readCart()
       .then(function (cart) {
-        if (!unlocked(cart, c.needs)) {
+        if (!unlocked(cart, c)) {
           render(cart);
           return Promise.reject({ code: 'locked' });
         }

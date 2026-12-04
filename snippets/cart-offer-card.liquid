@@ -29,10 +29,34 @@
   assign product_quantity_in_cart = 0
   # Free gift lines don't count (assets/cart-offers-tabs.js does the same), so
   # a free gift of this product doesn't mark its add-on card ADDED.
+  # With a variant set, only that variant counts: the Glass PWP option must
+  # not count the Glass set's 4th Anniversary option bought alongside it.
+  assign count_variant_id = 0
+  if offer_variant != blank and configured_variant_id != blank
+    assign count_variant_id = offer_variant.id
+  endif
   if offer_product != blank
     for cart_item in cart.items
       if cart_item.product_id == offer_product.id and cart_item.properties._aiod_free_gift == blank and cart_item.properties._free_gift != 'true'
-        assign product_quantity_in_cart = product_quantity_in_cart | plus: cart_item.quantity
+        if count_variant_id == 0 or cart_item.variant_id == count_variant_id
+          assign product_quantity_in_cart = product_quantity_in_cart | plus: cart_item.quantity
+        endif
+      endif
+    endfor
+  endif
+
+  # "Show only with these variants in the cart": the script re-checks it
+  # when the cart changes (assets/cart-offers-tabs.js).
+  assign need_variant_ids = offer_block.settings.need_variant_ids | default: '' | newline_to_br | replace: '<br />', ',' | replace: '<br/>', ',' | replace: ' ', '' | replace: ';', ',' | strip_newlines
+  assign need_variant_list = need_variant_ids | split: ','
+  assign need_met = true
+  if need_variant_list.size > 0
+    assign need_met = false
+    for cart_item in cart.items
+      assign cart_vid = cart_item.variant_id | append: ''
+      if need_variant_list contains cart_vid
+        assign need_met = true
+        break
       endif
     endfor
   endif
@@ -175,6 +199,9 @@
     class="cart-offers-tabs__card"
     data-offer-card
     data-product-id="{{ offer_product.id }}"
+    {% if count_variant_id != 0 %}data-count-variant-id="{{ count_variant_id }}"{% endif %}
+    {% if need_variant_ids != blank %}data-need-variant-ids="{{ need_variant_ids | escape }}"{% endif %}
+    {% unless need_met or request.design_mode %}hidden{% endunless %}
     data-max-quantity="{{ max_quantity }}"
     {%- comment -%}
       The line added from this card keeps the card images (Malaysia, Singapore)
