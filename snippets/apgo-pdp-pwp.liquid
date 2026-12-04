@@ -12,8 +12,8 @@
   Add stays off ("Add the coating first") until one of the block's product pages
   (the coatings) is in the cart; in Malaysia either coating unlocks it. The
   block's "Also unlock with option IDs" adds single variants that unlock it
-  too (the Glass set's 4th Anniversary option, not its plain one); the card
-  then also shows on that variant's product page.
+  too (the Glass set's 4th Anniversary option, not its plain one). It only
+  unlocks: the card still shows only on the pages in "Show on these products".
   Add puts only that item in the cart, quantity 1, with hidden line
   properties: _apgo_pwp_max (snippets/cart-products.liquid caps the line at
   it) and _apgo_offer_image / _apgo_offer_image_sg (the cart shows that
@@ -52,19 +52,13 @@
       endif
 
       # Extra unlock options (one variant of a product, e.g. the Glass set's
-      # 4th Anniversary option but not its plain one). Their product page
-      # shows the card too.
+      # 4th Anniversary option but not its plain one). They only unlock: the
+      # card doesn't show on their product page (user's call, 12/4 — the
+      # Glass set's PWP is offered on the cart page only).
       assign apgo_pwp_vids = apgo_pwp_s.unlock_variants | remove: ' ' | split: ','
       assign apgo_pwp_here = false
       for apgo_pwp_page in apgo_pwp_s.products
         if apgo_pwp_page.id == product.id
-          assign apgo_pwp_here = true
-          break
-        endif
-      endfor
-      for apgo_pwp_pv in product.variants
-        assign apgo_pwp_pvid = apgo_pwp_pv.id | append: ''
-        if apgo_pwp_vids contains apgo_pwp_pvid
           assign apgo_pwp_here = true
           break
         endif
