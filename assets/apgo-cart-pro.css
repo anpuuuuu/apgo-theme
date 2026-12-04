@@ -1,0 +1,611 @@
+/*
+ * Carbon Pro cart (12/2026)
+ * Loaded by sections/apgo-cart-checkout-steps.liquid while its
+ * "Carbon Pro cart layout" box is ticked. Every rule is scoped to
+ * main.apgo-cart-pro, so unticking the box brings the old cart back.
+ *
+ * Desktop (>= 1024px): two columns. The steps section's script moves the
+ * cart + PWP sections into .apgo-cart-cols__main and the free shipping,
+ * totals and checkout sections into .apgo-cart-cols__side.
+ * Mobile keeps the old order; only the look changes.
+ */
+
+main.apgo-cart-pro {
+  --pro-card: #151515;
+  --pro-line: #262626;
+  --pro-line-soft: #222222;
+  --pro-muted: #a8a8a8;
+  --pro-dim: #8a8a8a;
+  --pro-accent: #ff6b35;
+  --pro-accent-end: #f7931e;
+  --pro-accent-text: #ff8a4c;
+}
+
+/* ---------- Steps card ---------- */
+main.apgo-cart-pro .apgo-steps {
+  box-sizing: border-box;
+  padding: var(--padding-block-start, 8px) 16px var(--padding-block-end, 8px);
+  color: #fff;
+}
+main.apgo-cart-pro .apgo-steps__card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  background: var(--pro-card);
+  border: 1px solid var(--pro-line);
+  border-radius: 14px;
+}
+main.apgo-cart-pro .apgo-steps__list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+main.apgo-cart-pro .apgo-steps__step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--pro-muted);
+  white-space: nowrap;
+}
+main.apgo-cart-pro .apgo-steps__step.is-current {
+  color: #fff;
+}
+main.apgo-cart-pro .apgo-steps__dot {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #3a3a3a;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+main.apgo-cart-pro .apgo-steps__step.is-current .apgo-steps__dot {
+  border: 0;
+  background: linear-gradient(135deg, var(--pro-accent), var(--pro-accent-end));
+  color: #0b0b0b;
+  font-weight: 800;
+}
+main.apgo-cart-pro .apgo-steps__line {
+  flex: 1 1 16px;
+  min-width: 16px;
+  height: 2px;
+  margin: 0;
+  background: #333;
+}
+main.apgo-cart-pro .apgo-steps__line.is-done {
+  background: linear-gradient(90deg, var(--pro-accent), #333);
+}
+main.apgo-cart-pro .apgo-steps__note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--pro-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+main.apgo-cart-pro .apgo-steps__note svg {
+  display: none;
+  flex: none;
+  color: var(--pro-accent-text);
+}
+main.apgo-cart-pro .apgo-steps__note strong {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+@media (min-width: 750px) {
+  main.apgo-cart-pro .apgo-steps {
+    padding-inline: 24px;
+  }
+  main.apgo-cart-pro .apgo-steps__card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 16px 24px;
+    border-radius: 16px;
+  }
+  main.apgo-cart-pro .apgo-steps__list {
+    gap: 12px;
+    font-size: 14px;
+  }
+  main.apgo-cart-pro .apgo-steps__line {
+    flex: 0 0 48px;
+  }
+  main.apgo-cart-pro .apgo-steps__dot {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+  main.apgo-cart-pro .apgo-steps__note {
+    font-size: 14px;
+  }
+  main.apgo-cart-pro .apgo-steps__note svg {
+    display: block;
+  }
+}
+
+/* ---------- Columns ---------- */
+main.apgo-cart-pro .apgo-cart-cols {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+}
+main.apgo-cart-pro .apgo-cart-cols__main,
+main.apgo-cart-pro .apgo-cart-cols__side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+main.apgo-cart-pro .apgo-cart-cols__side {
+  margin-top: 20px;
+}
+/* Sections with nothing to show (empty free-shipping card etc.) take no gap. */
+main.apgo-cart-pro .apgo-cart-cols .shopify-section:empty {
+  display: none;
+}
+@media (min-width: 750px) {
+  main.apgo-cart-pro .apgo-cart-cols {
+    max-width: 808px;
+    padding: 16px 24px 48px;
+  }
+}
+@media (min-width: 1024px) {
+  main.apgo-cart-pro .apgo-cart-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+    gap: 24px;
+    max-width: 1248px;
+    padding: 16px 24px 72px;
+  }
+  main.apgo-cart-pro .apgo-cart-cols__main {
+    gap: 32px;
+  }
+  main.apgo-cart-pro .apgo-cart-cols__side {
+    gap: 16px;
+    margin-top: 0;
+  }
+  main.apgo-cart-pro .apgo-cart-cols:has(.cart-page--empty) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+main.apgo-cart-pro .apgo-cart-cols:has(.cart-page--empty) .apgo-cart-cols__side {
+  display: none;
+}
+
+/* Let every section fill its column instead of its old 66vw strip. */
+main.apgo-cart-pro .apgo-cart-cols cart-items-component > .section {
+  display: block;
+  padding: 0;
+}
+main.apgo-cart-pro .apgo-cart-cols .cart-page {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+main.apgo-cart-pro .apgo-cart-cols .cart-page__items {
+  margin: 0;
+  padding: 0;
+}
+main.apgo-cart-pro .apgo-cart-cols .cart-offers-tabs {
+  margin: 0;
+}
+main.apgo-cart-pro .apgo-cart-cols .cart-offers-tabs__shell {
+  max-width: none;
+  padding: 0;
+}
+main.apgo-cart-pro .apgo-cart-cols .cart-totals--standalone {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+main.apgo-cart-pro .apgo-cart-cols .apgo-combined-goal {
+  max-width: none;
+  margin: 0;
+}
+
+/* ---------- Cart items card ---------- */
+main.apgo-cart-pro .cart-page:not(.cart-page--empty) .cart-page__items {
+  overflow: hidden;
+  background: var(--pro-card);
+  border: 1px solid var(--pro-line);
+  border-radius: 14px;
+}
+main.apgo-cart-pro .cart-products-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid var(--pro-line);
+}
+main.apgo-cart-pro .cart-products-title {
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+main.apgo-cart-pro .cart-products-action {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #d4d4d4;
+  font-size: 13px;
+  font-weight: 600;
+}
+main.apgo-cart-pro .cart-products-action--danger {
+  color: var(--pro-muted);
+}
+main.apgo-cart-pro .cart-page .cart-items {
+  padding: 0 8px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+main.apgo-cart-pro .cart-items tbody .cart-items__table-row + .cart-items__table-row {
+  border-top: 1px solid var(--pro-line-soft);
+}
+main.apgo-cart-pro .cart-items__media-container {
+  overflow: hidden;
+  background: #1f1f1f;
+  border: 1px solid #2c2c2c;
+  border-radius: 10px;
+}
+main.apgo-cart-pro .cart-items__title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+main.apgo-cart-pro .cart-items__details .list-unstyled li {
+  display: inline-block;
+  margin: 2px 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #2a1708;
+  color: #ff9a5c;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+main.apgo-cart-pro .cart-items__details .compare-at-price {
+  color: var(--pro-dim);
+  font-size: 12px;
+}
+main.apgo-cart-pro .cart-items__price text-component {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+main.apgo-cart-pro .cart-items .quantity-selector {
+  height: 44px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  background: transparent;
+}
+main.apgo-cart-pro .cart-items .quantity-selector input {
+  font-weight: 700;
+}
+
+@media (min-width: 750px) {
+  main.apgo-cart-pro .cart-page:not(.cart-page--empty) .cart-page__items {
+    border-radius: 16px;
+  }
+  main.apgo-cart-pro .cart-products-header {
+    padding: 14px 24px;
+  }
+  main.apgo-cart-pro .cart-products-title {
+    font-size: 18px;
+  }
+  main.apgo-cart-pro .cart-products-action {
+    padding: 0 16px;
+    border: 1px solid #333;
+  }
+  main.apgo-cart-pro .cart-page .cart-items {
+    padding: 0 24px;
+  }
+  main.apgo-cart-pro .cart-items tbody .cart-items__table-row {
+    grid-template-columns: 24px 96px minmax(0, 1fr) auto minmax(96px, auto);
+    column-gap: 20px;
+    align-items: center;
+    padding-block: 20px;
+  }
+  main.apgo-cart-pro .cart-items__media-container {
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+  }
+  main.apgo-cart-pro .cart-items__title {
+    font-size: 15px;
+  }
+  main.apgo-cart-pro .cart-items__details .list-unstyled li {
+    padding: 3px 10px;
+    font-size: 12px;
+  }
+  main.apgo-cart-pro .cart-items__price text-component {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Purchase with purchase ---------- */
+main.apgo-cart-pro .cart-offers-tabs__heading {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+main.apgo-cart-pro .cart-offers-tabs__heading::before {
+  content: 'Unlocked by your cart';
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0 0 2px;
+  border-radius: 0;
+  background: none;
+  color: var(--pro-accent-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+main.apgo-cart-pro .cart-offers-tabs__tab {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #333;
+  color: var(--pro-muted);
+  font-size: 13px;
+}
+main.apgo-cart-pro .cart-offers-tabs__tab[aria-selected='true'] {
+  border-color: #fff;
+  background: #fff;
+  color: #0b0b0b;
+  font-weight: 700;
+}
+main.apgo-cart-pro .cart-offers-tabs__group-title {
+  color: #d4d4d4;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+main.apgo-cart-pro .cart-offers-tabs__card {
+  overflow: hidden;
+  background: var(--pro-card);
+  border: 1px solid var(--pro-line);
+  border-radius: 14px;
+}
+main.apgo-cart-pro .cart-offers-tabs__image {
+  border-radius: 0;
+}
+main.apgo-cart-pro .cart-offers-tabs__discount {
+  top: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--pro-accent);
+  color: #0b0b0b;
+  font-size: 11px;
+}
+main.apgo-cart-pro .cart-offers-tabs__card-body {
+  padding: 10px 10px 8px;
+}
+main.apgo-cart-pro .cart-offers-tabs__product-title {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+main.apgo-cart-pro .cart-offers-tabs__price-current {
+  font-size: 19px;
+}
+main.apgo-cart-pro .cart-offers-tabs__price-saved {
+  color: var(--pro-accent-text);
+  font-size: 11px;
+}
+main.apgo-cart-pro .cart-offers-tabs__action,
+main.apgo-cart-pro .cart-offers-tabs__select-options {
+  width: auto;
+  min-height: 44px;
+  margin: 0 10px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pro-accent);
+  color: #0b0b0b;
+  font-size: 13px;
+  font-weight: 800;
+}
+main.apgo-cart-pro .cart-offers-tabs__action.is-more {
+  border: 0;
+  background: var(--pro-accent);
+  color: #0b0b0b;
+}
+main.apgo-cart-pro .cart-offers-tabs__action:hover,
+main.apgo-cart-pro .cart-offers-tabs__action:focus-visible,
+main.apgo-cart-pro .cart-offers-tabs__action.is-more:hover,
+main.apgo-cart-pro .cart-offers-tabs__action.is-more:focus-visible,
+main.apgo-cart-pro .cart-offers-tabs__select-options:hover,
+main.apgo-cart-pro .cart-offers-tabs__select-options:focus-visible {
+  background: var(--pro-accent-text);
+  color: #0b0b0b;
+}
+main.apgo-cart-pro .cart-offers-tabs__action:focus-visible,
+main.apgo-cart-pro .cart-offers-tabs__select-options:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+main.apgo-cart-pro .cart-offers-tabs__action[disabled],
+main.apgo-cart-pro .cart-offers-tabs__action.is-added,
+main.apgo-cart-pro .cart-offers-tabs__action.is-sold-out {
+  background: var(--pro-line);
+  color: var(--pro-dim);
+}
+@media (max-width: 749px) {
+  main.apgo-cart-pro .cart-offers-tabs__track {
+    grid-auto-columns: 156px;
+  }
+}
+@media (min-width: 750px) {
+  main.apgo-cart-pro .cart-offers-tabs__heading {
+    margin-bottom: 16px;
+    font-size: 24px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__heading::before {
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__card {
+    border-radius: 16px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__discount {
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__card-body {
+    padding: 14px 14px 8px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__product-title {
+    font-size: 13px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__price-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__price-current {
+    font-size: 22px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__price-saved {
+    font-size: 12px;
+  }
+  main.apgo-cart-pro .cart-offers-tabs__action,
+  main.apgo-cart-pro .cart-offers-tabs__select-options {
+    margin: 0 14px 14px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- Order summary (totals + checkout as one card) ---------- */
+main.apgo-cart-pro .cart-totals--standalone > div {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  background: var(--pro-card);
+  border: 1px solid var(--pro-line);
+  border-radius: 14px;
+}
+main.apgo-cart-pro .cart-totals--standalone > div::before {
+  content: 'Order summary';
+  display: block;
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+main.apgo-cart-pro .cart-summary--mobile {
+  background: transparent;
+  border: 0;
+}
+
+@media (min-width: 750px) {
+  main.apgo-cart-pro .cart-totals--standalone > div {
+    padding: 20px 20px 8px;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+  }
+  main.apgo-cart-pro .cart-cta {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px 20px 20px !important;
+    background: var(--pro-card) !important;
+    border: 1px solid var(--pro-line) !important;
+    border-top: 0 !important;
+    border-radius: 0 0 16px 16px !important;
+  }
+  main.apgo-cart-pro .cart-cta #checkout-standalone.cart__checkout-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 58px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(90deg, var(--pro-accent), var(--pro-accent-end)) !important;
+    box-shadow: 0 8px 24px rgba(255, 107, 53, 0.25) !important;
+    color: #0b0b0b !important;
+    font-family: inherit !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+  }
+  main.apgo-cart-pro .cart-cta #checkout-standalone.cart__checkout-button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 10px 28px rgba(255, 107, 53, 0.35) !important;
+  }
+  main.apgo-cart-pro .cart-cta__btn-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  main.apgo-cart-pro .cart-cta__trust-title {
+    margin: 0 !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+  }
+  main.apgo-cart-pro .cart-cta__trust {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  main.apgo-cart-pro .cart-cta__trust-sep {
+    display: none !important;
+  }
+  main.apgo-cart-pro .cart-cta__trust-item {
+    gap: 10px !important;
+    color: var(--pro-muted) !important;
+    font-size: 13px !important;
+  }
+  main.apgo-cart-pro .cart-cta__trust-icon {
+    color: var(--pro-accent-text) !important;
+  }
+}

@@ -337,8 +337,8 @@
       "name": "Cart offers tabs",
       "settings": {
         "section_heading": "Purchase with purchase",
-        "add_button_text": "ADD",
-        "add_more_button_text": "ADD ANOTHER",
+        "add_button_text": "+ Add",
+        "add_more_button_text": "+ Add",
         "added_button_text": "ADDED",
         "select_options_text": "SELECT OPTIONS",
         "sold_out_text": "SOLD OUT",

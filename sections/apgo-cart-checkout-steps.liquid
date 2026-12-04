@@ -5,6 +5,62 @@
   without overwhelming the page.
 {%- endcomment -%}
 
+{%- if section.settings.pro_layout -%}
+  {%- comment -%}
+    Carbon Pro cart (12/2026): stepper card + two-column desktop layout.
+    Untick "Carbon Pro cart layout" in this section to go back to the old look.
+    The stylesheet restyles every cart section; apgoCartProLayout() moves the
+    cart + PWP sections into the left column and the rest into the right one.
+    The Cart CTA section calls it again at its end, so the columns are in
+    place before the page paints.
+  {%- endcomment -%}
+  {{ 'apgo-cart-pro.css' | asset_url | stylesheet_tag }}
+  <script>
+    (function () {
+      var main = document.currentScript && document.currentScript.closest('main');
+      if (main) main.classList.add('apgo-cart-pro');
+      window.apgoCartProLayout = function () {
+        var m = document.querySelector('main.apgo-cart-pro');
+        if (!m || m.querySelector('.apgo-cart-cols')) return;
+        var secs = Array.prototype.slice.call(m.children).filter(function (n) {
+          return n.classList && n.classList.contains('shopify-section') && !n.classList.contains('section-apgo-checkout-steps');
+        });
+        if (!secs.length) return;
+        var cols = document.createElement('div');
+        var left = document.createElement('div');
+        var right = document.createElement('div');
+        cols.className = 'apgo-cart-cols';
+        left.className = 'apgo-cart-cols__main';
+        right.className = 'apgo-cart-cols__side';
+        cols.appendChild(left);
+        cols.appendChild(right);
+        m.insertBefore(cols, secs[0]);
+        secs.forEach(function (n) {
+          (n.querySelector('cart-items-component, cart-offers-tabs') ? left : right).appendChild(n);
+        });
+      };
+      document.addEventListener('DOMContentLoaded', function () { window.apgoCartProLayout(); });
+    })();
+  </script>
+  <section class="apgo-steps" aria-label="Checkout steps" style="--padding-block-start: {{ section.settings.padding-block-start }}px; --padding-block-end: {{ section.settings.padding-block-end }}px;">
+    <div class="apgo-steps__card">
+      <ol class="apgo-steps__list">
+        <li class="apgo-steps__step is-current" aria-current="step"><span class="apgo-steps__dot">1</span>Cart</li>
+        <li class="apgo-steps__line is-done" aria-hidden="true"></li>
+        <li class="apgo-steps__step"><span class="apgo-steps__dot">2</span>Checkout</li>
+        <li class="apgo-steps__line" aria-hidden="true"></li>
+        <li class="apgo-steps__step"><span class="apgo-steps__dot">3</span>Done</li>
+      </ol>
+      <p class="apgo-steps__note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        <span>
+          {%- if section.settings.lead_text != blank -%}<strong>{{ section.settings.lead_text }}</strong> {% endif -%}
+          {{- section.settings.body_text -}}
+        </span>
+      </p>
+    </div>
+  </section>
+{%- else -%}
 <section
   class="apgo-checkout-steps"
   style="
@@ -30,6 +86,7 @@
     </p>
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .apgo-checkout-steps {
@@ -107,6 +164,13 @@
   "class": "section-apgo-checkout-steps",
   "enabled_on": { "templates": ["cart"] },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "pro_layout",
+      "label": "Carbon Pro cart layout",
+      "info": "New cart look: steps card, two columns on desktop, red-to-green free shipping bar. Untick to go back to the old look.",
+      "default": true
+    },
     {
       "type": "text",
       "id": "lead_text",
