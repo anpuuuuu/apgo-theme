@@ -119,8 +119,15 @@
   if set_kind != blank
     assign set_count = set_cfg[1] | plus: 0
     assign set_price = set_cfg[2] | plus: 0
+    comment
+      set-config's free_ship flag is per product (the cart's rule), so a
+      Malaysia set offer whose second set ships free would mark the first
+      set too: the first set reads its own checkbox.
+    endcomment
     assign set_free_ship = false
-    if set_cfg[3] == '1'
+    if set_kind == 'set'
+      assign set_free_ship = settings.apgo_bundle_set_free_ship_my
+    elsif set_cfg[3] == '1'
       assign set_free_ship = true
     endif
     if set_kind == 'vb'
