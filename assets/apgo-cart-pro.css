@@ -744,6 +744,11 @@ main.apgo-cart-pro .apgo-cart-cols:has(.cart-page--empty) .cart-offers-tabs {
 main.apgo-cart-pro .apgo-cart-cols .cart-page--empty {
   display: block;
 }
+/* The empty title and "more blocks" wrappers carry 80px top margins. */
+main.apgo-cart-pro .cart-page--empty > .cart-page__title,
+main.apgo-cart-pro .cart-page--empty > .cart-page__more-blocks {
+  margin: 0;
+}
 main.apgo-cart-pro .apgo-cart-cols .cart-page--empty .cart-page__items {
   box-sizing: border-box;
   width: 100%;
