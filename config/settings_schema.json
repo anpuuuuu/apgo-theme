@@ -213,7 +213,7 @@
       },
       {
         "type": "paragraph",
-        "content": "An optional second fixed-price set next to the first, e.g. any 6 for RM168 + 1 free. When it is on it becomes the option picked by default. Shoppers must choose all of its packs (paid + free) before they can add to cart. The card only shows the offer: the real price comes from your Shopify discount."
+        "content": "An optional second fixed-price set next to the first, e.g. any 6 for RM168 + 1 free. The page opens on the first set unless you tick the last box below. Shoppers must choose all of its packs (paid + free) before they can add to cart. The card only shows the offer: the real price comes from your Shopify discount."
       },
       {
         "type": "range",
@@ -257,6 +257,13 @@
         "label": "Free shipping with this set",
         "default": false,
         "info": "Shows Free shipping on the card. If the first set does not ship free, the cart also counts shipping as free once it holds this set's paid packs. The real free shipping comes from Shopify / AIOD."
+      },
+      {
+        "type": "checkbox",
+        "id": "apgo_bundle_set2_default",
+        "label": "Open the page with this set selected",
+        "default": false,
+        "info": "Off: the page opens on the first set."
       }
     ]
   },

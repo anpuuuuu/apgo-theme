@@ -152,7 +152,8 @@
       any 6 for RM168 + 1 free): theme settings → APGO — Bundle Widget →
       Second set. Blank price = no second set. The shopper picks
       set2_count + set2_free_packs scents; the owner's discount makes the
-      price. It becomes the default option.
+      price. The page opens on the first set unless the Second set's
+      "Open the page with this set selected" box is ticked.
     endcomment
     assign set2_price = 0
     assign set2_count = 0
@@ -187,7 +188,7 @@
   assign default_tier = 2
   if tiers.size < 2
     assign default_tier = 1
-  elsif set2_price > 0
+  elsif set2_price > 0 and settings.apgo_bundle_set2_default
     assign default_tier = tiers.size
   endif
 
