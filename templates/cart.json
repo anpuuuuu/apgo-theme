@@ -192,6 +192,20 @@
             "max_quantity": 3
           }
         },
+        "offer_item_pwp_glass_cleaner": {
+          "type": "offer_item",
+          "settings": {
+            "tab_slot": "tab_1",
+            "card_image": "shopify://shop_images/PWP_MY_Glass_Cleaner.jpg",
+            "card_image_sg": "shopify://shop_images/PWP_SG_Glass_Cleaner.jpg",
+            "product": "apgo-glass-cleaner-500ml",
+            "variant_id": "46901363081370",
+            "price_mode": "promo",
+            "promo_price_my": "RM 19.9",
+            "promo_price_sg": "$ 9.9",
+            "max_quantity": 2
+          }
+        },
         "glaze_paint": {
           "type": "offer_item",
           "settings": {
@@ -309,6 +323,7 @@
         "offer_item_9rfGFA",
         "offer_item_pwp_wiper",
         "offer_item_pwp_shampoo",
+        "offer_item_pwp_glass_cleaner",
         "glaze_paint",
         "glaze_wheel",
         "glaze_sprayer",

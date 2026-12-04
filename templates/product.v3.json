@@ -129,6 +129,26 @@
             "image_sg": "shopify://shop_images/PWP_SG_Car_Wash_Shampoo.jpg",
             "price_sg": "$3.90"
           }
+        },
+        "pwp_glass_cleaner": {
+          "type": "pwp_item",
+          "settings": {
+            "title": "Glass Cleaner",
+            "products": [
+              "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
+              "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
+              "apgo-4th-anniversary-special-aurora-coating"
+            ],
+            "unlock_variants": "68487562920090",
+            "market": "all",
+            "pwp_product": "apgo-glass-cleaner-500ml",
+            "variant_id": "46901363081370",
+            "limit": 2,
+            "image": "shopify://shop_images/PWP_MY_Glass_Cleaner.jpg",
+            "price": "RM19.90",
+            "image_sg": "shopify://shop_images/PWP_SG_Glass_Cleaner.jpg",
+            "price_sg": "$9.90"
+          }
         }
       },
       "block_order": [
@@ -137,7 +157,8 @@
         "pwp_glass_hard_set",
         "pwp_interior_set",
         "pwp_wiper_fluid",
-        "pwp_car_wash_shampoo"
+        "pwp_car_wash_shampoo",
+        "pwp_glass_cleaner"
       ],
       "name": "APGO 商品頁 (v3)",
       "settings": {
