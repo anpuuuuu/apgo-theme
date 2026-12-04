@@ -97,8 +97,10 @@ const check = (name, ok, detail) => { results.push({ name, ok }); console.log(`$
       await page.locator('.apgo-desktop-only [data-apgo-bundle-add]').click();
       await sleep(4000);
       const c = await cart(page);
-      const tierProps = [...new Set(c.items.map((i) => i.properties && i.properties._bundle_tier))];
-      check('选择器加入 3 包', c.item_count === 3 && tierProps.join() === 'Any 3 for RM99.00', `${c.item_count} 包，${tierProps.join()}，RM${(c.total_price / 100).toFixed(2)}`);
+      // Since 2026-12-04 the picker adds one line per scent with no line properties.
+      const propLines = c.items.filter((i) => i.properties && Object.keys(i.properties).some((k) => k.startsWith('_bundle_'))).length;
+      const oneLinePerScent = new Set(c.items.map((i) => i.variant_id)).size === c.items.length;
+      check('选择器加入 3 包', c.item_count === 3 && propLines === 0 && oneLinePerScent, `${c.item_count} 包，${c.items.length} 行，带组合资料 ${propLines} 行，RM${(c.total_price / 100).toFixed(2)}`);
 
       await goto(page, '/cart', 'MY');
       await sleep(3000);

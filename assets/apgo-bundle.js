@@ -8,7 +8,7 @@
  * instance + the sticky bottom bar.
  *
  * Phase C: Add to cart / Buy now POST /cart/add.js with multi line items
- * (one per scent qty). Bundle metadata attached as line item properties.
+ * (one per scent, no line properties).
  * Discount is applied at cart stage by Shopify Automatic Discount rules
  * — admin must configure these (see docs/V1S_PLUS_BUNDLE_PLAN.md §8).
  * Buy now redirects to /cart so user can verify discount before checkout.
@@ -437,79 +437,26 @@
     return Object.keys(state.scents).filter(isAvailable);
   }
 
-  // Build Shopify cart payload (items[] for POST /cart/add.js).
-  // Each scent quantity becomes one line item with quantity = N. Bundle
-  // metadata is attached as line item properties so the order admin can
-  // see which line items belong together. Discount is applied separately
-  // via Shopify Automatic Discount (admin-side), see
-  // docs/V1S_PLUS_BUNDLE_PLAN.md Phase C.
+  // Build the POST /cart/add.js payload: one line per scent, quantity = packs
+  // picked. No line properties: the price comes from the owner's Shopify
+  // discounts, which only count packs, and nothing reads per-line bundle
+  // data. Writing it (a per-add id, paid/free role) split the same scent into
+  // several cart lines, e.g. two 3-pack sets or the 7th "free" pack
+  // (removed 2026-12-04).
   function buildPayload() {
-    // Single-pack tier: behave like a normal product add. No bundle metadata,
-    // no Automatic Discount needed (since min-qty rules require ≥3 packs).
-    if (isSingleMode()) {
-      var pickedName = null;
-      Object.keys(state.scents).forEach(function (name) {
-        if ((state.scents[name] || 0) > 0) pickedName = name;
-      });
-      if (!pickedName) return { bundle_id: null, items: [] };
-      var vid = variantsByScent[pickedName];
-      if (!vid) {
-        console.warn('[apgo-bundle] No variant_id for scent "' + pickedName + '"; skipping');
-        return { bundle_id: null, items: [] };
-      }
-      return {
-        bundle_id: null,
-        items: [{ id: vid, quantity: 1 }]
-      };
-    }
-
-    // Multi-pack bundle: tag each line with bundle metadata + buy/gift role.
-    var bundleId = 'apgo-bundle-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
     var items = [];
-    var packsAssigned = 0;
-    var buyN = state.tier.buy;
-
     Object.keys(state.scents).forEach(function (name) {
-      var q = state.scents[name];
+      var q = state.scents[name] || 0;
       if (q <= 0) return;
       var vid = variantsByScent[name];
       if (!vid) {
         console.warn('[apgo-bundle] No variant_id for scent "' + name + '"; skipping');
         return;
       }
-      // Split this scent's qty between buy/gift roles based on the running
-      // packsAssigned counter. First buyN packs across all scents = 'buy',
-      // the rest = 'gift'. Since cart line items can only have one set of
-      // properties per line, we may need to split a single scent across
-      // two line items if it straddles the buy/gift boundary.
-      var remainingHere = q;
-      while (remainingHere > 0) {
-        var stillToReachBuy = Math.max(0, buyN - packsAssigned);
-        var role, take;
-        if (stillToReachBuy > 0) {
-          take = Math.min(remainingHere, stillToReachBuy);
-          role = 'buy';
-        } else {
-          take = remainingHere;
-          role = 'gift';
-        }
-        items.push({
-          id: vid,
-          quantity: take,
-          properties: {
-            _bundle_id: bundleId,
-            _bundle_tier: state.tier.label,
-            _bundle_role: role,
-            _bundle_total_packs: String(state.tier.total),
-            _bundle_quoted_total: formatMoney(state.tier.totalPriceCents)
-          }
-        });
-        packsAssigned += take;
-        remainingHere -= take;
-      }
+      items.push({ id: vid, quantity: isSingleMode() ? 1 : q });
     });
-
-    return { bundle_id: bundleId, items: items };
+    if (isSingleMode()) items = items.slice(-1);
+    return { items: items };
   }
 
   // ---------- Boot ----------
