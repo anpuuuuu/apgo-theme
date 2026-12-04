@@ -75,7 +75,8 @@
         "banner_UPjzBF": {
           "type": "banner",
           "settings": {
-            "link": "",
+            "image": "shopify://shop_images/11.11_banner_sg_detergent_b7b9aa50-bec5-4bd7-bc6d-42fe66085d5f.jpg",
+            "link": "shopify://products/11-11-laundry-value-bundle-copy",
             "alt": "",
             "tracking_id": "",
             "market_visibility": "both"
