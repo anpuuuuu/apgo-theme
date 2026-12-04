@@ -29,6 +29,7 @@ main.apgo-cart-pro .apgo-steps {
 }
 main.apgo-cart-pro .apgo-steps__card {
   box-sizing: border-box;
+  /* Same content width as .apgo-cart-cols below it. */
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -136,6 +137,11 @@ main.apgo-cart-pro .apgo-steps__note strong {
   }
   main.apgo-cart-pro .apgo-steps__note svg {
     display: block;
+  }
+}
+@media (min-width: 750px) and (max-width: 1023px) {
+  main.apgo-cart-pro .apgo-steps__card {
+    max-width: 760px;
   }
 }
 
@@ -271,14 +277,18 @@ main.apgo-cart-pro .cart-page.cart-page .cart-products-action {
 main.apgo-cart-pro .cart-page.cart-page .cart-products-action--danger {
   color: var(--pro-muted);
 }
+/* The old list box is set with !important in the theme's cart CSS. */
 main.apgo-cart-pro .cart-page.cart-page .cart-items {
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
 }
 main.apgo-cart-pro .cart-items tbody .cart-items__table-row + .cart-items__table-row {
-  border-top: 1px solid var(--pro-line-soft);
+  border-top: 1px solid var(--pro-line-soft) !important;
+}
+main.apgo-cart-pro .cart-page.cart-page .cart-products-bulk-actions {
+  border-color: #333;
 }
 main.apgo-cart-pro .cart-items__media-container {
   overflow: hidden;
@@ -375,10 +385,9 @@ main.apgo-cart-pro .cart-items .quantity-selector input {
   }
   main.apgo-cart-pro .cart-page.cart-page .cart-products-action {
     padding: 0 16px;
-    border: 1px solid #333;
   }
-  main.apgo-cart-pro .cart-page .cart-items {
-    padding: 0 24px;
+  main.apgo-cart-pro .cart-page.cart-page .cart-items {
+    padding: 0 24px !important;
   }
   main.apgo-cart-pro .cart-items tbody .cart-items__table-row {
     grid-template-columns: 24px 96px minmax(0, 1fr) auto minmax(96px, auto);
