@@ -1,138 +1,149 @@
 {% comment %}
-  Reused "Spend More, Get More" section
-  Simplified to one free-shipping goal (MY/SG market-aware)
+  Free shipping goal card (cart page, tablet/desktop; phones use the sticky bar).
+  12/2026 Carbon Pro: truck icon + "RM8.50 away from FREE shipping", bar that
+  goes red → amber → green with progress, a truck marker riding on the bar,
+  solid green once unlocked. Same rule as before: MY RM155 / SG $55, or a
+  'free-shipping' tagged product / full bundle set unlocks it.
 {% endcomment %}
 {%- render 'apgo-cart-free-shipping-lookup' -%}
+{%- liquid
+  assign fs_iso = localization.country.iso_code
+  if fs_iso == 'SG'
+    assign fs_sub = section.settings.subline_sg
+  else
+    assign fs_sub = section.settings.subline_my
+  endif
+-%}
 
-<section class="apgo-combined-goal" data-combined-goal data-country="{{ localization.country.iso_code | escape }}">
-  <div class="apgo-combined-goal__inner">
-    <h4 class="apgo-combined-goal__title">{{ section.settings.progress_title }}</h4>
-    <div class="apgo-combined-goal__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="apgo-combined-goal__fill" data-goal-fill></div>
+<section class="apgo-combined-goal apgo-fs is-locked" data-combined-goal data-country="{{ localization.country.iso_code | escape }}">
+  <div class="apgo-fs__card">
+    <div class="apgo-fs__head">
+      <span class="apgo-fs__icon" aria-hidden="true">
+        <svg class="apgo-fs__icon-truck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h11v9H3z M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
+        <svg class="apgo-fs__icon-check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+      </span>
+      <div class="apgo-fs__copy">
+        <p class="apgo-fs__title" data-goal-message aria-live="polite">{{ section.settings.progress_title }}</p>
+        {%- if fs_sub != blank -%}<p class="apgo-fs__sub">{{ fs_sub }}</p>{%- endif -%}
+      </div>
     </div>
-    <div class="apgo-combined-goal__amounts">
-      <span data-goal-current>--</span>
-      <span data-goal-target>--</span>
+    <div class="apgo-fs__track" role="progressbar" aria-label="{{ section.settings.progress_title | escape }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="apgo-fs__fill" data-goal-fill></div>
+      <span class="apgo-fs__marker" data-goal-marker aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7h11v9H3z M14 10h4l3 3v3h-7"/></svg></span>
     </div>
-    <p class="apgo-combined-goal__status" data-goal-status></p>
-    <p class="apgo-combined-goal__message" data-goal-message></p>
+    <div class="apgo-fs__amounts" data-goal-amounts>
+      <span><span data-goal-current>--</span> in cart</span>
+      <span>Goal <span data-goal-target>--</span></span>
+    </div>
   </div>
 </section>
 
 <style>
-  .apgo-combined-goal {
-    --apgo-cart-inline-space: clamp(12px, 2.2vw, 28px);
-  width: 100%;
-    max-width: none;
-    margin: 18px 0 0;
-    padding: 0 var(--apgo-cart-inline-space);
-  }
-
-  /* APGO theme — soft dark card with subtle border, orange accent bar on top */
-  .apgo-combined-goal__inner {
-    position: relative;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 14px;
-    padding: 18px;
-    overflow: hidden;
-  }
-  .apgo-combined-goal__inner::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #f08418, #ff9a3c);
-  }
-
-  .apgo-combined-goal__title {
-    margin: 0 0 12px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #ffffff;
-  }
-
-  .apgo-combined-goal__track {
+  .apgo-fs {
+    --fs-red: #ef4444;
+    --fs-amber: #f59e0b;
+    --fs-green: #22c55e;
+    --fs-green-2: #4ade80;
     width: 100%;
-    height: 12px;
-    background: linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 100%);
-    border-radius: 999px;
-    overflow: hidden;
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 10%),
-      inset 0 2px 6px rgb(0 0 0 / 38%),
-      0 0 14px rgb(0 0 0 / 42%);
+    margin: 18px 0 0;
+    padding: 0 clamp(12px, 2.2vw, 28px);
+    box-sizing: border-box;
+    color: #fff;
   }
-
-  .apgo-combined-goal__fill {
+  .apgo-fs__card {
+    background: #151515;
+    border: 1px solid #262626;
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .apgo-fs.is-unlocked .apgo-fs__card { border-color: #17432a; }
+  .apgo-fs__head { display: flex; align-items: center; gap: 12px; }
+  .apgo-fs__icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #2a210b;
+    color: #fbbf24;
+  }
+  .apgo-fs__icon-check { display: none; }
+  .apgo-fs.is-unlocked .apgo-fs__icon {
+    background: linear-gradient(135deg, #16a34a, var(--fs-green-2));
+    color: #0b0b0b;
+  }
+  .apgo-fs.is-unlocked .apgo-fs__icon-truck { display: none; }
+  .apgo-fs.is-unlocked .apgo-fs__icon-check { display: block; }
+  .apgo-fs__copy { min-width: 0; }
+  .apgo-fs__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+  }
+  .apgo-fs__title b { color: #fbbf24; font-weight: 800; }
+  .apgo-fs.is-unlocked .apgo-fs__title {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .apgo-fs__sub { margin: 2px 0 0; font-size: 13px; color: #a8a8a8; }
+  .apgo-fs__track {
+    position: relative;
+    height: 10px;
+    margin-top: 22px;
+    border-radius: 999px;
+    background: #262626;
+  }
+  .apgo-fs__fill {
     width: 0;
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, {{ section.settings.accent_color_start }} 0%, {{ section.settings.accent_color_end }} 55%, {{ section.settings.accent_color_start }} 100%);
+    /* The ramp is drawn across the whole track; the fill only shows its first part */
+    background: linear-gradient(90deg, var(--fs-red) 0%, var(--fs-amber) 50%, var(--fs-green) 100%);
+    background-size: calc(100% * 100 / max(var(--fs-pct, 100), 1)) 100%;
     transition: width 0.35s ease;
-    box-shadow:
-      0 0 12px rgb(255 255 255 / 25%),
-      0 0 24px rgb(255 255 255 / 16%),
-      0 0 36px rgb(255 255 255 / 10%);
   }
-
-  .apgo-combined-goal__amounts {
-    margin-top: 8px;
+  .apgo-fs.is-unlocked .apgo-fs__fill {
+    background: linear-gradient(90deg, var(--fs-green), var(--fs-green-2));
+    background-size: 100% 100%;
+    box-shadow: 0 0 10px rgb(34 197 94 / 35%);
+  }
+  .apgo-fs__marker {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #0b0b0b;
+    border: 2px solid var(--fs-marker, var(--fs-red));
+    color: var(--fs-marker, var(--fs-red));
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    transition: left 0.35s ease;
+  }
+  .apgo-fs.is-unlocked .apgo-fs__marker { display: none; }
+  .apgo-fs__amounts {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
-    color: {{ section.settings.text_secondary_color }};
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #8a8a8a;
   }
+  .apgo-fs__amounts[hidden] { display: none; }
 
-  .apgo-combined-goal__message {
-    margin: 10px 0 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: {{ section.settings.text_color }};
+  @media (max-width: 749px) {
+    /* Phones: free-shipping progress lives in the sticky checkout bar */
+    .section-cart-combined { display: none !important; }
   }
-
-  .apgo-combined-goal__status {
-    margin: 10px 0 0;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
-
-  .apgo-combined-goal.is-locked .apgo-combined-goal__status,
-  .apgo-combined-goal.is-locked .apgo-combined-goal__message {
-    color: #DC3545;
-  }
-
-  .apgo-combined-goal.is-unlocked .apgo-combined-goal__status,
-  .apgo-combined-goal.is-unlocked .apgo-combined-goal__message {
-    color: #28A745;
-  }
-
-  .apgo-combined-goal.is-locked .apgo-combined-goal__fill {
-    background: linear-gradient(90deg, #DC3545, #DC3545) !important;
-  }
-
-  .apgo-combined-goal.is-unlocked .apgo-combined-goal__fill {
-    background: linear-gradient(90deg, #34d399 0%, #22c55e 45%, #16a34a 100%) !important;
-    box-shadow:
-      0 0 14px rgb(34 197 94 / 95%),
-      0 0 30px rgb(34 197 94 / 70%),
-      0 0 48px rgb(22 163 74 / 45%);
-  }
-
-@media (max-width: 749px) {
-    /* Mobile: free-shipping progress lives in sticky bar — hide duplicate card */
-    .section-cart-combined {
-      display: none !important;
-    }
-  }
-
   @media (min-width: 1024px) {
-    .apgo-combined-goal {
+    main:not(.apgo-cart-pro) .apgo-fs {
       max-width: min(1200px, 66vw);
       margin: 18px auto 0;
     }
@@ -147,12 +158,45 @@
     root.dataset.bound = 'true';
 
     const fill = root.querySelector('[data-goal-fill]');
+    const marker = root.querySelector('[data-goal-marker]');
     const msg = root.querySelector('[data-goal-message]');
-    const status = root.querySelector('[data-goal-status]');
+    const amounts = root.querySelector('[data-goal-amounts]');
     const current = root.querySelector('[data-goal-current]');
     const target = root.querySelector('[data-goal-target]');
-    const bar = root.querySelector('.apgo-combined-goal__track');
+    const bar = root.querySelector('.apgo-fs__track');
     const country = (root.dataset.country || '').toUpperCase();
+    const remainingTpl = {{ 'apgo_cart.free_shipping_remaining' | t: amount: '__AMOUNT__' | json }};
+    const unlockedLabel = {{ 'apgo_cart.free_shipping_unlocked_label' | t | json }};
+
+    /* Bar colour at p% of the way: red → amber (50%) → green (100%) */
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const rampColor = (p) => {
+      const red = [239, 68, 68], amber = [245, 158, 11], green = [34, 197, 94];
+      const c = p <= 50 ? mix(red, amber, p / 50) : mix(amber, green, (p - 50) / 50);
+      return `rgb(${c.join(' ')})`;
+    };
+    const setProgress = (pct) => {
+      fill.style.width = `${pct}%`;
+      fill.style.setProperty('--fs-pct', String(Math.max(pct, 1)));
+      if (marker) {
+        marker.style.left = `${Math.min(Math.max(pct, 3), 97)}%`;
+        root.style.setProperty('--fs-marker', rampColor(pct));
+      }
+      bar?.setAttribute('aria-valuenow', String(Math.round(pct)));
+    };
+    /* "RM8.50 away from FREE shipping" with the amount in bold amber */
+    const setRemaining = (amount) => {
+      const parts = String(remainingTpl).split('__AMOUNT__');
+      msg.textContent = '';
+      parts.forEach((part, i) => {
+        if (i > 0) {
+          const b = document.createElement('b');
+          b.textContent = amount;
+          msg.appendChild(b);
+        }
+        if (part) msg.appendChild(document.createTextNode(part));
+      });
+    };
 
     const getRule = (iso) => {
       if (iso === 'MY') return { thresholdMinor: 15500, currency: 'MYR' };
@@ -193,43 +237,33 @@
         root.style.display = 'none';
         return;
       }
-
       root.style.display = '';
 
       const tagTitle = findTagUnlock(cart);
       if (tagTitle) {
-        fill.style.width = '100%';
-        bar?.setAttribute('aria-valuenow', '100');
-        current.textContent = '';
-        target.textContent = '';
+        setProgress(100);
         root.classList.remove('is-locked');
         root.classList.add('is-unlocked');
-        if (status) status.textContent = '🎁 Free shipping unlocked';
-        msg.textContent = `🎁 You got free shipping with ${tagTitle}`;
+        if (amounts) amounts.hidden = true;
+        msg.textContent = `Free shipping with ${tagTitle}`;
         return;
       }
+      if (amounts) amounts.hidden = false;
 
       const progress = Math.min((subtotalMinor / rule.thresholdMinor) * 100, 100);
       const remaining = Math.max(rule.thresholdMinor - subtotalMinor, 0);
-
-      fill.style.width = `${progress}%`;
-      bar?.setAttribute('aria-valuenow', String(Math.round(progress)));
+      setProgress(progress);
       current.textContent = formatMoney(subtotalMinor, rule.currency);
       target.textContent = formatMoney(rule.thresholdMinor, rule.currency);
 
       if (remaining <= 0) {
         root.classList.remove('is-locked');
         root.classList.add('is-unlocked');
-        if (status) status.textContent = `🔓 {{ 'apgo_cart.free_shipping_unlocked_label' | t | escape }}`;
-        /* Status row already shows "Unlocked" — drop the duplicate message row. */
-        msg.textContent = '';
+        msg.textContent = unlockedLabel;
       } else {
         root.classList.remove('is-unlocked');
         root.classList.add('is-locked');
-        if (status) status.textContent = `🔒 {{ 'apgo_cart.free_shipping_locked_label' | t | escape }}`;
-        const amount = formatMoney(remaining, rule.currency);
-        const text = `{{ 'apgo_cart.free_shipping_remaining' | t: amount: '__AMOUNT__' | escape }}`;
-        msg.textContent = text.replace('__AMOUNT__', amount);
+        setRemaining(formatMoney(remaining, rule.currency));
       }
     };
 
@@ -280,6 +314,18 @@
       "id": "progress_title",
       "label": "Progress title",
       "default": "Free shipping progress"
+    },
+    {
+      "type": "text",
+      "id": "subline_my",
+      "label": "Line under the message (Malaysia)",
+      "default": "West Malaysia only · 2–3 business days"
+    },
+    {
+      "type": "text",
+      "id": "subline_sg",
+      "label": "Line under the message (Singapore)",
+      "default": "Singapore · 3–5 business days"
     },
     {
       "type": "color",

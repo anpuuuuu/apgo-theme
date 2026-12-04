@@ -1,54 +1,5 @@
 {%- comment -%} Cart Checkout CTA (standalone section) {%- endcomment -%}
 {%- render 'apgo-cart-free-shipping-lookup' -%}
-<div class="cart-cta color-{{ section.settings.color_scheme }}">
-    <button
-      type="submit"
-      id="checkout-standalone"
-      class="cart__checkout-button button"
-      name="checkout"
-      {%- if cart == empty -%}disabled{%- endif -%}
-      form="cart-form"
-    >
-      {{ 'content.checkout' | t }}
-    </button>
-  
-    {%- if section.settings.show_accelerated and additional_checkout_buttons and settings.show_accelerated_checkout_buttons -%}
-      <div class="additional-checkout-buttons additional-checkout-buttons--vertical">
-        {{ content_for_additional_checkout_buttons }}
-      </div>
-    {%- endif -%}
-    {%- comment -%}
-      Trust block — "Safe & Secure Checkout. We value your privacy." kept
-      as a heading on top, followed by 3 explicit signals (SSL encryption,
-      Shopify-secured payment, buyer protection). Inline SVGs avoid extra
-      requests.
-    {%- endcomment -%}
-    <p class="cart-cta__trust-title">{{ 'content.checkout_redirect_notice' | t }}</p>
-    <ul class="cart-cta__trust" role="list">
-      <li class="cart-cta__trust-item">
-        <span class="cart-cta__trust-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </span>
-        <span>256-bit SSL encrypted</span>
-      </li>
-      <li class="cart-cta__trust-sep" aria-hidden="true">·</li>
-      <li class="cart-cta__trust-item">
-        <span class="cart-cta__trust-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        </span>
-        <span>Secured by Shopify Payments</span>
-      </li>
-      <li class="cart-cta__trust-sep" aria-hidden="true">·</li>
-      <li class="cart-cta__trust-item">
-        <span class="cart-cta__trust-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </span>
-        <span>Buyer protection &amp; easy returns</span>
-      </li>
-    </ul>
-  </div>
-
-  {%- if section.settings.show_sticky_mobile -%}
     {%- liquid
       # Per-market threshold — mirrors sections/cart-totals.liquid (SG/MY only)
       assign sticky_threshold_minor = 0
@@ -142,6 +93,59 @@
         endif
       endif
     -%}
+<div class="cart-cta color-{{ section.settings.color_scheme }}">
+    <button
+      type="submit"
+      id="checkout-standalone"
+      class="cart__checkout-button button"
+      name="checkout"
+      {%- if cart == empty -%}disabled{%- endif -%}
+      form="cart-form"
+    >
+      <span class="cart-cta__btn-inner">
+        <svg class="cart-cta__lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>{{ 'content.checkout' | t }}</span>
+        {%- unless cart == empty -%}<span class="cart-cta__btn-total" data-cta-total>· {{ sticky_total_formatted }}</span>{%- endunless -%}
+      </span>
+    </button>
+  
+    {%- if section.settings.show_accelerated and additional_checkout_buttons and settings.show_accelerated_checkout_buttons -%}
+      <div class="additional-checkout-buttons additional-checkout-buttons--vertical">
+        {{ content_for_additional_checkout_buttons }}
+      </div>
+    {%- endif -%}
+    {%- comment -%}
+      Trust block — "Safe & Secure Checkout. We value your privacy." kept
+      as a heading on top, followed by 3 explicit signals (SSL encryption,
+      Shopify-secured payment, buyer protection). Inline SVGs avoid extra
+      requests.
+    {%- endcomment -%}
+    <p class="cart-cta__trust-title">{{ 'content.checkout_redirect_notice' | t }}</p>
+    <ul class="cart-cta__trust" role="list">
+      <li class="cart-cta__trust-item">
+        <span class="cart-cta__trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <span>256-bit SSL encrypted</span>
+      </li>
+      <li class="cart-cta__trust-sep" aria-hidden="true">·</li>
+      <li class="cart-cta__trust-item">
+        <span class="cart-cta__trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </span>
+        <span>Secured by Shopify Payments</span>
+      </li>
+      <li class="cart-cta__trust-sep" aria-hidden="true">·</li>
+      <li class="cart-cta__trust-item">
+        <span class="cart-cta__trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <span>Buyer protection &amp; easy returns</span>
+      </li>
+    </ul>
+  </div>
+
+  {%- if section.settings.show_sticky_mobile -%}
     <div class="cart-sticky-footer"
          data-cart-sticky-footer
          {% if cart == empty %}hidden{% endif %}>
@@ -154,18 +158,25 @@
       {%- if section.settings.show_free_shipping_progress and sticky_threshold_minor > 0 -%}
         <div class="cart-sticky-cta__zone cart-sticky-cta__zone--goal">
           <div class="cart-sticky-cta__goal {% if sticky_free_shipping_unlocked %}is-unlocked{% else %}is-locked{% endif %}" data-sticky-goal>
-            <p class="cart-sticky-cta__goal-title">{{ section.settings.sticky_progress_title | default: 'Free shipping' }}</p>
-            <div class="cart-sticky-cta__goal-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ sticky_progress_pct }}">
-              <div class="cart-sticky-cta__goal-fill" data-sticky-goal-fill style="width: {{ sticky_progress_pct }}%;"></div>
-              <span class="cart-sticky-cta__goal-text" data-sticky-goal-text>
+            <div class="cart-sticky-cta__goal-row">
+              <span class="cart-sticky-cta__goal-icon" aria-hidden="true">
+                <svg class="cart-sticky-cta__goal-truck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h11v9H3z M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
+                <svg class="cart-sticky-cta__goal-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+              </span>
+              <span class="cart-sticky-cta__goal-text" data-sticky-goal-text aria-live="polite">
                 {%- if sticky_fs_tag_title != blank -%}
-                  🎁 You got free shipping with {{ sticky_fs_tag_title }}
+                  Free shipping with {{ sticky_fs_tag_title }}
                 {%- elsif sticky_free_shipping_unlocked -%}
-                  🔓 {{ sticky_fs_unlocked_label }}
+                  {{ sticky_fs_unlocked_label }}
                 {%- else -%}
-                  {{- 'apgo_cart.free_shipping_remaining' | t: amount: sticky_remaining_formatted -}}
+                  {%- assign sticky_amt_html = '<b>' | append: sticky_remaining_formatted | append: '</b>' -%}
+                  {{- sticky_fs_remaining_template | replace: '%%AMT%%', sticky_amt_html -}}
                 {%- endif -%}
               </span>
+              <span class="cart-sticky-cta__goal-target">{{ sticky_threshold_minor | money | replace: cart.currency.iso_code, '' | strip }}</span>
+            </div>
+            <div class="cart-sticky-cta__goal-track" role="progressbar" aria-label="{{ section.settings.sticky_progress_title | default: 'Free shipping' | escape }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ sticky_progress_pct }}">
+              <div class="cart-sticky-cta__goal-fill" data-sticky-goal-fill style="width: {{ sticky_progress_pct }}%; --fs-pct: {{ sticky_progress_pct | at_least: 1 }};"></div>
             </div>
           </div>
         </div>
@@ -185,6 +196,7 @@
         {%- if cart == empty -%}disabled{%- endif -%}
       >
         <span class="cart-sticky-cta__checkout-inner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           <span class="cart-sticky-cta__checkout-label">{{ label_checkout }}</span>
           <span class="cart-sticky-cta__checkout-count" data-sticky-items>{{ sticky_count_paren }}</span>
         </span>
@@ -192,6 +204,8 @@
     </div>
     </div>
   {%- endif -%}
+  {%- comment -%} Carbon Pro cart: build the desktop columns as soon as the last section is in (see apgo-cart-checkout-steps). {%- endcomment -%}
+  <script>window.apgoCartProLayout && window.apgoCartProLayout();</script>
 
   {% stylesheet %}
   /* Mobile: inline checkout + trust handled by sticky bar + cart-totals meta */
@@ -470,9 +484,10 @@
       z-index: 9999;
       isolation: isolate;
       font-family: 'Poppins', 'Microsoft JhengHei', Arial, sans-serif;
-      background: #000;
-      border-top: 1px solid rgba(255, 107, 53, 0.3);
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+      background: #121212;
+      border-top: 1px solid #2a2a2a;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.7);
       padding-bottom: env(safe-area-inset-bottom);
       transform: translateY(0);
       transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -483,9 +498,11 @@
 
     .cart-sticky-cta {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: auto minmax(0, 1fr);
       grid-template-rows: auto auto;
-      background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+      column-gap: 12px;
+      row-gap: 12px;
+      padding: 12px 16px 12px;
     }
 
     /* Three zones separated by divider lines */
@@ -494,19 +511,17 @@
     }
     .cart-sticky-cta__zone--goal {
       grid-column: 1 / -1;
-      padding: 6px 14px 7px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0;
     }
     .cart-sticky-cta__zone--price {
       grid-column: 1;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: flex-start;
       line-height: 1.25;
       min-width: 0;
       min-height: 52px;
-      padding: 8px 14px;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0;
     }
     /* Entire zone is the checkout CTA — orange gradient + glow */
     .cart-sticky-cta__zone--action {
@@ -515,25 +530,23 @@
       display: flex !important;
       align-items: center;
       justify-content: center;
-      min-width: 132px;
+      min-width: 0;
+      min-height: 52px;
       padding: 0 14px;
       border: none;
-      border-radius: 0;
+      border-radius: 12px;
       appearance: none;
       -webkit-appearance: none;
-      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 55%, #ff9a3c 100%);
-      color: #ffffff;
+      background: linear-gradient(90deg, #ff6b35, #f7931e);
+      color: #0b0b0b;
       font-family: inherit;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.02em;
-      text-transform: none;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       cursor: pointer;
       width: auto;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        0 0 18px rgba(255, 107, 53, 0.5),
-        0 0 36px rgba(247, 147, 30, 0.28);
+      box-shadow: 0 6px 18px rgba(255, 107, 53, 0.35);
       transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
       -webkit-tap-highlight-color: transparent;
     }
@@ -563,15 +576,15 @@
     .cart-sticky-cta__prices {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: flex-start;
       justify-content: center;
       gap: 1px;
       min-width: 0;
     }
     .cart-sticky-cta__save {
-      font-size: 11px;
-      font-weight: 600;
-      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff8a4c;
       letter-spacing: 0.01em;
       white-space: nowrap;
       line-height: 1.2;
@@ -581,28 +594,28 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       white-space: nowrap;
       line-height: 1.2;
     }
     .cart-sticky-cta__checkout-label {
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
+      color: inherit;
+      font-size: 15px;
+      font-weight: 800;
     }
     .cart-sticky-cta__checkout-count {
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
+      color: inherit;
+      font-size: 15px;
+      font-weight: 800;
       opacity: 1;
     }
     /* APGO brand orange */
     .cart-sticky-cta__total {
       font-size: 22px;
-      font-weight: 700;
-      color: #f08418;
+      font-weight: 800;
+      color: #ffffff;
       letter-spacing: -0.01em;
-      text-align: right;
+      text-align: left;
       white-space: nowrap;
       line-height: 1.1;
     }
@@ -612,7 +625,7 @@
       color: inherit;
     }
     .cart-sticky-cta__total .cart-sticky-cta__price-main {
-      text-shadow: 0 0 10px rgba(240, 132, 24, 0.28);
+      text-shadow: none;
     }
     .cart-sticky-cta__price-dec {
       font-size: 0.58em;
@@ -621,36 +634,66 @@
       letter-spacing: 0;
     }
     .cart-sticky-cta__total .cart-sticky-cta__price-dec {
-      color: #f08418;
+      color: inherit;
     }
 
-    /* Free shipping — title + progress bar, hint text centered inside the track */
-    .cart-sticky-cta__goal {
-      margin: 0;
+    /* Free shipping (12/2026): icon + "RM8.50 away from FREE shipping" + goal,
+       then a thin bar that goes red → amber → green; solid green when unlocked */
+    .cart-sticky-cta__goal { margin: 0; }
+    .cart-sticky-cta__goal-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
-    .cart-sticky-cta__goal-title {
-      margin: 0 0 3px;
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+    .cart-sticky-cta__goal-icon {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #2a210b;
+      color: #fbbf24;
+    }
+    .cart-sticky-cta__goal-check { display: none; }
+    .cart-sticky-cta__goal.is-unlocked .cart-sticky-cta__goal-icon {
+      background: linear-gradient(135deg, #16a34a, #4ade80);
+      color: #0b0b0b;
+    }
+    .cart-sticky-cta__goal.is-unlocked .cart-sticky-cta__goal-truck { display: none; }
+    .cart-sticky-cta__goal.is-unlocked .cart-sticky-cta__goal-check { display: block; }
+    .cart-sticky-cta__goal-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
       color: #ffffff;
-      font-family: 'Poppins', 'Microsoft JhengHei', Arial, sans-serif;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
+    .cart-sticky-cta__goal-text b { color: #fbbf24; font-weight: 800; }
+    .cart-sticky-cta__goal.is-unlocked .cart-sticky-cta__goal-text {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .cart-sticky-cta__goal-target {
+      flex: none;
+      font-size: 12px;
+      color: #8a8a8a;
+    }
+    .cart-sticky-cta__goal.is-unlocked .cart-sticky-cta__goal-target { display: none; }
     .cart-sticky-cta__goal-track {
       position: relative;
       width: 100%;
-      height: 18px;
-      background: linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 100%);
+      height: 8px;
+      margin-top: 10px;
+      background: #262626;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid rgba(0, 0, 0, 0.5);
-      box-shadow:
-        inset 0 0 0 1px rgb(255 255 255 / 22%),
-        inset 0 2px 8px rgb(0 0 0 / 58%),
-        inset 0 -1px 0 rgb(0 0 0 / 42%),
-        0 0 16px rgb(0 0 0 / 58%);
     }
     .cart-sticky-cta__goal-fill {
       position: absolute;
@@ -659,39 +702,13 @@
       height: 100%;
       border-radius: inherit;
       transition: width 0.35s ease;
-      /* Default fill glow — same as apgo-coating-products before lock/unlock */
-      box-shadow:
-        0 0 12px rgb(255 255 255 / 25%),
-        0 0 24px rgb(255 255 255 / 16%),
-        0 0 36px rgb(255 255 255 / 10%);
+      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #22c55e 100%);
+      background-size: calc(100% * 100 / max(var(--fs-pct, 100), 1)) 100%;
     }
-    .cart-sticky-cta__goal-text {
-      position: relative;
-      z-index: 1;
-      display: block;
-      padding: 0 10px;
-      font-size: 9px;
-      font-weight: 600;
-      line-height: 18px;
-      text-align: center;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-    }
-    /* Locked — sync apgo-coating-products red fill */
-    .cart-sticky-cta__goal.is-locked .cart-sticky-cta__goal-fill {
-      background: linear-gradient(90deg, #DC3545, #DC3545) !important;
-    }
-    /* Unlocked — sync apgo-coating-products green fill + triple glow */
     .cart-sticky-cta__goal.is-unlocked .cart-sticky-cta__goal-fill {
-      background: linear-gradient(90deg, #34d399 0%, #22c55e 45%, #16a34a 100%) !important;
-      box-shadow:
-        0 0 14px rgb(34 197 94 / 95%),
-        0 0 30px rgb(34 197 94 / 70%),
-        0 0 48px rgb(22 163 74 / 45%);
+      background: linear-gradient(90deg, #22c55e, #4ade80);
+      background-size: 100% 100%;
+      box-shadow: 0 0 10px rgb(34 197 94 / 35%);
     }
 
     /* Reserve one strip for the fixed bar PLUS 80px breathing space below
@@ -928,6 +945,8 @@
 
       updateSaveDisplay(cart);
       if (totalEl) setSplitPrice(totalEl, estimatedTotal, ccy);
+      var ctaTotalEl = document.querySelector('[data-cta-total]');
+      if (ctaTotalEl) ctaTotalEl.textContent = '· ' + fmtMoney(estimatedTotal, ccy);
 
       if (thresholdMinor > 0 && goalEl) {
         if (freeShipTagTitle) {
@@ -936,7 +955,8 @@
           goalEl.classList.remove('is-locked');
           if (goalFill) goalFill.style.width = '100%';
           if (goalTrack) goalTrack.setAttribute('aria-valuenow', '100');
-          if (goalText) goalText.textContent = '🎁 You got free shipping with ' + freeShipTagTitle;
+          if (goalFill) goalFill.style.setProperty('--fs-pct', '100');
+          if (goalText) goalText.textContent = 'Free shipping with ' + freeShipTagTitle;
         } else {
           var pct = Math.min(100, Math.round((basis / thresholdMinor) * 100));
           var remaining = Math.max(thresholdMinor - basis, 0);
@@ -944,12 +964,27 @@
 
           goalEl.classList.toggle('is-locked', !unlocked);
           goalEl.classList.toggle('is-unlocked', unlocked);
-          if (goalFill) goalFill.style.width = pct + '%';
+          if (goalFill) {
+            goalFill.style.width = pct + '%';
+            goalFill.style.setProperty('--fs-pct', String(Math.max(pct, 1)));
+          }
           if (goalTrack) goalTrack.setAttribute('aria-valuenow', String(pct));
           if (goalText) {
-            goalText.textContent = unlocked
-              ? ('🔓 ' + fsUnlockedLabel)
-              : fsRemainingTemplate.replace('%%AMT%%', fmtMoney(remaining, ccy));
+            if (unlocked) {
+              goalText.textContent = fsUnlockedLabel;
+            } else {
+              // "RM8.50 away from FREE shipping" — amount in bold
+              var fsParts = fsRemainingTemplate.split('%%AMT%%');
+              goalText.textContent = '';
+              for (var fsI = 0; fsI < fsParts.length; fsI++) {
+                if (fsI > 0) {
+                  var fsB = document.createElement('b');
+                  fsB.textContent = fmtMoney(remaining, ccy);
+                  goalText.appendChild(fsB);
+                }
+                if (fsParts[fsI]) goalText.appendChild(document.createTextNode(fsParts[fsI]));
+              }
+            }
           }
         }
       }
