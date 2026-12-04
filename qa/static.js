@@ -51,11 +51,36 @@ for (const dir of ['config', 'locales', 'templates', 'sections']) {
   for (const rel of files(dir, '.json')) {
     counts.json++;
     const text = read(rel).replace(/^﻿?\s*\/\*[\s\S]*?\*\/\s*/, '');
+    let data;
     try {
-      JSON.parse(text);
+      data = JSON.parse(text);
     } catch (e) {
       failures.push(`${rel}: JSON 格式错误 — ${e.message}`);
+      continue;
     }
+    if (dir === 'templates' || dir === 'sections') checkBlockOrder(rel, data.sections || {});
+  }
+}
+
+// Shopify silently drops a JSON template whose "blocks" and "block_order"
+// disagree: the GitHub sync skips the file and the theme keeps the old copy
+// (templates/collection.json was stuck from 6/25 to 12/4 because a block was
+// taken out of block_order but left in blocks). Static blocks stay out of
+// block_order; every other block must be listed exactly once.
+function checkBlockOrder(rel, nodes, trail = '') {
+  for (const [id, node] of Object.entries(nodes)) {
+    const where = `${trail}${id}`;
+    const blocks = node.blocks || {};
+    const order = node.block_order || [];
+    for (const [bid, b] of Object.entries(blocks)) {
+      if (!b.static && !order.includes(bid)) failures.push(`${rel}: ${where} 的区块 "${bid}" 不在 block_order 里（Shopify 会拒收整个档）`);
+    }
+    for (const bid of order) {
+      if (!blocks[bid]) failures.push(`${rel}: ${where} 的 block_order 列了不存在的区块 "${bid}"`);
+      else if (blocks[bid].static) failures.push(`${rel}: ${where} 的 block_order 不该列静态区块 "${bid}"`);
+    }
+    if (new Set(order).size !== order.length) failures.push(`${rel}: ${where} 的 block_order 有重复`);
+    checkBlockOrder(rel, blocks, `${where} > `);
   }
 }
 
