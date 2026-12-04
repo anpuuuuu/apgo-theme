@@ -11,6 +11,13 @@
   {% endif %}
 >
   {% if cart.empty? %}
+    {%- comment -%} Hidden unless the Carbon Pro cart layout is on (assets/apgo-cart-pro.css). {%- endcomment -%}
+    <div class="apgo-cart-empty-intro">
+      <span class="apgo-cart-empty-intro__icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+      </span>
+      <h2 class="apgo-cart-empty-intro__title">{{ 'content.your_cart_is_empty' | t }}</h2>
+    </div>
     {%- if shop.customer_accounts_enabled and customer == null -%}
       <p>
         {{ 'actions.log_in_html' | t: link: routes.account_login_url }}
@@ -695,6 +702,10 @@
     object-position: center center;
     width: 100%;
     height: auto;
+  }
+
+  .apgo-cart-empty-intro {
+    display: none;
   }
 
   .cart-items__empty-button {

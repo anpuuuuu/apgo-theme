@@ -733,3 +733,102 @@ main.apgo-cart-pro .cart-summary--mobile .cart-summary__total-note {
     color: var(--pro-accent-text) !important;
   }
 }
+
+/* ---------- Empty cart ---------- */
+/* Nothing to check out yet: no "one step left" line, no PWP shelf
+   (a fresh load of an empty cart never shows it either). */
+main.apgo-cart-pro:has(.cart-page--empty) .apgo-steps__note,
+main.apgo-cart-pro .apgo-cart-cols:has(.cart-page--empty) .cart-offers-tabs {
+  display: none;
+}
+main.apgo-cart-pro .apgo-cart-cols .cart-page--empty {
+  display: block;
+}
+main.apgo-cart-pro .apgo-cart-cols .cart-page--empty .cart-page__items {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 8px auto 0;
+  padding: 40px 24px;
+  background: var(--pro-card);
+  border: 1px solid var(--pro-line);
+  border-radius: 16px;
+  text-align: center;
+}
+main.apgo-cart-pro .cart-page--empty .cart-products-header {
+  display: none;
+}
+main.apgo-cart-pro .cart-page--empty .cart-items__wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+main.apgo-cart-pro .apgo-cart-empty-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  order: 0;
+}
+main.apgo-cart-pro .apgo-cart-empty-intro__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2a1708;
+  color: var(--pro-accent-text);
+}
+main.apgo-cart-pro .apgo-cart-empty-intro__title {
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+main.apgo-cart-pro .cart-page--empty .cart-items__empty-button {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin: 6px 0 0;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--pro-accent), var(--pro-accent-end));
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.25);
+  color: #0b0b0b;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+main.apgo-cart-pro .cart-page--empty .cart-items__empty-button:hover {
+  background: linear-gradient(90deg, var(--pro-accent-text), var(--pro-accent-end));
+}
+main.apgo-cart-pro .cart-page--empty .cart-items__wrapper > p {
+  order: 2;
+  margin: 0;
+  color: var(--pro-muted);
+  font-size: 14px;
+}
+main.apgo-cart-pro .cart-page--empty .cart-items__wrapper > p a {
+  color: var(--pro-accent-text);
+  font-weight: 700;
+}
+@media (min-width: 750px) {
+  main.apgo-cart-pro .apgo-cart-cols .cart-page--empty .cart-page__items {
+    margin-top: 16px;
+    padding: 56px 32px;
+  }
+  main.apgo-cart-pro .apgo-cart-empty-intro__title {
+    font-size: 24px;
+  }
+}
+
