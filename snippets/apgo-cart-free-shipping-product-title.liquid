@@ -15,9 +15,8 @@
   Tag is hardcoded so admins can drop it on any product / variant
   from the Shopify Products page without touching theme code.
 
-  Also qualifies: a full set of one bundle product whose set comes with
-  free shipping (snippets/apgo-bundle-set-config: any 3 for RM99 in
-  Malaysia, the 11.11 Value Bundle's any 4). Packs of different products
+  Also qualifies: enough packs of one bundle product whose set comes with
+  free shipping (snippets/apgo-bundle-set-config, its ship_packs). Packs of different products
   don't add up; free gift lines don't count. The JS side of the same rule
   is in snippets/apgo-cart-free-shipping-lookup.
 {%- enddoc -%}
@@ -48,7 +47,7 @@
           assign apgo_fs_packs = apgo_fs_packs | plus: other.quantity
         endif
       endfor
-      assign apgo_fs_set_count = apgo_fs_cfg[1] | plus: 0
+      assign apgo_fs_set_count = apgo_fs_cfg[5] | plus: 0
       if apgo_fs_packs >= apgo_fs_set_count
         assign apgo_fs_out = line.product.title
         break

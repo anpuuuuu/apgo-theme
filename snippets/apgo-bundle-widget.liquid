@@ -140,6 +140,26 @@
       assign set_note = settings.apgo_bundle_set_note
       assign set_gifts = settings.apgo_bundle_set_gifts_my
     endif
+    comment
+      Second set (Malaysia set offer only, 4th Anniversary 2026-12-04:
+      any 6 for RM168 + 1 free): theme settings → APGO — Bundle Widget →
+      Second set. Blank price = no second set. The shopper picks
+      set2_count + set2_free_packs scents; the owner's discount makes the
+      price. It becomes the default option.
+    endcomment
+    assign set2_price = 0
+    assign set2_count = 0
+    assign set2_free_packs = 0
+    if set_kind == 'set'
+      assign set2_price = settings.apgo_bundle_set2_price_my | strip | times: 100 | round
+      if set2_price > 0
+        assign set2_count = settings.apgo_bundle_set2_count | default: 6
+        assign set2_free_packs = settings.apgo_bundle_set2_free_packs | plus: 0
+        assign set2_chip = settings.apgo_bundle_set2_chip
+        assign set2_gifts = settings.apgo_bundle_set2_gifts_my
+        assign set2_free_ship = settings.apgo_bundle_set2_free_ship_my
+      endif
+    endif
     assign tiers_str = '1|0|Single pack|'
     if set_price > 0 and set_free_packs > 0
       assign tiers_str = tiers_str | append: '::' | append: set_count | append: '|' | append: set_free_packs | append: '|Buy ' | append: set_count | append: ' Free ' | append: set_free_packs | append: '|' | append: set_chip
@@ -147,11 +167,21 @@
       assign set_price_fmt = set_price | money | replace: cart.currency.iso_code, '' | strip
       assign tiers_str = tiers_str | append: '::' | append: set_count | append: '|0|Any ' | append: set_count | append: ' for ' | append: set_price_fmt | append: '|' | append: set_chip
     endif
+    if set2_price > 0
+      assign set2_price_fmt = set2_price | money | replace: cart.currency.iso_code, '' | strip
+      assign tiers_str = tiers_str | append: '::' | append: set2_count | append: '|' | append: set2_free_packs | append: '|Any ' | append: set2_count | append: ' for ' | append: set2_price_fmt
+      if set2_free_packs > 0
+        assign tiers_str = tiers_str | append: ' + ' | append: set2_free_packs | append: ' Free'
+      endif
+      assign tiers_str = tiers_str | append: '|' | append: set2_chip
+    endif
     assign tiers = tiers_str | split: '::'
   endif
   assign default_tier = 2
   if tiers.size < 2
     assign default_tier = 1
+  elsif set2_price > 0
+    assign default_tier = tiers.size
   endif
 
   comment
@@ -201,9 +231,16 @@
       {%- endcomment -%}
       {%- assign t_total_price = single_price | times: t_buy -%}
       {%- assign t_is_set = false -%}
+      {%- assign t_gifts_line = set_gifts -%}
+      {%- assign t_free_ship = set_free_ship -%}
       {%- if set_price > 0 and t_buy == set_count and t_gift == set_free_packs -%}
         {%- assign t_is_set = true -%}
         {%- assign t_total_price = set_price -%}
+      {%- elsif set2_price > 0 and t_buy == set2_count and t_gift == set2_free_packs -%}
+        {%- assign t_is_set = true -%}
+        {%- assign t_total_price = set2_price -%}
+        {%- assign t_gifts_line = set2_gifts -%}
+        {%- assign t_free_ship = set2_free_ship -%}
       {%- endif -%}
       {%- assign t_was_price = single_price | times: t_total_count -%}
       {%- assign t_savings = t_was_price | minus: t_total_price -%}
@@ -256,13 +293,13 @@
             </div>
           {%- endif -%}
           {%- if t_is_set -%}
-            {%- if set_gifts != blank -%}
+            {%- if t_gifts_line != blank -%}
               <div class="apgo-bundle__tier-bonus">
                 <svg class="apgo-bundle__tier-bonus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-                <span>{{ set_gifts | escape }}</span>
+                <span>{{ t_gifts_line | escape }}</span>
               </div>
             {%- endif -%}
-            {%- if set_free_ship -%}
+            {%- if t_free_ship -%}
               <div class="apgo-bundle__tier-bonus">
                 <svg class="apgo-bundle__tier-bonus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                 <span>Free shipping</span>

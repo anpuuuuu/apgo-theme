@@ -184,8 +184,7 @@
         "type": "text",
         "id": "apgo_bundle_set_gifts_my",
         "label": "Free gifts line",
-        "default": "Free 1× Floor Cleaner 30ml + 2× White Shoe Cleaner 30ml",
-        "info": "Blank hides the line."
+        "info": "Blank hides the line. Fill it in only when AIOD really gives gifts with the set: the cart then waits for the gifts after a quantity change."
       },
       {
         "type": "checkbox",
@@ -207,6 +206,57 @@
         "label": "Product subtitle while the set offer is on",
         "default": "Select any 3 scents for RM99.00, with free gifts and free shipping!",
         "info": "Replaces the product's apgo.subtitle (which still talks about 6+3 / 3+1) while the set offer is on. Blank hides the subtitle."
+      },
+      {
+        "type": "header",
+        "content": "Second set (Malaysia)"
+      },
+      {
+        "type": "paragraph",
+        "content": "An optional second fixed-price set next to the first, e.g. any 6 for RM168 + 1 free. When it is on it becomes the option picked by default. Shoppers must choose all of its packs (paid + free) before they can add to cart. The card only shows the offer: the real price comes from your Shopify discount."
+      },
+      {
+        "type": "range",
+        "id": "apgo_bundle_set2_count",
+        "label": "Paid packs per set",
+        "min": 2,
+        "max": 12,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "apgo_bundle_set2_free_packs",
+        "label": "Free packs per set",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 1
+      },
+      {
+        "type": "text",
+        "id": "apgo_bundle_set2_price_my",
+        "label": "Set price, Malaysia (RM)",
+        "info": "Number only, e.g. 168. Blank turns the second set off."
+      },
+      {
+        "type": "text",
+        "id": "apgo_bundle_set2_chip",
+        "label": "Chip on the set card",
+        "default": "Best value"
+      },
+      {
+        "type": "text",
+        "id": "apgo_bundle_set2_gifts_my",
+        "label": "Free gifts line",
+        "info": "Blank hides the line. Fill it in only when AIOD really gives gifts with this set: the cart then waits for the gifts after a quantity change."
+      },
+      {
+        "type": "checkbox",
+        "id": "apgo_bundle_set2_free_ship_my",
+        "label": "Free shipping with this set",
+        "default": false,
+        "info": "Shows Free shipping on the card. If the first set does not ship free, the cart also counts shipping as free once it holds this set's paid packs. The real free shipping comes from Shopify / AIOD."
       }
     ]
   },
