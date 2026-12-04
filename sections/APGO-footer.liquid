@@ -3,7 +3,7 @@
   完整可編輯的 Footer 區塊，包含所有參數和開關
 {% endcomment %}
 
-<footer class="apgo-footer">
+<footer class="apgo-footer{% if section.settings.pro_style %} apgo-footer--pro{% endif %}">
     <!-- 主要內容區 -->
     <div class="apgo-footer-main">
       <div class="apgo-footer-container">
@@ -73,7 +73,7 @@
             <div class="apgo-contact-info">
               {% if section.settings.show_phone %}
               <div class="apgo-contact-item">
-                <span class="apgo-contact-icon">☎</span>
+                <span class="apgo-contact-icon apgo-contact-icon--phone">☎</span>
                 <div class="apgo-contact-text">
                   <strong>{{ section.settings.phone_label }}</strong>
                   {{ section.settings.phone_number }}
@@ -83,7 +83,7 @@
               
               {% if section.settings.show_email %}
               <div class="apgo-contact-item">
-                <span class="apgo-contact-icon">✉</span>
+                <span class="apgo-contact-icon apgo-contact-icon--email">✉</span>
                 <div class="apgo-contact-text">
                   <strong>{{ section.settings.email_label }}</strong>
                   {{ section.settings.email_address }}
@@ -93,7 +93,7 @@
               
               {% if section.settings.show_hours %}
               <div class="apgo-contact-item">
-                <span class="apgo-contact-icon">⏰</span>
+                <span class="apgo-contact-icon apgo-contact-icon--hours">⏰</span>
                 <div class="apgo-contact-text">
                   <strong>{{ section.settings.hours_label }}</strong>
                   {{ section.settings.business_hours }}
@@ -103,7 +103,7 @@
               
               {% if section.settings.show_address %}
               <div class="apgo-contact-item">
-                <span class="apgo-contact-icon">📍</span>
+                <span class="apgo-contact-icon apgo-contact-icon--address">📍</span>
                 <div class="apgo-contact-text">
                   <strong>{{ section.settings.address_label }}</strong>
                   {{ section.settings.company_address }}
@@ -634,6 +634,10 @@
     }
   </style>
   
+  {%- if section.settings.pro_style -%}
+    {{ 'apgo-footer-pro.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+
   <script>
     // 返回頂部功能（僅首頁）
     {% if section.settings.show_back_to_top and template.name == 'index' %}
@@ -683,6 +687,13 @@
       {
         "type": "header",
         "content": "通用設定"
+      },
+      {
+        "type": "checkbox",
+        "id": "pro_style",
+        "label": "Carbon Pro footer style",
+        "default": true,
+        "info": "New dark card footer (same look as the Carbon Pro cart). Untick to go back to the old footer."
       },
       {
         "type": "checkbox",
