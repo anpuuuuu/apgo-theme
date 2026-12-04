@@ -755,7 +755,8 @@ main.apgo-cart-pro .apgo-cart-cols .cart-page--empty .cart-page__items {
   border-radius: 16px;
   text-align: center;
 }
-main.apgo-cart-pro .cart-page--empty .cart-products-header {
+/* .cart-page.cart-page--empty: has to beat the .cart-page.cart-page header rule above */
+main.apgo-cart-pro .cart-page.cart-page--empty .cart-products-header {
   display: none;
 }
 main.apgo-cart-pro .cart-page--empty .cart-items__wrapper {
