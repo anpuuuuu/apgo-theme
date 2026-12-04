@@ -5059,6 +5059,11 @@
 
     {% liquid
       assign tab_desc_media = product.metafields.custom.tab_description_images.value
+      # Alt starting [MY]/[SG] = that market only (as snippets/apgo-market-media)
+      assign mf_other = '[SG]'
+      if localization.country.iso_code == 'SG'
+        assign mf_other = '[MY]'
+      endif
 
       assign looping_video_obj = product.metafields.custom.looping_video.value
       assign looping_video_media = blank
@@ -5183,6 +5188,8 @@
             {% if gallery_has %}
               <div class="apgo-tab-desc-gallery">
                 {% for mf in tab_desc_media %}
+                  {% assign mf_tag = mf.alt | slice: 0, 4 | upcase %}
+                  {% if mf_tag == mf_other %}{% continue %}{% endif %}
                   {% assign mf_mt = mf.media_type | default: '' | downcase %}
                   {% if mf_mt contains 'video' %}
                     {% render 'apgo-inview-video', video: mf, product: product %}
