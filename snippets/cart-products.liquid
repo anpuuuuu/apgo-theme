@@ -111,7 +111,7 @@
           <tbody role="rowgroup">
             {%- comment -%}
               Bundle lines whose set comes with AIOD gifts in this market
-              (snippets/apgo-bundle-set-config.liquid) are marked
+              (snippets/apgo-bundle-set-config.liquid, its gifts flag) are marked
               data-apgo-gift-trigger for snippets/apgo-cart-settling.liquid.
             {%- endcomment -%}
             {% for item in cart.items %}
@@ -161,7 +161,7 @@
                 ref="cartItemRows[]"
                 data-line-key="{{ item.key | escape }}"
                 data-variant-id="{{ item.variant_id }}"
-                {% if apgo_item_set_cfg != blank %}data-apgo-gift-trigger{% endif %}
+                {% assign apgo_item_set_gifts = apgo_item_set_cfg | strip | split: '|' %}{% if apgo_item_set_gifts[6] == '1' %}data-apgo-gift-trigger{% endif %}
                 {% if apgo_aiod_quantity_promo_line %}data-aiod-quantity-promo-line{% endif %}
                 data-line-original-cents="{{ item.original_line_price }}"
                 data-line-final-cents="{{ item.final_line_price }}"

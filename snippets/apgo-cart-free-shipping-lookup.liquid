@@ -38,7 +38,7 @@
     {%- capture apgo_fsl_cfg -%}{%- render 'apgo-bundle-set-config', product: line.product -%}{%- endcapture -%}
     {%- assign apgo_fsl_cfg = apgo_fsl_cfg | strip | split: '|' -%}
     {%- if apgo_fsl_cfg[3] == '1' -%}
-      window.APGO_FREE_SHIPPING_SET.ids["{{ line.product.id }}"] = { title: {{ line.product.title | json }}, count: {{ apgo_fsl_cfg[1] | plus: 0 }} };
+      window.APGO_FREE_SHIPPING_SET.ids["{{ line.product.id }}"] = { title: {{ line.product.title | json }}, count: {{ apgo_fsl_cfg[5] | plus: 0 }} };
     {%- endif -%}
   {%- endfor -%}
   {%- comment -%} On the product page the product may not be in the cart yet. {%- endcomment -%}
@@ -46,7 +46,7 @@
     {%- capture apgo_fsl_cfg -%}{%- render 'apgo-bundle-set-config', product: product -%}{%- endcapture -%}
     {%- assign apgo_fsl_cfg = apgo_fsl_cfg | strip | split: '|' -%}
     {%- if apgo_fsl_cfg[3] == '1' -%}
-      window.APGO_FREE_SHIPPING_SET.ids["{{ product.id }}"] = { title: {{ product.title | json }}, count: {{ apgo_fsl_cfg[1] | plus: 0 }} };
+      window.APGO_FREE_SHIPPING_SET.ids["{{ product.id }}"] = { title: {{ product.title | json }}, count: {{ apgo_fsl_cfg[5] | plus: 0 }} };
     {%- endif -%}
   {%- endif -%}
   window.apgoFreeShippingTitle = function (cart) {
