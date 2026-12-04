@@ -33,7 +33,9 @@
   goes on the cart attribute "apgo_video_watched" ("handle=10s,..."), so
   orders show how much of the video the buyer watched.
 
-  Used by the v3 product page for videos in custom.tab_description_images.
+  Used by the v3 product page for videos in custom.tab_description_images. An alt
+  starting [MY] or [SG] makes it that market's video (the page skips the
+  other one); the tag is left out of the label.
 
   @param {media} video - A video file or product media video.
   @param {product} [product] - The product the video is about, for tracking.
@@ -90,7 +92,7 @@
         poster="{{ video.preview_image | image_url: width: 1280 }}"
       {% endif %}
       {% if video.alt != blank %}
-        aria-label="{{ video.alt | escape }}"
+        aria-label="{{ video.alt | remove_first: '[MY]' | remove_first: '[SG]' | strip | escape }}"
       {% endif %}
     >
       {%- if apgo_v_hls -%}
