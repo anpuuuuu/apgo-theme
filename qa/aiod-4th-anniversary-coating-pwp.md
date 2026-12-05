@@ -8,6 +8,18 @@ Backup of the AIOD discount behind the 4th Anniversary PWP cards
 - On 2026-12-05 08:12 UTC the rule was overwritten by mistake, leaving only 2 Glass Cleaner tiers at RM35 / 50.7.
 - Tiers 9–10 (Glass Cleaner) were added to the theme on 2026-12-04 (fbcddbc) but never saved in AIOD.
 
+## Current setup (2026-12-05 16:29 MYT)
+
+The 10 tiers are now split across two AIOD rules. Each PWP item and country sits in only one rule.
+
+| Rule | Discount id | Tiers |
+|---|---|---|
+| 4th Anniversary Coating PWP (new, rule_id mxa5inc7hvh9ke8o5h6) | 1546815864986 | #4 SG Interior, #5 MY Wiper, #6 MY Shampoo, #7 SG Wiper, #8 SG Shampoo |
+| 4th Anniversary CoatingPWP (old, rule_id mstdh6buao060rjt9wl) | 1514824040602 | #1 MY Glass Hard Set, #2 MY Interior, #3 SG Glass Hard Set, #9 MY Glass Cleaner, #10 SG Glass Cleaner |
+
+Glass Hard Set now uses variant triggers (Glaze 68487225082010 + Titanium 68487510917274 / Aurora 68488981184666) instead of product triggers: same effect, each product has one variant.
+Live cart tested MY and SG 2026-12-05: all prices and limits correct, Glass set alone does not unlock Glass Hard Set.
+
 ## Rule settings
 
 | Setting | Value |
