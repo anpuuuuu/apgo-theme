@@ -96,7 +96,7 @@
   endif
 
   if apgo_pdp_banner != blank and apgo_pdp_banner_link contains '/products/'
-    assign apgo_pdp_banner_handle = apgo_pdp_banner_link | split: '/products/' | last | split: '?' | first | split: '#' | first
+    assign apgo_pdp_banner_handle = apgo_pdp_banner_link | split: '/products/' | last | split: '?' | first | split: '#' | first | url_decode
     assign apgo_pdp_banner_target = all_products[apgo_pdp_banner_handle]
     if apgo_pdp_banner_target == blank or apgo_pdp_banner_target.id == blank
       assign apgo_pdp_banner = blank
