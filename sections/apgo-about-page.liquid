@@ -18,13 +18,6 @@
 {%- endcomment -%}
 {%- liquid
   assign film = section.settings.hero_video
-  assign film_time = ''
-  if film != blank and film.duration > 0
-    assign film_s = film.duration | divided_by: 1000
-    assign film_m = film_s | divided_by: 60
-    assign film_r = film_s | modulo: 60 | prepend: '0' | slice: -2, 2
-    assign film_time = film_m | append: ':' | append: film_r
-  endif
 
   assign wa_digits = section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | strip
   if wa_digits != blank and wa_digits.size < 11
@@ -57,13 +50,9 @@
     </div>
     {%- if film != blank -%}
       <div class="apgo-about2-wrap">
-        <figure class="apgo-about2-film">
-          <figcaption class="apgo-about2-film__head">
-            <span class="apgo-about2-film__label">Brand film</span>
-            {%- if film_time != blank -%}<span class="apgo-about2-film__time">{{ film_time }}</span>{%- endif -%}
-          </figcaption>
+        <div class="apgo-about2-film">
           {%- render 'apgo-inview-video', video: film -%}
-        </figure>
+        </div>
       </div>
     {%- endif -%}
   </section>
@@ -370,11 +359,8 @@
   .apgo-about2-hero__title { margin: 14px auto 18px !important; font-size: 72px; font-weight: 800; line-height: 1; }
   .apgo-about2-hero__lead { margin-bottom: 28px !important; font-size: 18px; font-weight: 500; line-height: 1.6; color: #e6e6e6; }
   .apgo-about2-hero .apgo-about2-actions { justify-content: center; }
-  .apgo-about2-film { max-width: 1100px; margin: 40px auto 0; padding: 14px; border-radius: 24px; background: #141414; border: 1px solid #262626; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
-  .apgo-about2-film__head { display: flex; justify-content: space-between; align-items: center; padding: 2px 6px 12px; }
-  .apgo-about2-film__label { color: #f08418; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-  .apgo-about2-film__time { color: #9a9a9a; font-size: 13px; font-weight: 600; }
-  .apgo-about2-film video { display: block; width: 100%; height: auto; border-radius: 14px; background: #000; }
+  .apgo-about2-film { max-width: 1100px; margin: 40px auto 0; }
+  .apgo-about2-film video { display: block; width: 100%; height: auto; border-radius: 16px; background: #000; }
 
   .apgo-about2-stats { border-top: 1px solid #222; border-bottom: 1px solid #222; }
   .apgo-about2-stats__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding-top: 40px; padding-bottom: 40px; }
@@ -470,8 +456,7 @@
     .apgo-about2-hero__lead { margin-bottom: 26px !important; font-size: 16px; }
     .apgo-about2-hero .apgo-about2-actions { gap: 10px; justify-content: flex-start; }
     .apgo-about2-hero .apgo-about2-actions a { flex: 1 1 100%; min-height: 52px; }
-    .apgo-about2-film { margin-top: 32px; padding: 8px; border-radius: 18px; }
-    .apgo-about2-film__head { padding: 4px 6px 8px; }
+    .apgo-about2-film { margin-top: 32px; }
     .apgo-about2-film video { border-radius: 12px; }
 
     .apgo-about2-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding-top: 28px; padding-bottom: 28px; }
