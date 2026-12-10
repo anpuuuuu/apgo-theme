@@ -808,16 +808,16 @@
   }
 
   /* Collection page heading (top) and intro (below the products). */
-  .apgo-collection-title {
+  h1.apgo-collection-title {
     grid-column: 1 / -1;
-    margin: 0;
+    margin: 0 0 16px;
     padding-inline: max(var(--padding-xs), var(--page-margin, 1rem));
     color: #ffffff;
     font-weight: 700;
     overflow-wrap: break-word;
   }
 
-  .collection-wrapper--all-catalog-hub > .apgo-collection-title {
+  .collection-wrapper--all-catalog-hub > h1.apgo-collection-title {
     margin-block-end: var(--padding-xl, 24px);
   }
 
@@ -851,7 +851,7 @@
   }
 
   @media screen and (width >= 750px) {
-    .apgo-collection-title,
+    h1.apgo-collection-title,
     .apgo-collection-about {
       padding-inline: 0;
     }
