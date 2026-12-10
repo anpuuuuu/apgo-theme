@@ -9,32 +9,220 @@
  */
 {
   "sections": {
-    "about_redesign": {
-      "type": "apgo-about-redesign",
+    "about_page": {
+      "type": "apgo-about-page",
+      "blocks": {
+        "milestone_1": {
+          "type": "milestone",
+          "settings": {
+            "year": "2007",
+            "title": "Electronics roots",
+            "text": "The founder starts in electronics R&D and OEM manufacturing for well-known Taiwanese brands.",
+            "highlight": false
+          }
+        },
+        "milestone_2": {
+          "type": "milestone",
+          "settings": {
+            "year": "2011",
+            "title": "ISO 9001 factory",
+            "text": "A certified electronics factory offering one-stop service from design to production.",
+            "highlight": false
+          }
+        },
+        "milestone_3": {
+          "type": "milestone",
+          "settings": {
+            "year": "2014",
+            "title": "First car coating",
+            "text": "A love of cars leads to car wash coatings, so every owner can care for their own car.",
+            "highlight": false
+          }
+        },
+        "milestone_4": {
+          "type": "milestone",
+          "settings": {
+            "year": "2017",
+            "title": "APGO is born",
+            "text": "APGO launches in Taiwan, named after its founder and built to electronics-grade quality control.",
+            "highlight": true
+          }
+        },
+        "milestone_5": {
+          "type": "milestone",
+          "settings": {
+            "year": "2019",
+            "title": "First water coating",
+            "text": "The first-generation water coating makes car coating something anyone can do at home.",
+            "highlight": false
+          }
+        },
+        "milestone_6": {
+          "type": "milestone",
+          "settings": {
+            "year": "2021",
+            "title": "The Atomic series",
+            "text": "Second-generation Atomic coatings, plus pre-wash and interior care. A Singapore company is set up, and Taiwanese creators Cool and Joeman recommend APGO.",
+            "highlight": false
+          }
+        },
+        "milestone_7": {
+          "type": "milestone",
+          "settings": {
+            "year": "2022",
+            "title": "In the spotlight",
+            "text": "Recommended by Taiwanese motoring host Liao Ying-ting; Atomic Glaze launched with creator Liao Lao-da.",
+            "highlight": false
+          }
+        },
+        "milestone_8": {
+          "type": "milestone",
+          "settings": {
+            "year": "2022",
+            "title": "APGO Malaysia",
+            "text": "APGO SDN. BHD. is established in Kuala Lumpur to serve car owners across Malaysia.",
+            "highlight": true
+          }
+        },
+        "milestone_9": {
+          "type": "milestone",
+          "settings": {
+            "year": "2024",
+            "title": "50,000+ sets a year",
+            "text": "Annual sales pass 50,000 sets, and APGO becomes a well-known coating brand in Southeast Asia.",
+            "highlight": false
+          }
+        },
+        "line_1": {
+          "type": "line",
+          "settings": {
+            "collection": "atomic-coating-series",
+            "title": "Car nano coatings",
+            "text": "Wet and dry-application coatings for gloss, water beading and UV protection.",
+            "link_label": "Shop coatings"
+          }
+        },
+        "line_2": {
+          "type": "line",
+          "settings": {
+            "collection": "pre-wash-car-wash",
+            "title": "Pre-wash & car wash",
+            "text": "Shampoo, pre-wash, iron remover, wheel cleaner and clay bar kit.",
+            "link_label": "Shop car wash"
+          }
+        },
+        "line_3": {
+          "type": "line",
+          "settings": {
+            "collection": "restoration",
+            "title": "Restoration",
+            "text": "Headlight and paint restorers, glass oil film and water stain removers.",
+            "link_label": "Shop restoration"
+          }
+        },
+        "line_4": {
+          "type": "line",
+          "settings": {
+            "collection": "car-interior",
+            "title": "Car interior",
+            "text": "Interior cleaner and interior coating for the inside of your car.",
+            "link_label": "Shop interior"
+          }
+        },
+        "line_5": {
+          "type": "line",
+          "settings": {
+            "collection": "cleaning-supplies",
+            "title": "Cleaning supplies",
+            "text": "Microfiber towels, coating cloths, wash mitts, brushes and clay bars.",
+            "link_label": "Shop supplies"
+          }
+        },
+        "line_6": {
+          "type": "line",
+          "settings": {
+            "collection": "household",
+            "title": "Household",
+            "text": "Laundry detergent and cleaners for floors, kitchens, mold and shoes.",
+            "link_label": "Shop household"
+          }
+        },
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is APGO a Malaysian or Taiwanese brand?",
+            "answer": "<p>APGO is a car care brand from Taiwan, launched in 2017. APGO Malaysia (APGO SDN. BHD.) was established in Kuala Lumpur in 2022 and serves car owners in Malaysia and Singapore.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where are APGO products made?",
+            "answer": "<p>In APGO's own factory in Taiwan. Every raw material and production step goes through quality control, built on the founder's background in electronics manufacturing.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Are APGO coatings suitable for beginners?",
+            "answer": "<p>Yes. APGO products are made for car owners to use at home, not just professional detailers. The Atomic series coatings are sprayed on right after rinsing, while the car is still wet.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I buy APGO products in Malaysia?",
+            "answer": "<p>Online at apgo.my, APGO Malaysia's official store, with delivery across West Malaysia, East Malaysia and Singapore.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "milestone_1",
+        "milestone_2",
+        "milestone_3",
+        "milestone_4",
+        "milestone_5",
+        "milestone_6",
+        "milestone_7",
+        "milestone_8",
+        "milestone_9",
+        "line_1",
+        "line_2",
+        "line_3",
+        "line_4",
+        "line_5",
+        "line_6",
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
       "settings": {
         "hero_video": "shopify://files/videos/APGO Branding_Eng subtitles_417e36d9-2459-4c33-bc76-2c1ccecedd43.mp4",
-        "hero_video_url": "https://cdn.shopify.com/videos/c/o/v/e37ba9cc23cf4ebaa3f8df01596bd2d5.mp4"
+        "hero_video_url": "https://cdn.shopify.com/videos/c/o/v/e37ba9cc23cf4ebaa3f8df01596bd2d5.mp4",
+        "wet_link": "shopify://collections/atomic-coating-series",
+        "dry_link": "shopify://collections/atomic-coating-series",
+        "company": "APGO SDN. BHD.",
+        "reg_no": "202201045945",
+        "address": "184, Jalan 1 Taman Perindustrian Ehsan Jaya, Kepong, 52100 Kuala Lumpur, Malaysia",
+        "whatsapp_number": "012-270 7900",
+        "email": "enquiry@apgo.com.my",
+        "hours": "Monday to Friday, 14:00–23:00",
+        "facebook_url": "https://www.facebook.com/apgo8888/",
+        "instagram_url": "https://www.instagram.com/apgomy.official/",
+        "youtube_url": "https://www.youtube.com/@APGOMY",
+        "tiktok_url": "https://www.tiktok.com/@apgomy",
+        "cta_product": "✨atomic-coating-starter-pack✨",
+        "cta_heading": "New to coating? Start with the Atomic Coating Starter Pack.",
+        "cta_label": "Shop the Starter Pack",
+        "cta_text": "Or browse every APGO product for your car and home.",
+        "cta_fallback_heading": "New to coating? Start with our picks for beginners.",
+        "cta_fallback_label": "Shop Beginner's Picks",
+        "cta_fallback_link": "shopify://collections/beginners-picks"
       }
-    },
-    "homepage_s8_eng": {
-      "type": "custom-liquid",
-      "name": "Homepage S8 Eng",
-      "settings": {
-        "custom_liquid": "{% render 'apgo-homepage-s8-eng-content' %}",
-        "color_scheme": "",
-        "section_width": "page-width",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
-    },
-    "about_details": {
-      "type": "apgo-about-details",
-      "settings": {}
     }
   },
   "order": [
-    "about_redesign",
-    "homepage_s8_eng",
-    "about_details"
+    "about_page"
   ]
 }
