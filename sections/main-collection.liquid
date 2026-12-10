@@ -91,6 +91,7 @@
     {% render 'skip-to-content-link', href: '#ResultsList', text: 'accessibility.skip_to_results_list' %}
 
     <div class="collection-wrapper gap-style collection-wrapper--all-catalog-hub">
+      <h1 class="apgo-collection-title h3">All Products</h1>
       {% for handle_token in apgo_catalog_handles %}
         {% assign ch = handle_token | strip %}
         {% if ch == blank %}
@@ -158,6 +159,9 @@
     <div
       class="collection-wrapper grid gap-style"
     >
+      <h1 class="apgo-collection-title h3">
+        {%- if collection.handle == 'all' -%}All Products{%- else -%}{{ collection.title }}{%- endif -%}
+      </h1>
       {% content_for 'block',
         type: 'filters',
         id: 'filters',
@@ -208,6 +212,17 @@
             products: collection.products,
             paginate: paginate
           %}
+          {%- comment -%}
+            Collection intro for shoppers, search engines and AI answers. Text is
+            the collection description in the admin; it sits below the products
+            so it never pushes them down.
+          {%- endcomment -%}
+          {%- if paginate.current_page == 1 and collection.description != blank -%}
+            <div class="apgo-collection-about">
+              <h2 class="apgo-collection-about__title">About {{ collection.title }}</h2>
+              <div class="apgo-collection-about__text">{{ collection.description }}</div>
+            </div>
+          {%- endif -%}
         {% endpaginate %}
       {% endif %}
     </div>
@@ -790,6 +805,56 @@
 
   html.apgo-catalog-hub-smooth-scroll {
     scroll-behavior: smooth;
+  }
+
+  /* Collection page heading (top) and intro (below the products). */
+  h1.apgo-collection-title {
+    grid-column: 1 / -1;
+    margin: 0 0 16px;
+    padding-inline: max(var(--padding-xs), var(--page-margin, 1rem));
+    color: #ffffff;
+    font-weight: 700;
+    overflow-wrap: break-word;
+  }
+
+  .collection-wrapper--all-catalog-hub > h1.apgo-collection-title {
+    margin-block-end: var(--padding-xl, 24px);
+  }
+
+  .apgo-collection-about {
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    max-width: 760px;
+    margin-block-start: 40px;
+    padding: 24px max(var(--padding-xs), var(--page-margin, 1rem)) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .apgo-collection-about__title {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .apgo-collection-about__text > :first-child {
+    margin-top: 0;
+  }
+
+  .apgo-collection-about__text > :last-child {
+    margin-bottom: 0;
+  }
+
+  @media screen and (width >= 750px) {
+    h1.apgo-collection-title,
+    .apgo-collection-about {
+      padding-inline: 0;
+    }
   }
 {% endstylesheet %}
 
