@@ -233,7 +233,7 @@
             <a class="apgo-about2-line" href="{{ line_url }}" {{ block.shopify_attributes }}>
               <div class="apgo-about2-line__media">
                 {%- if line_image != blank -%}
-                  {{ line_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '200, 400, 600, 800', sizes: '(min-width: 990px) 380px, 88px', alt: line_title }}
+                  {{ line_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '240, 400, 607', sizes: '(min-width: 990px) 380px, 128px', alt: line_title }}
                 {%- endif -%}
               </div>
               <div class="apgo-about2-line__body">
@@ -375,7 +375,7 @@
 <style>
   .apgo-about2 { background: #0b0b0b; color: #fff; }
   .apgo-about2 :is(h1, h2, h3, p, dl, dd, ol) { margin: 0; text-transform: none; letter-spacing: normal; }
-  .apgo-about2 :is(h1, h2, h3) { color: #fff; }
+  .apgo-about2 :is(h1, h2, h3) { color: #fff; text-wrap: balance; }
   .apgo-about2-wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
   .apgo-about2-orange { color: #f08418; }
   .apgo-about2-strong { font-weight: 600; color: #fff; }
@@ -391,7 +391,7 @@
   .apgo-about2-card { background: #141414; border: 1px solid #242424; border-radius: 20px; }
 
   .apgo-about2-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-  .apgo-about2 a.apgo-about2-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 30px; border-radius: 999px; font-size: 16px; font-weight: 700; text-decoration: none; box-sizing: border-box; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+  .apgo-about2 a.apgo-about2-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 30px; border-radius: 999px; font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap; box-sizing: border-box; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
   .apgo-about2 a.apgo-about2-btn--sm { min-height: 48px; padding: 0 24px; font-size: 15px; }
   .apgo-about2 a.apgo-about2-btn--block { display: flex; width: 100%; }
   .apgo-about2 a.apgo-about2-btn--solid { background: #f08418; color: #0b0b0b; }
@@ -457,7 +457,7 @@
   .apgo-about2-lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .apgo-about2 a.apgo-about2-line { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: #181818; border: 1px solid #262626; color: #fff; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
   .apgo-about2 a.apgo-about2-line:hover { border-color: #f08418; transform: translateY(-3px); }
-  .apgo-about2-line__media { aspect-ratio: 4 / 3; background: #202020; }
+  .apgo-about2-line__media { aspect-ratio: 607 / 342; background: #202020; }
   .apgo-about2-line__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .apgo-about2-line__body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 24px 26px 28px; }
   .apgo-about2-line__body h3 { font-size: 21px; font-weight: 700; }
@@ -477,7 +477,7 @@
   .apgo-about2 a.apgo-about2-my__email { display: block; margin-top: 14px; text-align: center; color: #f08418; font-size: 15px; font-weight: 600; }
   .apgo-about2-my__social { margin-top: 28px; padding-top: 24px; border-top: 1px solid #2a2a2a; }
   .apgo-about2-my__social-label { margin-bottom: 12px !important; }
-  .apgo-about2-my__pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .apgo-about2-my__pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .apgo-about2-my__pills a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3a3a3a; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
   .apgo-about2-my__pills a:hover { border-color: #f08418; color: #f08418; }
 
@@ -515,7 +515,7 @@
     .apgo-about2-hero__lead { margin-bottom: 26px !important; font-size: 16px; }
     .apgo-about2-hero__sound, .apgo-about2-hero.is-watching .apgo-about2-hero__sound { right: 12px; bottom: 12px; min-height: 44px; padding: 0 14px; font-size: 13px; }
     .apgo-about2-hero .apgo-about2-actions { gap: 10px; }
-    .apgo-about2-hero .apgo-about2-actions a { flex: 1 1 140px; }
+    .apgo-about2-hero .apgo-about2-actions a { flex: 1 1 100%; min-height: 52px; }
 
     .apgo-about2-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding-top: 28px; padding-bottom: 28px; }
     .apgo-about2-stats__wide { grid-column: 1 / -1; }
@@ -552,7 +552,7 @@
     .apgo-about2-lines { grid-template-columns: 1fr; gap: 12px; }
     .apgo-about2 a.apgo-about2-line { flex-direction: row; align-items: center; gap: 14px; padding: 12px; border-radius: 16px; }
     .apgo-about2 a.apgo-about2-line:hover { transform: none; }
-    .apgo-about2-line__media { flex: none; width: 88px; height: 88px; aspect-ratio: auto; border-radius: 12px; overflow: hidden; }
+    .apgo-about2-line__media { flex: none; width: 128px; aspect-ratio: 607 / 342; border-radius: 10px; overflow: hidden; }
     .apgo-about2-line__body { gap: 4px; padding: 0; }
     .apgo-about2-line__body h3 { font-size: 16px; }
     .apgo-about2-line__body p { font-size: 13px; line-height: 1.5; }
@@ -565,7 +565,6 @@
     .apgo-about2-my__dl dd { font-size: 15px; }
     .apgo-about2-my__contact { padding: 24px; border-radius: 20px; }
     .apgo-about2-my__contact h3 { font-size: 20px; }
-    .apgo-about2-my__pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .apgo-about2-faq { gap: 20px; }
     .apgo-about2-faq__intro, .apgo-about2-faq__list { flex-basis: 100%; }
