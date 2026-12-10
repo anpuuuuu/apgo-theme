@@ -1,5 +1,5 @@
 {
- "note": "2026-12-10 vendor before unifying to \"APGO\". Restore with productUpdate(product:{id, vendor}).",
+ "note": "2026-12-10 vendor before unifying (first to \"APGO\", then the same day to \"APGO.MY\", the store name Shopify fills in for new products). Restore with productUpdate(product:{id, vendor}).",
  "products": [
   {
    "id": "gid://shopify/Product/8611792126106",
