@@ -1,7 +1,9 @@
 {%- comment -%}
   About Us page (2026-12 redesign, design canvas "APGO About Us redesign",
   direction A: black and orange). One section for the whole page:
-  brand film hero, key numbers, why APGO, wet vs dry coating table,
+  heading and brand film (centred player that plays muted while on screen
+  and pauses when scrolled away, snippets/apgo-inview-video.liquid, same as
+  the product page videos), key numbers, why APGO, wet vs dry coating table,
   brand story (milestone blocks), product lines (collection blocks),
   APGO Malaysia facts and contact, brand FAQ (question blocks, also
   output as FAQPage structured data) and a closing call to action.
@@ -15,19 +17,13 @@
   the fallback heading, label and link are shown instead.
 {%- endcomment -%}
 {%- liquid
-  assign hero_video_src = ''
-  if section.settings.hero_video_url != blank
-    assign hero_video_src = section.settings.hero_video_url | strip
-  elsif section.settings.hero_video != blank and section.settings.hero_video.sources != blank
-    for source in section.settings.hero_video.sources
-      if source.format == 'mp4'
-        assign hero_video_src = source.url
-        break
-      endif
-    endfor
-    if hero_video_src == blank
-      assign hero_video_src = section.settings.hero_video.sources.first.url
-    endif
+  assign film = section.settings.hero_video
+  assign film_time = ''
+  if film != blank and film.duration > 0
+    assign film_s = film.duration | divided_by: 1000
+    assign film_m = film_s | divided_by: 60
+    assign film_r = film_s | modulo: 60 | prepend: '0' | slice: -2, 2
+    assign film_time = film_m | append: ':' | append: film_r
   endif
 
   assign wa_digits = section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | strip
@@ -47,33 +43,8 @@
 -%}
 
 <div class="apgo-about2">
-  <section class="apgo-about2-hero" id="apgoAbout2Hero">
-    <div class="apgo-about2-hero__media">
-      {%- if hero_video_src != blank -%}
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          {%- if section.settings.hero_video_poster != blank %} poster="{{ section.settings.hero_video_poster | image_url: width: 1600 }}"{% endif %}
-        >
-          <source src="{{ hero_video_src }}" type="video/mp4">
-        </video>
-        <button
-          type="button"
-          class="apgo-about2-hero__sound"
-          data-apgo-sound
-          aria-pressed="false"
-          data-label-on="Watch with sound"
-          data-label-off="Mute"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-          <span>Watch with sound</span>
-        </button>
-      {%- endif -%}
-    </div>
-    <div class="apgo-about2-hero__copy">
+  <section class="apgo-about2-hero">
+    <div class="apgo-about2-wrap apgo-about2-hero__copy">
       <p class="apgo-about2-eyebrow">DIY car care · Made in Taiwan · Since 2017</p>
       <h1 class="apgo-about2-hero__title">About APGO</h1>
       <p class="apgo-about2-hero__lead">
@@ -84,6 +55,17 @@
         <a class="apgo-about2-btn apgo-about2-btn--ghost" href="#apgo-about-story">Our story</a>
       </div>
     </div>
+    {%- if film != blank -%}
+      <div class="apgo-about2-wrap">
+        <figure class="apgo-about2-film">
+          <figcaption class="apgo-about2-film__head">
+            <span class="apgo-about2-film__label">Brand film</span>
+            {%- if film_time != blank -%}<span class="apgo-about2-film__time">{{ film_time }}</span>{%- endif -%}
+          </figcaption>
+          {%- render 'apgo-inview-video', video: film -%}
+        </figure>
+      </div>
+    {%- endif -%}
   </section>
 
   <section class="apgo-about2-stats" aria-label="APGO in numbers">
@@ -349,29 +331,6 @@
   </script>
 {%- endif -%}
 
-<script>
-  (function () {
-    var hero = document.getElementById('apgoAbout2Hero');
-    if (!hero) return;
-    var video = hero.querySelector('video');
-    var button = hero.querySelector('[data-apgo-sound]');
-    if (!video || !button) return;
-    var label = button.querySelector('span');
-    button.addEventListener('click', function () {
-      var watching = !hero.classList.contains('is-watching');
-      hero.classList.toggle('is-watching', watching);
-      video.muted = !watching;
-      if (watching) {
-        try { video.currentTime = 0; } catch (e) {}
-        var played = video.play();
-        if (played && played.catch) played.catch(function () {});
-      }
-      button.setAttribute('aria-pressed', watching ? 'true' : 'false');
-      label.textContent = button.getAttribute(watching ? 'data-label-off' : 'data-label-on');
-    });
-  })();
-</script>
-
 <style>
   .apgo-about2 { background: #0b0b0b; color: #fff; }
   .apgo-about2 :is(h1, h2, h3, p, dl, dd, ol) { margin: 0; text-transform: none; letter-spacing: normal; }
@@ -405,20 +364,17 @@
   .apgo-about2 a.apgo-about2-btn--dark-line { border: 2px solid #0b0b0b; color: #0b0b0b; }
   .apgo-about2 a.apgo-about2-btn--dark-line:hover { background: #0b0b0b; color: #fff; }
 
-  .apgo-about2-hero { position: relative; display: flex; align-items: flex-end; min-height: 640px; aspect-ratio: 1980 / 1020; max-height: 820px; overflow: hidden; background: #000; }
-  .apgo-about2-hero__media { position: absolute; inset: 0; }
-  .apgo-about2-hero__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .apgo-about2-hero__media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11, 11, 11, 0.8) 0%, rgba(11, 11, 11, 0.45) 50%, rgba(11, 11, 11, 0) 75%), linear-gradient(180deg, rgba(11, 11, 11, 0) 15%, rgba(11, 11, 11, 0.8) 62%, #0b0b0b 100%); transition: opacity 0.3s; }
-  .apgo-about2-hero__copy { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 280px 80px 40px; box-sizing: border-box; transition: opacity 0.3s, visibility 0.3s; }
-  .apgo-about2-hero__copy > * { max-width: 720px; }
-  .apgo-about2-hero__title { margin: 18px 0 22px !important; font-size: 88px; font-weight: 800; line-height: 1; }
-  .apgo-about2-hero__lead { margin-bottom: 34px !important; font-size: 20px; font-weight: 500; line-height: 1.6; color: #e6e6e6; }
-  .apgo-about2-hero__sound { position: absolute; z-index: 2; right: max(40px, calc((100% - 1200px) / 2 + 40px)); bottom: 80px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .apgo-about2-hero__sound:hover { background: rgba(0, 0, 0, 0.7); }
-  .apgo-about2-hero.is-watching .apgo-about2-hero__copy { opacity: 0; visibility: hidden; }
-  .apgo-about2-hero.is-watching .apgo-about2-hero__media::after { opacity: 0; }
-  .apgo-about2-hero.is-watching .apgo-about2-hero__media video { object-fit: contain; }
-  .apgo-about2-hero.is-watching .apgo-about2-hero__sound { bottom: 24px; }
+  .apgo-about2-hero { padding: 56px 0 96px; background: radial-gradient(ellipse 70% 50% at 50% 80%, rgba(240, 132, 24, 0.14), rgba(240, 132, 24, 0) 70%), #0b0b0b; }
+  .apgo-about2-hero__copy { text-align: center; }
+  .apgo-about2-hero__copy > * { max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
+  .apgo-about2-hero__title { margin: 14px auto 18px !important; font-size: 72px; font-weight: 800; line-height: 1; }
+  .apgo-about2-hero__lead { margin-bottom: 28px !important; font-size: 18px; font-weight: 500; line-height: 1.6; color: #e6e6e6; }
+  .apgo-about2-hero .apgo-about2-actions { justify-content: center; }
+  .apgo-about2-film { max-width: 1100px; margin: 40px auto 0; padding: 14px; border-radius: 24px; background: #141414; border: 1px solid #262626; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+  .apgo-about2-film__head { display: flex; justify-content: space-between; align-items: center; padding: 2px 6px 12px; }
+  .apgo-about2-film__label { color: #f08418; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .apgo-about2-film__time { color: #9a9a9a; font-size: 13px; font-weight: 600; }
+  .apgo-about2-film video { display: block; width: 100%; height: auto; border-radius: 14px; background: #000; }
 
   .apgo-about2-stats { border-top: 1px solid #222; border-bottom: 1px solid #222; }
   .apgo-about2-stats__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding-top: 40px; padding-bottom: 40px; }
@@ -507,16 +463,16 @@
     .apgo-about2-intro { margin-bottom: 26px !important; font-size: 15px; line-height: 1.65; }
     .apgo-about2-eyebrow { font-size: 12px; letter-spacing: 0.14em !important; }
 
-    .apgo-about2-hero { display: block; min-height: 0; aspect-ratio: auto; max-height: none; }
-    .apgo-about2-hero__media { position: relative; inset: auto; aspect-ratio: 1980 / 1020; }
-    .apgo-about2-hero__media::after { display: none; }
-    .apgo-about2-hero__copy { padding: 28px 20px 44px; }
-    .apgo-about2-hero.is-watching .apgo-about2-hero__copy { opacity: 1; visibility: visible; }
+    .apgo-about2-hero { padding: 36px 0 56px; }
+    .apgo-about2-hero__copy { text-align: left; }
+    .apgo-about2-hero__copy > * { margin-left: 0 !important; margin-right: 0 !important; }
     .apgo-about2-hero__title { margin: 12px 0 16px !important; font-size: 52px; line-height: 1.02; }
     .apgo-about2-hero__lead { margin-bottom: 26px !important; font-size: 16px; }
-    .apgo-about2-hero__sound, .apgo-about2-hero.is-watching .apgo-about2-hero__sound { right: 12px; bottom: 12px; min-height: 44px; padding: 0 14px; font-size: 13px; }
-    .apgo-about2-hero .apgo-about2-actions { gap: 10px; }
+    .apgo-about2-hero .apgo-about2-actions { gap: 10px; justify-content: flex-start; }
     .apgo-about2-hero .apgo-about2-actions a { flex: 1 1 100%; min-height: 52px; }
+    .apgo-about2-film { margin-top: 32px; padding: 8px; border-radius: 18px; }
+    .apgo-about2-film__head { padding: 4px 6px 8px; }
+    .apgo-about2-film video { border-radius: 12px; }
 
     .apgo-about2-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding-top: 28px; padding-bottom: 28px; }
     .apgo-about2-stats__wide { grid-column: 1 / -1; }
@@ -585,9 +541,7 @@
   "name": "About Us page",
   "settings": [
     { "type": "header", "content": "Brand film" },
-    { "type": "video", "id": "hero_video", "label": "Video (from Files)" },
-    { "type": "text", "id": "hero_video_url", "label": "Video URL", "info": "Direct .mp4 link. Used before the Files video when filled in." },
-    { "type": "image_picker", "id": "hero_video_poster", "label": "Poster image" },
+    { "type": "video", "id": "hero_video", "label": "Brand film (from Files)", "info": "Plays muted while on screen and pauses when scrolled away, like the product page videos." },
     { "type": "header", "content": "Coating table buttons" },
     { "type": "url", "id": "wet_link", "label": "Shop wet coatings link" },
     { "type": "url", "id": "dry_link", "label": "Shop dry coatings link" },
