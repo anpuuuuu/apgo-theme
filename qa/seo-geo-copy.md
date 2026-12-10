@@ -9,7 +9,7 @@
 ## 1. 首页（后台 → Online Store → Preferences，要你自己贴）
 
 - 标题：`APGO.MY | Car Nano Coating & Car Care Products Malaysia`（显示 55 字元）
-- 描述：`APGO is a professional DIY car care brand in Malaysia & Singapore: nano car coatings (Atomic, Titanium, Aurora), car wash, glass and interior care.`（147）
+- 描述：`APGO is a professional DIY car care brand in Malaysia & Singapore: spray-on car nano coatings, car wash, glass cleaners and interior care products.`（147）
 - 分享图片：1200×628 的品牌图（待提供）
 
 ## 2. 分类页
@@ -17,8 +17,8 @@
 "页面介绍"是给人和 AI 读的 2–3 句说明，要主题改版后才会显示在分类页上（见回覆里的排法选项）。
 
 ### Car Coatings（/collections/atomic-coating-series）
-- SEO 标题：`DIY Car Nano Coating – Atomic, Titanium & Aurora`（显示 58 字元）
-- SEO 描述：`Spray-on car nano coatings you apply at home: wet-apply Atomic series and Aurora, dry-apply Titanium and Coloured Glaze. Gloss, water beading, UV protection.`（157）
+- SEO 标题：`Car Coating Spray – DIY Nano Coating Malaysia`（显示 55 字元）
+- SEO 描述：`Spray-on car nano coatings for DIY use: wet-apply types go on right after washing, dry-apply types bond more strongly. Gloss, water beading, UV protection.`（155）
 - 页面介绍：APGO car nano coatings are spray-on coatings you apply yourself at home. Wet-application coatings (Atomic, Atomic Sealing, Atomic Crystal, Atomic Glaze and Aurora) go on right after washing, while the car is still wet. A 300ml bottle covers about 8–10 sedans, and each application lasts about 2 weeks to 3 months depending on parking, weather and washing. Dry-application coatings (Titanium and Atomic Coloured Glaze) go on a fully dry car and bond more strongly for longer-lasting protection.
 
 ### Pre-Wash & Car Wash（/collections/pre-wash-car-wash）
