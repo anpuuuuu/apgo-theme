@@ -41,6 +41,20 @@
     <div class="apgo-video-overlay"></div>
   </section>
 
+  <section class="apgo-about-intro">
+    <h1 class="apgo-about-intro__title">About APGO</h1>
+    <p class="apgo-about-intro__lead">
+      APGO is a DIY car care brand from Taiwan. Since 2017, APGO has made car nano coatings and car care products in its own factory in Taiwan, so car owners can get professional-looking results at home.
+      APGO Malaysia (APGO SDN. BHD.) was established in 2022 and sells APGO products online to car owners across Malaysia and Singapore.
+    </p>
+    <ul class="apgo-about-intro__facts">
+      <li><strong>2007</strong><span>Founder starts in electronics R&amp;D and manufacturing</span></li>
+      <li><strong>2017</strong><span>APGO brand launched in Taiwan</span></li>
+      <li><strong>Made in Taiwan</strong><span>In APGO's own factory</span></li>
+      <li><strong>2022</strong><span>APGO Malaysia established</span></li>
+    </ul>
+  </section>
+
   <section class="apgo-brand-philosophy">
     <h2>Behind every APGO product is a team committed to quality.</h2>
     <p>
@@ -133,6 +147,65 @@
     border-color: rgba(255, 255, 255, 0.4);
   }
 
+  .apgo-about-intro {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 24px 0;
+    text-align: center;
+  }
+
+  .apgo-about-intro__title {
+    margin: 0 0 20px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f08418;
+  }
+
+  .apgo-about-intro__lead {
+    max-width: 860px;
+    margin: 0 auto;
+    color: #e6e6e6;
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    font-weight: 500;
+    line-height: 1.85;
+  }
+
+  .apgo-about-intro__facts {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .apgo-about-intro__facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 16px;
+    border: 1px solid rgba(240, 132, 24, 0.34);
+    border-radius: 16px;
+    background: radial-gradient(circle at top right, rgba(240, 132, 24, 0.1), rgba(0, 0, 0, 0.9) 60%);
+  }
+
+  .apgo-about-intro__facts strong {
+    color: #f08418;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .apgo-about-intro__facts span {
+    color: #d2d2d2;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
   .apgo-brand-philosophy {
     max-width: 980px;
     margin: 0 auto;
@@ -206,6 +279,15 @@
   }
 
   @media (max-width: 900px) {
+    .apgo-about-intro {
+      padding-top: 44px;
+    }
+
+    .apgo-about-intro__facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
     .apgo-vm-section {
       grid-template-columns: 1fr;
       padding-bottom: 70px;

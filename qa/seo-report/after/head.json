@@ -1,0 +1,68 @@
+{
+  "/collections/atomic-coating-series": {
+    "title": "Car Coating Spray – DIY Nano Coating Malaysia – APGO.MY",
+    "description": "Spray-on car nano coatings for DIY use: wet-apply types go on right after washing, dry-apply types bond more strongly. Gloss, water beading, UV protection.",
+    "ogImage": "http://apgo.my/cdn/shop/collections/8_690e9960-bdc6-4813-87d1-14d7e21d1fa4.png?v=1758362008",
+    "h1": [
+      "Car Coatings"
+    ],
+    "jsonLd": [
+      "Organization"
+    ]
+  },
+  "/collections/pre-wash-car-wash": {
+    "title": "Car Wash Shampoo, Iron Remover & Pre-Wash – APGO.MY",
+    "description": "pH-neutral car wash shampoo, iron remover, wheel cleaner, clay bar and foam sprayer from APGO: everything to wash and decontaminate your car before coating.",
+    "ogImage": "http://apgo.my/cdn/shop/collections/38.png?v=1758356481",
+    "h1": [
+      "Pre-Wash & Car Wash"
+    ],
+    "jsonLd": [
+      "Organization"
+    ]
+  },
+  "/collections/all": {
+    "title": "All Car Care Products – Coatings, Wash & Detailing – APGO.MY",
+    "description": "All APGO products: DIY car nano coatings, car wash and pre-wash, interior care, restorers, microfiber tools and household cleaners. Ships to MY & SG.",
+    "ogImage": null,
+    "h1": [
+      "All Products"
+    ],
+    "jsonLd": [
+      "Organization"
+    ]
+  },
+  "/pages/about-us": {
+    "title": "About Us – APGO.MY",
+    "description": "We are a company that cares about values and is passionate about car care. We believe in creating superior DIY car care products and remain dedicated to this principle across our entire product line.",
+    "ogImage": null,
+    "h1": [],
+    "jsonLd": [
+      "Organization"
+    ]
+  },
+  "/": {
+    "title": "APGO.MY | Car Nano Coating & Car Care Products Malaysia",
+    "description": "APGO is a professional DIY car care brand in Malaysia & Singapore: spray-on car nano coatings, car wash, glass cleaners and interior care products.",
+    "ogImage": null,
+    "h1": [
+      "APGO · Professional Coating Experts"
+    ],
+    "jsonLd": [
+      "Organization",
+      "FAQPage"
+    ]
+  },
+  "/products/apgo-atomic-car-nano-coating-standard": {
+    "title": "APGO Atomic Car Nano Coating (Standard) 300ml – APGO.MY",
+    "description": "Easy wet-apply car nano coating: spray on a wet car after washing for gloss and water beading. 300ml coats about 8–10 sedans; lasts 2 weeks–3 months.",
+    "ogImage": "http://apgo.my/cdn/shop/files/1_39b63a2d-98dc-4cf2-b2ff-e34af0a884cb.jpg?v=1788518717",
+    "h1": [
+      "APGO Atomic Car Nano Coating (Standard) 300ml"
+    ],
+    "jsonLd": [
+      "ProductGroup",
+      "Organization"
+    ]
+  }
+}

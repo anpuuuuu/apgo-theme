@@ -155,3 +155,59 @@
 4. Titanium、Coloured Glaze 这类干式镀膜，持久度有没有可以公开的数字？（商品页现在只写"更持久"）
 5. 可以公开的成绩，例如卖出几瓶、服务过几位车主、评价几颗星。
 6. 官方社群和电商平台连结；有没有门市或自取点。
+
+## 6. 第二批商品 SEO 描述（2026-12-10 下午，40 个，标题维持商品名称）
+
+写法同第 3 节：只用商品描述里的事实，不写价格和促销，用一般人会搜的词（iron remover、headlight restorer、tyre dressing、kitchen degreaser 等）。括号是字元数，都在 155 以内。
+
+### 汽车类（29 个）
+
+| 商品 | SEO 描述 | 字元 |
+|---|---|---|
+| APGO Car Glass Oil Film Remover 200ml & Quartz Glass Coating 30ml Set | Two-step car glass set: the oil film remover clears oil film, grease and haze from the windscreen, then the quartz glass coating helps water roll off. | 150 |
+| APGO Car Microfiber Coating Cloth (30 × 30cm) 2pcs | Soft, high-density microfiber cloths made for applying car coating: spread wet- or dry-apply coatings evenly with less drag. Pack of 2, 30 × 30cm. | 146 |
+| APGO Car Microfiber Coral Towel (30 × 40cm) | Dual-sided microfiber coral towel (30 × 40cm) for buffing after washing or coating: long pile for the car body, short pile for glass and mirrors. | 145 |
+| APGO Car Microfiber Drying Towel – L (60 × 160cm) | Extra-large 60 × 160cm microfiber car drying towel: thick and highly absorbent to dry the whole car fast, gentle on paint and coatings. Good for SUVs. | 150 |
+| APGO Dust Free Cloth (22x22cm) | Low-lint 22 × 22cm microfiber cloth with a pearl weave for dry-wiping car glass, mirrors, screens and interior surfaces with fewer streaks. | 139 |
+| APGO Car Wash Glove | Dual-sided long-pile microfiber car wash glove: holds plenty of shampoo foam and lifts dirt off the paint with less friction. Reusable. | 135 |
+| APGO Car Wash Mitt | Plush, high-density microfiber car wash mitt that holds shampoo and foam and lifts dust and road grime with less friction on the paint. Reusable. | 145 |
+| APGO Hexagonal Sponge | Hexagonal applicator sponge for glass oil film remover and car coatings: spreads product evenly without soaking it up, and gets into corners easily. | 148 |
+| APGO Automotive Detailing Brush (2pcs) | Car detailing brushes (2pcs) with flexible bristles for cleaning dust and grime from narrow gaps and corners that towels cannot reach, inside and out. | 150 |
+| APGO Car Glass Oil Film Remover 200ml | Car glass oil film remover: clears the hazy, greasy layer and road residue from windscreens and windows for clearer visibility. Preps glass for coating. | 152 |
+| APGO Magnetic Clay Bar (Box) | Synthetic clay bar for car paint decontamination: lifts embedded contaminants for a smoother surface before polishing or coating. Use with clay lubricant. | 154 |
+| APGO Car Anti-Scratch Prewash Cleaner 300ml | Car pre-wash cleaner that softens hardened dirt and grime before the main wash, with lubrication to reduce friction and the risk of wash scratches. | 147 |
+| APGO Car Extreme Iron Remover 300ml | Car iron remover that dissolves iron particles, brake dust and metal residue on paint and standard rims. Pre-wash decontamination before coating. | 145 |
+| APGO Wheel Cleaner 300ml | Car wheel cleaner that breaks down brake dust, grease, road dirt and stubborn buildup on standard wheels for cleaner rims. Use before the main wash. | 148 |
+| APGO Magnetic Clay Lubricant & Clay Bar Set 300ml | Clay bar kit: magnetic clay bar plus 300ml lubricant that lets it glide over paint, removing embedded contaminants for a smoother finish before coating. | 152 |
+| APGO Car Interior Cleaner 200ml | Non-greasy car interior cleaner for dirt, stains and everyday grime on plastic, rubber, leather and fabric. Leaves no sticky residue. | 133 |
+| APGO Car Interior Coating 200ml | Water-based, non-greasy car interior coating that nourishes and protects leather and plastic, reducing fading, whitening and dullness. Water-repellent. | 151 |
+| APGO Headlight Restorer 200ml | Headlight restorer for yellowed, hazy or oxidised headlights: removes surface oxidation and cloudiness to bring back clearer, brighter lenses. | 142 |
+| APGO Gloss Tire Dressing 300ml | Gloss tyre dressing for sidewalls: restores a deep, glossy finish, resists water and dust, and reduces dryness, fading and cracking. Non-greasy. | 144 |
+| APGO Car Paint Restorer 200ml | Car paint restorer that removes oxidation, yellowing, stubborn stains and dullness from painted surfaces to bring back brightness and shine. | 140 |
+| APGO Car Wash Foam Pressure Sprayer | 2L hand-pressure car wash foam sprayer: makes rich shampoo foam with no electricity or motor noise. Light and portable for homes, condos and car parks. | 151 |
+| APGO Car Exterior Plastic Hard Coating 30ml | Long-lasting hard coating for unpainted exterior plastic trim: restores faded, whitened plastic to a deep, dark finish and protects against UV and weather. | 155 |
+| APGO Car Bug & Tar Remover 200ml | Car bug & tar remover: fast-acting formula loosens tar, bug residue, adhesive marks and sticky contaminants before the main wash. | 129 |
+| APGO Car Water Stain Remover 500ml | Car water stain remover for paint and glass: removes light to moderate water spots and mineral marks and restores a cleaner, glossier finish. | 141 |
+| APGO Car All-Purpose Cleaner 500ml | Versatile car all-purpose cleaner for dirt, grease, grime and stubborn stains on compatible interior and exterior surfaces. For regular detailing. | 146 |
+| APGO Car Wiper Fluid 2L | Car wiper fluid in a 2L tub for the windscreen washer: clears light dirt and road residue without heavy streaks and lubricates for smoother wiping. | 147 |
+| APGO Car Wheel Cleaner 2L | Car wheel cleaner in a 2L tub: breaks down brake dust, grease, road dirt and stubborn buildup on standard wheels. Use before the main wash. | 139 |
+| APGO Car Microfiber Coating Cloth (30 × 30cm) 1pc | Soft, high-density microfiber cloth made for applying car coating: spreads wet- or dry-apply coatings evenly with less drag. Single 30 × 30cm cloth. | 148 |
+| APGO Car Interior Bundle | APGO Car Interior Cleaner and Interior Coating, together or separately in 200ml and 500ml: clean interior stains, then protect leather and plastic. | 147 |
+
+### 居家类（11 个）
+
+| 商品 | SEO 描述 | 字元 |
+|---|---|---|
+| APGO Household Water Spot Remover 300ml | Household water spot remover for shower glass, bathroom glass and tiles: breaks down scale, mineral deposits and white water marks. | 131 |
+| APGO Kitchen Cleaner 500ml | Kitchen degreaser for cooker hoods, stovetops, countertops and walls: breaks down light to heavy grease, oil residue and grime. Mild scent. | 139 |
+| APGO Floor Cleaner 500ml | Concentrated floor cleaner for tile, marble, PVC and other hard floors: removes dirt, grease and footprints, dilutes for mopping, leaves a fresh scent. | 151 |
+| APGO Shoe Cleaner 300ml | Mild, pH-neutral shoe cleaner that lifts dirt, stains and yellowing from white and coloured canvas, sports, mesh and fabric shoes. | 130 |
+| APGO Kitchen Cleaner Refill Pack 500ml | Refill pack of APGO Kitchen Cleaner, a degreaser for cooker hoods, stovetops, countertops and walls that breaks down grease and oil residue. | 140 |
+| APGO Tencel Laundry Detergent 500ml | Gentle laundry detergent for Tencel and delicate fabrics such as wool, silk and cashmere, plus quilts and pillowcases. For hand or machine wash. | 144 |
+| APGO Cookware Burnt Mark Remover 500ml | Removes stubborn burnt, blackened residue and grease from the outside bottom of stainless steel, iron and ceramic pots and pans. | 128 |
+| APGO Laundry Detergent - 1L | Concentrated, pH-neutral laundry detergent: removes oil, sweat and dirt stains and odours, gentle on fabrics. Low-foam for front- and top-load machines. | 152 |
+| APGO Laundry Whitening Salt 500g | Laundry booster that lifts sweat, oil, food and dirt stains and brightens white clothes. For cotton, linen, nylon and polyester; best in warm water. | 148 |
+| APGO Mold Remover 500ml | Cling-type mold remover for bathroom tiles, grout, sinks, shower glass edges and window frames: clears mold stains and dark spots in damp areas. | 144 |
+| APGO Floor Cleaner Special Bundle | Bundle of APGO Floor Cleaner 500ml, a concentrated cleaner for tile, marble and PVC floors, together with APGO Shoe Cleaner for white and coloured shoes. | 153 |
+
+不写：9 个活动商品（第 4 节已有 SEO 标题）和 11.11 SG Laundry Bundle。

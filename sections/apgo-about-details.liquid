@@ -1,0 +1,321 @@
+{%- comment -%}
+  About Us, below the brand story: product lines, APGO Malaysia company
+  facts and a short brand FAQ (also output as FAQPage structured data).
+  Facts confirmed by the store owner on 2026-12-10: APGO launched in Taiwan
+  in 2017, products are made in APGO's own factory in Taiwan, and
+  APGO Malaysia (APGO SDN. BHD.) was established in 2022.
+{%- endcomment -%}
+{%- liquid
+  assign collections_path = routes.collections_url
+
+  capture q1
+    echo 'Is APGO a Malaysian or Taiwanese brand?'
+  endcapture
+  capture a1
+    echo 'APGO is a car care brand from Taiwan, launched in 2017. APGO Malaysia (APGO SDN. BHD.) was established in Kuala Lumpur in 2022 and serves car owners in Malaysia and Singapore.'
+  endcapture
+
+  capture q2
+    echo 'Where are APGO products made?'
+  endcapture
+  capture a2
+    echo "In APGO's own factory in Taiwan. Every raw material and production step goes through quality control, built on the founder's background in electronics manufacturing."
+  endcapture
+
+  capture q3
+    echo 'Are APGO coatings suitable for beginners?'
+  endcapture
+  capture a3
+    echo 'Yes. APGO products are made for car owners to use at home, not just professional detailers. The Atomic series coatings are sprayed on right after rinsing, while the car is still wet.'
+  endcapture
+
+  capture q4
+    echo 'Where can I buy APGO products in Malaysia?'
+  endcapture
+  capture a4
+    echo "Online at apgo.my, APGO Malaysia's official store, with delivery across West Malaysia, East Malaysia and Singapore."
+  endcapture
+-%}
+
+<section class="apgo-about-details">
+  <div class="apgo-about-details__block">
+    <h2 class="apgo-about-details__title">What We Make</h2>
+    <p class="apgo-about-details__intro">Everything you need to wash, protect and restore your car at home, plus a range of household cleaners.</p>
+    <div class="apgo-about-lines">
+      <a class="apgo-about-line" href="{{ collections_path }}/atomic-coating-series">
+        <h3>Car Nano Coatings</h3>
+        <p>Wet-application coatings (Atomic, Atomic Sealing, Atomic Crystal, Atomic Glaze and Atomic Aurora) are sprayed on right after rinsing, while the car is still wet. Dry-application coatings (Titanium and Atomic Coloured Glaze) go on a fully dry car for stronger bonding and longer-lasting protection.</p>
+        <span class="apgo-about-line__more">View products →</span>
+      </a>
+      <a class="apgo-about-line" href="{{ collections_path }}/pre-wash-car-wash">
+        <h3>Pre-Wash &amp; Car Wash</h3>
+        <p>Car wash shampoo, anti-scratch pre-wash cleaner, iron remover, wheel cleaner, bug &amp; tar remover, clay bar kit and foam pressure sprayer.</p>
+        <span class="apgo-about-line__more">View products →</span>
+      </a>
+      <a class="apgo-about-line" href="{{ collections_path }}/restoration">
+        <h3>Restoration</h3>
+        <p>Headlight restorer, paint restorer, glass oil film remover with quartz glass coating, and water stain remover.</p>
+        <span class="apgo-about-line__more">View products →</span>
+      </a>
+      <a class="apgo-about-line" href="{{ collections_path }}/car-interior">
+        <h3>Car Interior</h3>
+        <p>Interior cleaner and interior coating to clean and protect the inside of your car.</p>
+        <span class="apgo-about-line__more">View products →</span>
+      </a>
+      <a class="apgo-about-line" href="{{ collections_path }}/cleaning-supplies">
+        <h3>Cleaning Supplies</h3>
+        <p>Microfiber drying towels, coating cloths, wash mitts, detailing brushes, sponges and magnetic clay bars.</p>
+        <span class="apgo-about-line__more">View products →</span>
+      </a>
+      <a class="apgo-about-line" href="{{ collections_path }}/household">
+        <h3>Household</h3>
+        <p>Laundry detergent, floor, kitchen and mold cleaners, shoe cleaner and other home cleaning products.</p>
+        <span class="apgo-about-line__more">View products →</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="apgo-about-details__block">
+    <h2 class="apgo-about-details__title">APGO in Malaysia &amp; Singapore</h2>
+    <dl class="apgo-about-company">
+      <div>
+        <dt>Company</dt>
+        <dd>APGO SDN. BHD.<br>Registration No. 202201045945</dd>
+      </div>
+      <div>
+        <dt>Address</dt>
+        <dd>184, Jalan 1 Taman Perindustrian Ehsan Jaya, Kepong, 52100 Kuala Lumpur, Malaysia</dd>
+      </div>
+      <div>
+        <dt>Delivery</dt>
+        <dd>West Malaysia, East Malaysia and Singapore</dd>
+      </div>
+      <div>
+        <dt>Customer service</dt>
+        <dd>
+          WhatsApp <a href="https://wa.me/60122707900" target="_blank" rel="noopener">012-270 7900</a><br>
+          <a href="mailto:enquiry@apgo.com.my">enquiry@apgo.com.my</a><br>
+          Monday to Friday, 14:00–23:00
+        </dd>
+      </div>
+      <div>
+        <dt>Official channels</dt>
+        <dd>
+          <a href="https://www.facebook.com/apgo8888/" target="_blank" rel="noopener">Facebook</a> ·
+          <a href="https://www.instagram.com/apgomy.official/" target="_blank" rel="noopener">Instagram</a> ·
+          <a href="https://www.youtube.com/@APGOMY" target="_blank" rel="noopener">YouTube</a> ·
+          <a href="https://www.tiktok.com/@apgomy" target="_blank" rel="noopener">TikTok</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="apgo-about-details__block">
+    <h2 class="apgo-about-details__title">About APGO: Common Questions</h2>
+    <div class="apgo-about-faq">
+      <div class="apgo-about-faq__item">
+        <h3>{{ q1 }}</h3>
+        <p>{{ a1 }}</p>
+      </div>
+      <div class="apgo-about-faq__item">
+        <h3>{{ q2 }}</h3>
+        <p>{{ a2 }}</p>
+      </div>
+      <div class="apgo-about-faq__item">
+        <h3>{{ q3 }}</h3>
+        <p>{{ a3 }}</p>
+      </div>
+      <div class="apgo-about-faq__item">
+        <h3>{{ q4 }}</h3>
+        <p>{{ a4 }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":{{ q1 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a1 | json }}}},
+    {"@type":"Question","name":{{ q2 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a2 | json }}}},
+    {"@type":"Question","name":{{ q3 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a3 | json }}}},
+    {"@type":"Question","name":{{ q4 | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a4 | json }}}}
+  ]}
+</script>
+
+<style>
+  .apgo-about-details {
+    background: #000;
+    color: #fff;
+    padding: 24px 24px 96px;
+  }
+
+  .apgo-about-details__block {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding-top: 72px;
+  }
+
+  .apgo-about-details__title {
+    margin: 0 0 16px;
+    text-align: center;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #f08418;
+  }
+
+  .apgo-about-details__intro {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    text-align: center;
+    color: #d2d2d2;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .apgo-about-lines {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .apgo-about-line,
+  .apgo-about-company > div,
+  .apgo-about-faq__item {
+    border: 1px solid rgba(240, 132, 24, 0.34);
+    border-radius: 18px;
+    background: radial-gradient(circle at top right, rgba(240, 132, 24, 0.1), rgba(0, 0, 0, 0.9) 60%);
+  }
+
+  .apgo-about-line {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 24px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .apgo-about-line:hover,
+  .apgo-about-line:focus-visible {
+    border-color: rgba(240, 132, 24, 0.75);
+    box-shadow: 0 0 28px rgba(240, 132, 24, 0.25);
+    transform: translateY(-3px);
+  }
+
+  .apgo-about-line h3,
+  .apgo-about-faq__item h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .apgo-about-line p,
+  .apgo-about-faq__item p {
+    margin: 0;
+    color: #d2d2d2;
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .apgo-about-line__more {
+    margin-top: auto;
+    padding-top: 6px;
+    color: #f08418;
+    font-weight: 700;
+  }
+
+  .apgo-about-company {
+    margin: 32px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .apgo-about-company > div {
+    padding: 22px 24px;
+  }
+
+  .apgo-about-company dt {
+    margin: 0 0 8px;
+    color: #f08418;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .apgo-about-company dd {
+    margin: 0;
+    color: #e6e6e6;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .apgo-about-company a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .apgo-about-company a:hover {
+    color: #f08418;
+  }
+
+  .apgo-about-faq {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .apgo-about-faq__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+  }
+
+  @media (max-width: 989px) {
+    .apgo-about-lines,
+    .apgo-about-company {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .apgo-about-details {
+      padding: 8px 16px 72px;
+    }
+
+    .apgo-about-details__block {
+      padding-top: 56px;
+    }
+
+    .apgo-about-lines,
+    .apgo-about-company,
+    .apgo-about-faq {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "About Us details",
+  "settings": [],
+  "presets": [
+    {
+      "name": "About Us details"
+    }
+  ]
+}
+{% endschema %}

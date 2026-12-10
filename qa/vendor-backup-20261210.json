@@ -1,0 +1,741 @@
+{
+ "note": "2026-12-10 vendor before unifying (first to \"APGO\", then the same day to \"APGO.MY\", the store name Shopify fills in for new products). Restore with productUpdate(product:{id, vendor}).",
+ "products": [
+  {
+   "id": "gid://shopify/Product/8611792126106",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614495387802",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614497321114",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614498205850",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614502629530",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614510526618",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614512132250",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614514000026",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614519931034",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614522159258",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614522978458",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614523863194",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614525042842",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614525862042",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614527434906",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614527926426",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614530646170",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614533234842",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614533759130",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614533857434",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614533955738",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614534021274",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614534119578",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614534185114",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614539624602",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614542934170",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614545916058",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614546145434",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614546407578",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614546505882",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614546702490",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614546800794",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614547161242",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614548865178",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614549127322",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614549487770",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614550077594",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614550208666",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614550601882",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614551224474",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8614551683226",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615162577050",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615163068570",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615163822234",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615164444826",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615165067418",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615165526170",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615167885466",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615168442522",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615169786010",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8615171784858",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8692275118234",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8692284391578",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8832633700506",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8959120572570",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9006414594202",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9033712959642",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9055660245146",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9100278530202",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9100767821978",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9110193963162",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9115586756762",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9153188495514",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/9159839973530",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15422348099738",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15422350033050",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15422352457882",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15422353539226",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15422363566234",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15422365794458",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15456444579994",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466363781274",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466747920538",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466827088026",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466842030234",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466865000602",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466876207258",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466885152922",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466898260122",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15466913300634",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15468342214810",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15468350472346",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15468362137754",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15468366889114",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15468443173018",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15468456673434",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15480363810970",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15480365777050",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15480446779546",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15480458313882",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15480467423386",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15480473780378",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15480492261530",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15480499962010",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15482376880282",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15482445889690",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15482711998618",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15489000177818",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15489010794650",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15489022001306",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15489027047578",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/15507495354522",
+   "vendor": "APGO Malaysia"
+  },
+  {
+   "id": "gid://shopify/Product/8629354856602",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629382152346",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629390934170",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629396045978",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629399650458",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629411545242",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629433270426",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629433761946",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629439234202",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629444149402",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629447688346",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629449654426",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629460205722",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8629463744666",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8630139191450",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8666139197594",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8672595214490",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8672607142042",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8672628211866",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8672706494618",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8672714752154",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8672738738330",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8674358821018",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8677934465178",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8699610759322",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8699612135578",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8707996713114",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8717289717914",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8718208663706",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8722447761562",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8744694349978",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8814126858394",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8816729325722",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8841787998362",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8857416466586",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8857420497050",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8946955714714",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/8976907829402",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9006415085722",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9006416265370",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9050174029978",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9050217021594",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9050272563354",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9050295206042",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9059421618330",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9059423813786",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9066539745434",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9074349768858",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9085513072794",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9085530734746",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9087341854874",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9092145315994",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9092162257050",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9115574534298",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9137417420954",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/9137430855834",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15408247242906",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15408297836698",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15422071275674",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15422345117850",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15422345805978",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15454910677146",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15466395500698",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15468674285722",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15471832793242",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15477697118362",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15480363384986",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15480519393434",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15482742931610",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15482788413594",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15484189769882",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15484189933722",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15484189999258",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15484190163098",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15484190195866",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15490226684058",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15490392227994",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15540905312410",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15575887577242",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15575979393178",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15576396529818",
+   "vendor": "APGO.MY"
+  },
+  {
+   "id": "gid://shopify/Product/15584167887002",
+   "vendor": "APGO.MY"
+  }
+ ]
+}

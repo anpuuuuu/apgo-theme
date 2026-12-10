@@ -26,10 +26,15 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
+    },
+    "about_details": {
+      "type": "apgo-about-details",
+      "settings": {}
     }
   },
   "order": [
     "about_redesign",
-    "homepage_s8_eng"
+    "homepage_s8_eng",
+    "about_details"
   ]
 }
