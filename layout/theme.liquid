@@ -49,6 +49,18 @@
     >
 
     {%- render 'meta-tags' -%}
+    {%- comment -%}
+      Product data for search engines and AI shopping tools (price, stock,
+      brand, images). The default product template prints it from its
+      product-information section; the v3 and v1s-plus templates have no such
+      section, so it comes from here.
+    {%- endcomment -%}
+    {%- if request.page_type == 'product' -%}
+      {%- case template.suffix -%}
+        {%- when 'v3', 'apgo-v1s-plus' -%}
+          <script type="application/ld+json">{{ product | structured_data }}</script>
+      {%- endcase -%}
+    {%- endif -%}
     {%- render 'fonts' -%}
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}

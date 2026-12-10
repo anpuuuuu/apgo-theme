@@ -12,41 +12,36 @@
     "apgo_product_v3": {
       "type": "apgo_product_page_v3",
       "blocks": {
-        "product_banner_ThUmci": {
+        "product_banner_my_glaze": {
           "type": "product_banner",
           "settings": {
-            "title": "Product banner",
+            "title": "MY Glaze 4th Anniversary",
             "products": [
-              "11-11-boss-exclusive-coating-bundle",
-              "apgo-11-11aurora-car-nano-coating-300ml-b1f2",
-              "11-11-boss-exclusive-coating-bundle-sg"
+              "apgo-atomic-glaze-car-nano-coating"
             ],
-            "market": "all",
-            "image": "shopify://shop_images/MY_ACG_Last_3_days.jpg",
-            "link": "shopify://products/apgo-atomic-coloured-glaze-special-copy",
+            "market": "my",
+            "image": "shopify://shop_images/Click_Here_for_Promotion_Set.png",
+            "link": "shopify://products/apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
             "cta": "",
-            "alt": "",
-            "image_sg": "shopify://shop_images/MY_ACG_Last_3_days.jpg",
-            "link_sg": "shopify://products/atomic-coloured-glaze-coating-special-promotion-copy",
+            "alt": "APGO Malaysia 4th Anniversary: Atomic Glaze Coating Buy 2 Free 4, free shipping",
+            "link_sg": "",
             "cta_sg": "",
             "alt_sg": ""
           }
         },
-        "product_banner_PUGwRX": {
+        "product_banner_my_titanium": {
           "type": "product_banner",
           "settings": {
-            "title": "Product banner",
+            "title": "MY Titanium 4th Anniversary",
             "products": [
-              "apgo-atomic-coloured-glaze-special-copy",
-              "atomic-coloured-glaze-coating-special-promotion-copy"
+              "apgo-atomic-titanium-crystal-car-nano-coating-premium"
             ],
-            "market": "all",
-            "image": "shopify://shop_images/MY_Boss_Coating_Last_3_days.jpg",
-            "link": "shopify://products/11-11-boss-exclusive-coating-bundle",
+            "market": "my",
+            "image": "shopify://shop_images/Click_Here_for_Promotion_Set.png",
+            "link": "shopify://products/apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
             "cta": "",
-            "alt": "",
-            "image_sg": "shopify://shop_images/SG_Boss_Coating_Last_3_days.jpg",
-            "link_sg": "shopify://products/11-11-boss-exclusive-coating-bundle-sg",
+            "alt": "APGO Malaysia 4th Anniversary: Titanium Coating Buy 1 Free 4, free shipping",
+            "link_sg": "",
             "cta_sg": "",
             "alt_sg": ""
           }
@@ -60,6 +55,7 @@
               "apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
               "apgo-4th-anniversary-special-aurora-coating"
             ],
+            "unlock_variants": "",
             "market": "all",
             "pwp_product": "apgo-windshield-oil-film-remover-perfect-glass-restorer-quartz-glass-coating",
             "variant_id": "46971481260186",
@@ -149,49 +145,11 @@
             "image_sg": "shopify://shop_images/PWP_SG_Glass_Cleaner.jpg",
             "price_sg": "$9.90"
           }
-        },
-        "product_banner_my_glaze": {
-          "type": "product_banner",
-          "settings": {
-            "title": "MY Glaze 4th Anniversary",
-            "products": [
-              "apgo-atomic-glaze-car-nano-coating"
-            ],
-            "market": "my",
-            "image": "shopify://shop_images/MY_Glaze.jpg",
-            "link": "shopify://products/apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
-            "cta": "",
-            "alt": "APGO Malaysia 4th Anniversary: Atomic Glaze Coating Buy 2 Free 4, free shipping",
-            "image_sg": "",
-            "link_sg": "",
-            "cta_sg": "",
-            "alt_sg": ""
-          }
-        },
-        "product_banner_my_titanium": {
-          "type": "product_banner",
-          "settings": {
-            "title": "MY Titanium 4th Anniversary",
-            "products": [
-              "apgo-atomic-titanium-crystal-car-nano-coating-premium"
-            ],
-            "market": "my",
-            "image": "shopify://shop_images/MY_Titanium.jpg",
-            "link": "shopify://products/apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
-            "cta": "",
-            "alt": "APGO Malaysia 4th Anniversary: Titanium Coating Buy 1 Free 4, free shipping",
-            "image_sg": "",
-            "link_sg": "",
-            "cta_sg": "",
-            "alt_sg": ""
-          }
         }
       },
       "block_order": [
         "product_banner_my_glaze",
         "product_banner_my_titanium",
-        "product_banner_ThUmci",
-        "product_banner_PUGwRX",
         "pwp_glass_hard_set",
         "pwp_interior_set",
         "pwp_wiper_fluid",
