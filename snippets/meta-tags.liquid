@@ -58,7 +58,7 @@
 >
 <meta
   property="og:description"
-  content="{{ og_description | escape }}"
+  content="{{ og_description | escape_once }}"
 >
 
 {%- liquid
@@ -121,7 +121,7 @@
 >
 <meta
   name="twitter:description"
-  content="{{ og_description | escape }}"
+  content="{{ og_description | escape_once }}"
 >
 
 <title>
@@ -139,6 +139,6 @@
 {% if apgo_page_description %}
   <meta
     name="description"
-    content="{{ apgo_page_description | escape }}"
+    content="{{ apgo_page_description | escape_once }}"
   >
 {% endif %}
