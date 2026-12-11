@@ -17,6 +17,9 @@
 >
 
 {%- liquid
+  # Descriptions below use escape_once: the text Shopify takes from a product
+  # description keeps entities like &amp;, and escaping again showed a literal
+  # "&amp;" in search results.
   # /collections/all is not a collection in the admin, so its search title and
   # description can't be set there; they are set here instead.
   assign apgo_page_title = page_title
