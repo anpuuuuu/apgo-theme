@@ -1,7 +1,6 @@
 // Free-shipping variants (snippets/apgo-free-ship-variants, 2026-12-12).
 // MY and SG: event-page cards show "Free shipping" only for listed variants;
-// the v3 product page shows it only while a listed variant is selected; the
-// cart bar unlocks for a listed variant and not for another variant of the
+// the v3 product page shows nothing (removed 2026-12-12); the cart bar unlocks for a listed variant and not for another variant of the
 // same product. Test cart only, emptied at the end; no order is placed.
 //
 //   node qa/free-ship-variants.js
@@ -47,23 +46,9 @@ async function run() {
       ok(cards.length > 0, `event page has cards (${cards.length})`);
       for (const c of cards) ok(c.free === listed(c.vid), `card ${c.title} [${c.vid}] free=${c.free}${c.color ? ' ' + c.color : ''}`);
 
-      // 2. v3 product page
+      // 2. v3 product page: no free-shipping line (owner had it taken off, 2026-12-12)
       await goto(page, PAINT, { country, variant: PAINT_FREE });
-      const shown = () => page.evaluate(() => {
-        const el = document.querySelector('[data-apgo-cc-free-ship]');
-        return !!(el && !el.hidden && el.offsetParent !== null);
-      });
-      ok(typeof (await page.evaluate(() => window.APGO_FREE_SHIP_VARIANTS)) === 'string', 'PDP has window.APGO_FREE_SHIP_VARIANTS');
-      ok(await shown(), 'PDP: listed variant selected → line shown');
-      await page.goto(url(PAINT, { country, variant: PAINT_PLAIN }), { waitUntil: 'load' }); await sleep(1500);
-      ok(!(await shown()), 'PDP: other variant selected → line hidden');
-      // switch with a chip click back to the listed variant
-      const chip = await page.$(`[data-apgo-cc-option-input][value="4th Anniversary Special Promotion"]`);
-      if (chip) {
-        await page.evaluate((el) => { el.click(); el.dispatchEvent(new Event('change', { bubbles: true })); }, chip);
-        await sleep(600);
-        ok(await shown(), 'PDP: chip switch back → line shown');
-      } else ok(false, 'PDP: chip for the listed variant found');
+      ok(!(await page.$('[data-apgo-cc-free-ship]')), 'PDP: no free-shipping line under the price');
 
       // 3. Cart
       await clearCart(page);

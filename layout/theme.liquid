@@ -358,11 +358,6 @@
     {{ 'apgo-home.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'apgo-home.js' | asset_url }}" defer></script>
   {%- endif -%}
-  {%- comment -%} Free-shipping variants for the v3 product page badge (snippets/apgo-free-ship-variants). {%- endcomment -%}
-  {%- if template.name == 'product' -%}
-    {%- capture apgo_fsv -%}{%- render 'apgo-free-ship-variants' -%}{%- endcapture -%}
-    <script>window.APGO_FREE_SHIP_VARIANTS = {{ apgo_fsv | strip | json }};</script>
-  {%- endif -%}
   </head>
 
   {% liquid
