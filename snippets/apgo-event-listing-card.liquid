@@ -267,6 +267,12 @@
             <span class="apgo-event-listing-card__price-int">{{ apgo_card_price_parts[0] }}</span>{%- if apgo_card_price_parts[1] -%}<span class="apgo-event-listing-card__price-frac">.{{ apgo_card_price_parts[1] }}</span>{%- endif -%}
           </span>
         </div>
+        {%- comment -%} Free-shipping variants: snippets/apgo-free-ship-variants (real free shipping is AIOD's). {%- endcomment -%}
+        {%- capture apgo_card_fsv -%}{%- render 'apgo-free-ship-variants' -%}{%- endcapture -%}
+        {%- assign apgo_card_fsv_key = apgo_listing_variant.id | prepend: ',' | append: ',' -%}
+        {%- if apgo_card_fsv contains apgo_card_fsv_key -%}
+          <p class="apgo-event-listing-card__free-ship">🚚 Free shipping</p>
+        {%- endif -%}
         {%- if crate and apgo_card_sold_out == false and apgo_crate_qty > 0 and apgo_crate_qty <= 20 -%}
           <p class="apgo-crate-stock{% if apgo_crate_qty <= 5 %} apgo-crate-stock--low{% endif %}">Only {{ apgo_crate_qty }} left</p>
         {%- endif -%}

@@ -1,0 +1,31 @@
+{%- doc -%}
+  The variants that come with free shipping, as one comma-wrapped string,
+  e.g. ",123,456,". Test a variant with:
+    {%- capture fsv -%}{%- render 'apgo-free-ship-variants' -%}{%- endcapture -%}
+    {%- assign key = variant.id | prepend: ',' | append: ',' -%}
+    {%- if fsv contains key -%} ... {%- endif -%}
+
+  Hardcoded on purpose (owner, 2026-12-12) instead of a metafield or tag:
+  a product tag can't single out one variant, and 'free-shipping' on the
+  product would mark every variant and unlock the cart bar for all of them.
+
+  The real free shipping comes from AIOD at checkout. This list only drives
+  what the theme shows, so keep it the same as the AIOD rule:
+    - the "Free shipping" line on event-page cards (apgo-event-listing-card)
+    - the line under the price on the v3 product page
+      (window.APGO_FREE_SHIP_VARIANTS from layout/theme.liquid,
+      assets/apgo-cc-pdp-picker.js)
+    - the cart's free-shipping bar and shipping estimate
+      (apgo-cart-free-shipping-product-title, apgo-cart-free-shipping-lookup)
+{%- enddoc -%}
+{%- liquid
+  # AIOD "Free Shipping with Celebration Specials" (4th Anniversary / Year End, from 2026-12-02, no country limit)
+  #   68488736506010  Car Glass Oil Film Remover 200ml — APGO 4TH ANNIVERSARY SPECIAL (sold in MY)
+  #   68487562920090  Oil Film Remover & Quartz Glass Coating Set — APGO 4th Year Anniversary Promotion (MY, SG)
+  #   68487842627738  Car Paint Restorer 200ml — 4th Anniversary Special Promotion (MY, SG)
+  #   68489429942426  APGO Car Interior Bundle — Car Interior Bundle (MY, SG)
+  #   68504940707994  4th Anniversary Prewash Bundle — APGO 4th Anniversary Prewash Bundle (sold in MY)
+  # Not in the rule (2026-12-12): the SG-only "Year End Promo" Oil Film 68488736538778 and
+  # "Year End Promotion Prewash Bundle" 68504940740762. Add them here only after AIOD covers them.
+  echo ',68488736506010,68487562920090,68487842627738,68489429942426,68504940707994,'
+-%}

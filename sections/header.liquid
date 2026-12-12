@@ -160,7 +160,14 @@
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
-    "url": {{ request.origin | append: page.url | json }}
+    "url": {{ shop.url | json }},
+    {%- comment -%} Official accounts, same as the footer and the Find Us page (/pages/contact). Personal host TikTok accounts are left out. {%- endcomment %}
+    "sameAs": [
+      "https://www.facebook.com/apgo8888/",
+      "https://www.instagram.com/apgomy.official/",
+      "https://www.tiktok.com/@apgomy",
+      "https://www.youtube.com/@APGOMY"
+    ]
   }
 </script>
 

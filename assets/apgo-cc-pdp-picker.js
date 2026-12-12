@@ -317,6 +317,29 @@
     });
   }
 
+  /* "Free shipping" line under the price while a free-shipping variant is
+     selected. The list (",id,id,") is window.APGO_FREE_SHIP_VARIANTS from
+     layout/theme.liquid, kept in snippets/apgo-free-ship-variants; the real
+     free shipping comes from AIOD at checkout. The element is made here so
+     sections/apgo_product_page_v3.liquid (at its size limit) stays as is. */
+  function syncFreeShip(v) {
+    var card = document.querySelector('.apgo-cc-pdp__price-card');
+    if (!card) return;
+    var list = window.APGO_FREE_SHIP_VARIANTS || '';
+    var on = !!(v && list.indexOf(',' + v.id + ',') !== -1);
+    var el = card.querySelector('[data-apgo-cc-free-ship]');
+    if (!el) {
+      if (!on) return;
+      el = document.createElement('div');
+      el.setAttribute('data-apgo-cc-free-ship', '');
+      el.className = 'apgo-cc-pdp__free-ship';
+      el.style.cssText = 'margin-top:8px;color:#6fe3a0;font-size:14px;font-weight:800;line-height:1.3;';
+      el.textContent = '🚚 Free shipping';
+      card.appendChild(el);
+    }
+    el.hidden = !on;
+  }
+
   function currentOptionValues() {
     var out = [];
     form.querySelectorAll('[data-apgo-cc-option-group]').forEach(function (g) {
@@ -555,6 +578,7 @@
     }
 
     syncUsualPrice(v);
+    syncFreeShip(v);
 
     /* Keep desktop + mobile purchase actions aligned with actual stock. */
     syncPurchaseActions(v);
