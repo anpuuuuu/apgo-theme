@@ -15,6 +15,9 @@
   Tag is hardcoded so admins can drop it on any product / variant
   from the Shopify Products page without touching theme code.
 
+  Also qualifies: one of the free-shipping variants listed in
+  snippets/apgo-free-ship-variants (variant level, hardcoded).
+
   Also qualifies: enough packs of one bundle product whose set comes with
   free shipping (snippets/apgo-bundle-set-config, its ship_packs). Packs of different products
   don't add up; free gift lines don't count. The JS side of the same rule
@@ -28,6 +31,23 @@
       break
     endif
   endfor
+
+  # A free-shipping variant (snippets/apgo-free-ship-variants), not a gift line.
+  if apgo_fs_out == blank
+    capture apgo_fs_fsv
+      render 'apgo-free-ship-variants'
+    endcapture
+    for line in cart.items
+      if line.properties._free_gift == 'true' or line.final_price == 0
+        continue
+      endif
+      assign apgo_fs_key = line.variant_id | prepend: ',' | append: ','
+      if apgo_fs_fsv contains apgo_fs_key
+        assign apgo_fs_out = line.product.title
+        break
+      endif
+    endfor
+  endif
 
   if apgo_fs_out == blank
     for line in cart.items

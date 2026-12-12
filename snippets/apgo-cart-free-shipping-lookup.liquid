@@ -6,6 +6,9 @@
   free shipping with X", or null. The cart sections call that function
   with the live /cart.js cart instead of walking the lookup themselves.
 
+  Free-shipping variants (snippets/apgo-free-ship-variants, hardcoded)
+  qualify too, by variant id; free gift lines don't count.
+
   It also knows the bundle picker's sets (snippets/apgo-bundle-set-config:
   any 3 for RM99 in Malaysia, the 11.11 Value Bundle's any 4): when a
   set comes with free shipping, a cart holding a full set of that one
@@ -49,8 +52,12 @@
       window.APGO_FREE_SHIPPING_SET.ids["{{ product.id }}"] = { title: {{ product.title | json }}, count: {{ apgo_fsl_cfg[5] | plus: 0 }} };
     {%- endif -%}
   {%- endif -%}
+  {%- comment -%} Free-shipping variants, ",id,id," (snippets/apgo-free-ship-variants). {%- endcomment -%}
+  {%- capture apgo_fsl_fsv -%}{%- render 'apgo-free-ship-variants' -%}{%- endcapture -%}
+  window.APGO_FREE_SHIPPING_VARIANTS_CART = {{ apgo_fsl_fsv | strip | json }};
   window.apgoFreeShippingTitle = function (cart) {
     if (!cart || !Array.isArray(cart.items)) return null;
+    var fsv = window.APGO_FREE_SHIPPING_VARIANTS_CART || '';
     var tags = window.APGO_FREE_SHIPPING_LINE_LOOKUP || {};
     var sets = (window.APGO_FREE_SHIPPING_SET && window.APGO_FREE_SHIPPING_SET.ids) || {};
     var packs = {};
@@ -58,6 +65,7 @@
       var line = cart.items[i];
       if (tags[line.product_id]) return tags[line.product_id];
       var isGift = (line.properties && line.properties._free_gift === 'true') || Number(line.final_price) === 0;
+      if (!isGift && fsv.indexOf(',' + line.variant_id + ',') !== -1) return line.product_title || line.title;
       var set = sets[line.product_id];
       if (set && !isGift) {
         packs[line.product_id] = (packs[line.product_id] || 0) + (Number(line.quantity) || 0);

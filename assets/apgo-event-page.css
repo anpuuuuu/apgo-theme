@@ -2475,3 +2475,13 @@ html.apgo-event-gift-lock { overflow: hidden; }
     transition: none;
   }
 }
+
+/* "Free shipping" line under the price on event-page cards, for the
+   variants in snippets/apgo-free-ship-variants (2026-12-12). */
+.apgo-event-listing-card__free-ship {
+  margin: -4px 0 0;
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+}

@@ -516,3 +516,7 @@ body.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-banner
 .apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-crate-intro__cta:focus-visible {
   outline-color: var(--gala-gold);
 }
+
+.apgo-gala-page.apgo-ticket-page.apgo-clearance-sale-page .apgo-event-listing-card__free-ship {
+  color: #6fe3a0;
+}
