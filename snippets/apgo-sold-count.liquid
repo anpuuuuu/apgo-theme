@@ -10,7 +10,7 @@
   assign apgo_sold = product.metafields.apgo.sold_count.value | default: 0 | plus: 0
   assign apgo_sold_min = settings.apgo_sold_count_min | default: 10 | plus: 0
   assign apgo_sold_label = ''
-  if settings.apgo_sold_count_enabled != false and apgo_sold > 0 and apgo_sold >= apgo_sold_min
+  if settings.apgo_sold_count_enabled and apgo_sold > 0 and apgo_sold >= apgo_sold_min
     if apgo_sold >= 1000
       # Round down so the card never says more than was sold: 2105 -> 2.1k, 1000 -> 1k
       assign apgo_sold_tenths = apgo_sold | divided_by: 100
