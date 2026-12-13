@@ -377,6 +377,28 @@
     ]
   },
   {
+    "name": "APGO — Product cards",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Sold count under the price on collection cards, e.g. 1.2k sold. The number is the product metafield apgo.sold_count (units sold since Aug 2025, free gifts not counted). It does not update itself."
+      },
+      {
+        "type": "checkbox",
+        "id": "apgo_sold_count_enabled",
+        "label": "Show sold count",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "apgo_sold_count_min",
+        "label": "Hide when fewer than",
+        "info": "Products that sold fewer units than this show no sold count.",
+        "default": 10
+      }
+    ]
+  },
+  {
     "name": "APGO — Cart add-on offer",
     "settings": [
       {

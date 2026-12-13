@@ -21,7 +21,7 @@
 
 {% capture children %}
   {% unless block.settings.product == blank %}
-    {% render 'product-card-badges', product: block.settings.product %}
+    {% render 'product-card-badges', product: block.settings.product, variant: apgo_price_variant, show_discount: true %}
     {% comment %} Collection listing: quick-add sits on the price row (see `blocks/price.liquid`). {% endcomment %}
     {% unless template.name == 'collection' %}
       {% if settings.quick_add or settings.mobile_quick_add %}
@@ -51,6 +51,7 @@
           product_resource: block.settings.product,
           listing_variant: apgo_price_variant,
           listing_card_discount: apgo_listing_price_card_discount,
+          hide_discount_pct: apgo_listing_price_card_discount,
           show_unit_price: false
         %}
       </product-price>

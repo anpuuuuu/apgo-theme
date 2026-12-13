@@ -1,0 +1,42 @@
+{%- doc -%}
+  "1.2k sold" line under the price on collection cards (added 2026-12-13, owner asked for real sales).
+  The number is the product metafield apgo.sold_count: units sold since the store opened (Aug 2025),
+  free gift lines (RM0) not counted. It is filled from Shopify sales data and does not update itself.
+  Switch and threshold: Theme settings > APGO — Product cards.
+
+  @param {object} product - The product object.
+{%- enddoc -%}
+{%- liquid
+  assign apgo_sold = product.metafields.apgo.sold_count.value | default: 0 | plus: 0
+  assign apgo_sold_min = settings.apgo_sold_count_min | default: 10 | plus: 0
+  assign apgo_sold_label = ''
+  if settings.apgo_sold_count_enabled != false and apgo_sold > 0 and apgo_sold >= apgo_sold_min
+    if apgo_sold >= 1000
+      # Round down so the card never says more than was sold: 2105 -> 2.1k, 1000 -> 1k
+      assign apgo_sold_tenths = apgo_sold | divided_by: 100
+      assign apgo_sold_whole = apgo_sold_tenths | divided_by: 10
+      assign apgo_sold_dec = apgo_sold_tenths | modulo: 10
+      assign apgo_sold_label = apgo_sold_whole | append: 'k'
+      if apgo_sold_dec > 0
+        assign apgo_sold_label = apgo_sold_whole | append: '.' | append: apgo_sold_dec | append: 'k'
+      endif
+    else
+      assign apgo_sold_label = apgo_sold | append: ''
+    endif
+  endif
+-%}
+{%- if apgo_sold_label != '' -%}
+  <span class="apgo-sold-count">{{ apgo_sold_label }} sold</span>
+{%- endif -%}
+
+{% stylesheet %}
+  .apgo-sold-count {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: color-mix(in srgb, currentColor 62%, transparent);
+    white-space: nowrap;
+  }
+{% endstylesheet %}

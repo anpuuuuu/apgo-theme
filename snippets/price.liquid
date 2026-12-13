@@ -5,6 +5,7 @@
   @param {product} product_resource - The product to render
   @param {variant} [listing_variant] - When set, price/unit for this variant (e.g. bundle on promo collection)
   @param {boolean} [listing_card_discount] - Collection cards only: hide strikethrough compare-at, show -X% badge by sale price
+  @param {boolean} [hide_discount_pct] - Leave out the -X% pill (product cards show it on the photo instead)
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
   @param {boolean} [force_money_without_currency] - If true, always use `money` (no ISO suffix like MYR)
@@ -79,7 +80,7 @@
       <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;{{- compare_at_price -}}</span>
       <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
       <span class="price">{{ price | default: '&nbsp;' }}</span>
-      {% if discount_pct > 0 %}
+      {% if discount_pct > 0 and hide_discount_pct != true %}
         <span class="price-discount-pct" aria-hidden="true">-{{ discount_pct }}%</span>
       {% endif %}
     </span>
