@@ -80,6 +80,7 @@
     product_resource: product_resource,
     listing_variant: selected_variant,
     listing_card_discount: listing_card_discount_flag,
+    hide_discount_pct: listing_card_discount_flag,
     show_sale_price_first: block.settings.show_sale_price_first
   %}
 
@@ -114,6 +115,7 @@
   {%- endif -%}
 </product-price>
 {% if apgo_price_row_listing %}
+      {% render 'apgo-sold-count', product: product_resource %}
     </div>
     {% if product_resource.available %}
       {% render 'apgo-collection-variant-trigger', product: product_resource, selected_variant: selected_variant %}
