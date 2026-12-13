@@ -1,5 +1,5 @@
 {%- doc -%}
-  "1.2k sold" line under the price on collection cards (added 2026-12-13, owner asked for real sales).
+  Sales badge under the price on collection cards.
   The number is the product metafield apgo.sold_count: units sold since the store opened (Aug 2025),
   free gift lines (RM0) not counted. It is filled from Shopify sales data and does not update itself.
   Switch and threshold: Theme settings > APGO — Product cards.
@@ -26,17 +26,72 @@
   endif
 -%}
 {%- if apgo_sold_label != '' -%}
-  <span class="apgo-sold-count">{{ apgo_sold_label }} sold</span>
+  <span class="apgo-sold-count{% if apgo_sold >= 1000 %} apgo-sold-count--milestone{% endif %}">
+    <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M6.5 7V5a3.5 3.5 0 1 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M3 6h14l1 10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM5.6 12l3.2 3.2 5.5-5.5-1.4-1.4-4.1 4.1-1.8-1.8Z"/>
+    </svg>
+    <span><strong>{{ apgo_sold_label }}</strong> sold</span>
+  </span>
 {%- endif -%}
 
 {% stylesheet %}
+  .main-collection-zgrid .product-grid:has(.apgo-sold-count) .apgo-listing-card__price {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 20px;
+    row-gap: 4px;
+  }
+
+  .main-collection-zgrid .product-grid:has(.apgo-sold-count) .apgo-coll-drawer-pack {
+    align-self: flex-start;
+    display: flex;
+  }
+
+  @media screen and (width >= 750px) {
+    .main-collection-zgrid:has(.apgo-sold-count) ul.product-grid.product-grid--grid[product-grid-view='default'] {
+      --sold-card-gap: 14px;
+      --product-grid-columns-desktop: repeat(auto-fill, minmax(max(134px, (100% - 4 * var(--sold-card-gap)) / 5), 1fr));
+      column-gap: var(--sold-card-gap);
+    }
+  }
+
   .apgo-sold-count {
-    display: block;
-    margin-top: 2px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: color-mix(in srgb, currentColor 62%, transparent);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: fit-content;
+    padding: 2px 6px 2px 4px;
+    border-radius: 5px;
+    background: linear-gradient(105deg, #3c2613, #241e19);
+    box-shadow: inset 0 0 0 1px #ff9c3529;
+    color: #e5d5c5;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: normal;
     white-space: nowrap;
+  }
+
+  .apgo-sold-count svg {
+    flex: none;
+    color: #ff9e36;
+  }
+
+  .apgo-sold-count strong {
+    color: #fff6eb;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .apgo-sold-count--milestone {
+    background: linear-gradient(110deg, #ffc263, #ffe6a0 50%, #ffb149);
+    color: #492200;
+    box-shadow: none;
+  }
+
+  .apgo-sold-count--milestone strong,
+  .apgo-sold-count--milestone svg {
+    color: #361900;
   }
 {% endstylesheet %}

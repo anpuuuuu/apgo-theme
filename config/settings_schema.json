@@ -387,7 +387,7 @@
         "type": "checkbox",
         "id": "apgo_sold_count_enabled",
         "label": "Show sold count",
-        "default": false
+        "default": true
       },
       {
         "type": "number",
