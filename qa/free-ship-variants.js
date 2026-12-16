@@ -16,6 +16,8 @@ const listed = (id) => LIST.includes(',' + id + ',');
 const PAINT = '/products/apgo-car-paint-polish-cream-white-restorer';
 const PAINT_FREE = 68487842627738; // 4th Anniversary Special Promotion (listed)
 const PAINT_PLAIN = 46971396391066; // Car Paint Restorer Bottle (not listed)
+// SG-only variants added to the AIOD rule and the list on 2026-12-16
+const SG_ONLY = [[68488736538778, /Oil Film/], [68504940740762, /Prewash|Iron|Bundle/i]];
 
 async function goto(page, p, params) {
   const r = await page.goto(url(p, params), { waitUntil: 'load', timeout: 60000 });
@@ -65,6 +67,15 @@ async function run() {
       ok(/Paint Restorer/.test(t2 || ''), `cart + listed variant: JS title = ${t2}`);
       const m = txt2.match(/[^.!]{0,40}free shipping with[^.!]{0,50}/i);
       ok(!!m, `cart + listed variant: server text "${m ? m[0].trim() : ''}"`);
+      if (country === 'SG') {
+        for (const [vid, re] of SG_ONLY) {
+          await clearCart(page);
+          await cartPost(page, '/cart/add.js', { items: [{ id: vid, quantity: 1 }] });
+          await goto(page, '/cart', { country });
+          const t = await page.evaluate(async () => window.apgoFreeShippingTitle ? window.apgoFreeShippingTitle(await (await fetch('/cart.js')).json()) : 'NO_FN');
+          ok(listed(vid) && re.test(t || ''), `cart, SG-only listed variant ${vid}: JS title = ${t}`);
+        }
+      }
       if (process.env.SHOTS) await page.screenshot({ path: path.join(__dirname, `out/free-ship-cart-${country}.png`) });
       await clearCart(page);
       const c = await cart(page);
