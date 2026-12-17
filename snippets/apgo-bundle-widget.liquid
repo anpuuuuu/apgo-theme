@@ -281,6 +281,7 @@
       {%- assign t_savings = t_was_price | minus: t_total_price -%}
       {%- assign t_avg_price = 0 -%}
       {%- if t_total_count > 0 -%}
+        {%- comment -%} Rounded, not cut off: RM169 / 6 = RM28.17. {%- endcomment -%}
         {%- assign t_avg_price = t_total_price | times: 1.0 | divided_by: t_total_count | round -%}
       {%- endif -%}
 
