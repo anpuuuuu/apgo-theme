@@ -14,6 +14,12 @@
           set (any 3 for RM88, 4th Anniversary 2026-12-04); the optional
           second set ("Second set" settings, any 6 for RM168 + 1 free) is
           read by the bundle picker straight from the settings.
+          A product with its own offer (JSON metafield apgo.set_offer,
+          2026-12-17, 4th Anniversary bottles: any 3 for RM99 / any 6
+          for RM168) uses that instead, Malaysia only, whether or not the
+          theme switch is on; no "price" = no own offer. Keys: count,
+          price, free_ship, gifts, chip, count2, price2, free2,
+          free_ship2, gifts2, chip2, default2, note, subtitle, unit.
   free_ship is 1 when a set comes with free shipping (shown on the card,
   counted by the cart); ship_packs is how many paid packs of this product
   the cart needs for that (0 = none): the first set's count, or the second
@@ -67,6 +73,26 @@
     endif
     echo 'vb|' | append: apgo_cfg_count | append: '|' | append: apgo_cfg_price | append: '|' | append: apgo_cfg_ship | append: '|' | append: apgo_cfg_free | append: '|' | append: apgo_cfg_ship_packs | append: '|' | append: apgo_cfg_gift_flag
   elsif product != blank and product.metafields.apgo.bundle_enabled
+    assign apgo_cfg_own = product.metafields.apgo.set_offer.value
+    if apgo_cfg_sg == false and apgo_cfg_own.price != blank
+      assign apgo_cfg_count = apgo_cfg_own.count | default: 3
+      assign apgo_cfg_price = apgo_cfg_own.price | times: 100 | round
+      assign apgo_cfg_ship = 0
+      assign apgo_cfg_ship_packs = 0
+      if apgo_cfg_own.free_ship
+        assign apgo_cfg_ship = 1
+        assign apgo_cfg_ship_packs = apgo_cfg_count
+      endif
+      if apgo_cfg_own.price2 != blank and apgo_cfg_ship == 0 and apgo_cfg_own.free_ship2
+        assign apgo_cfg_ship = 1
+        assign apgo_cfg_ship_packs = apgo_cfg_own.count2 | default: 6
+      endif
+      assign apgo_cfg_gift_flag = 0
+      if apgo_cfg_own.gifts != blank or apgo_cfg_own.gifts2 != blank
+        assign apgo_cfg_gift_flag = 1
+      endif
+      echo 'set|' | append: apgo_cfg_count | append: '|' | append: apgo_cfg_price | append: '|' | append: apgo_cfg_ship | append: '|0|' | append: apgo_cfg_ship_packs | append: '|' | append: apgo_cfg_gift_flag
+    else
     capture apgo_cfg_set_on
       render 'apgo-bundle-set-offer'
     endcapture
@@ -94,6 +120,7 @@
         endif
       endif
       echo 'set|' | append: apgo_cfg_count | append: '|' | append: apgo_cfg_price | append: '|' | append: apgo_cfg_ship | append: '|0|' | append: apgo_cfg_ship_packs | append: '|' | append: apgo_cfg_gift_flag
+    endif
     endif
   endif
 -%}

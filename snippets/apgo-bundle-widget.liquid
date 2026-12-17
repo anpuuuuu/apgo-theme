@@ -89,6 +89,8 @@
     variant price (or the selected variant's price). Stored in cents.
   endcomment
   assign single_price = product.price | default: 0
+  assign set_unit = 'pack'
+  assign set2_default = false
 
   comment
     Set offer (theme settings → APGO — Bundle Widget → Set offer, e.g. any
@@ -125,7 +127,19 @@
       set too: the first set reads its own checkbox.
     endcomment
     assign set_free_ship = false
-    if set_kind == 'set'
+    comment
+      A product's own set offer (metafield apgo.set_offer, see
+      snippets/apgo-bundle-set-config) replaces the theme settings below.
+    endcomment
+    assign set_own = product.metafields.apgo.set_offer.value
+    assign set_is_own = false
+    if set_kind == 'set' and set_own.price != blank
+      assign set_is_own = true
+      assign set_unit = set_own.unit | default: 'pack'
+    endif
+    if set_is_own
+      assign set_free_ship = set_own.free_ship
+    elsif set_kind == 'set'
       assign set_free_ship = settings.apgo_bundle_set_free_ship_my
     elsif set_cfg[3] == '1'
       assign set_free_ship = true
@@ -142,6 +156,10 @@
       else
         assign set_gifts = settings.apgo_vb_gifts_my
       endif
+    elsif set_is_own
+      assign set_chip = set_own.chip
+      assign set_note = set_own.note
+      assign set_gifts = set_own.gifts
     else
       assign set_chip = settings.apgo_bundle_set_chip
       assign set_note = settings.apgo_bundle_set_note
@@ -158,7 +176,16 @@
     assign set2_price = 0
     assign set2_count = 0
     assign set2_free_packs = 0
-    if set_kind == 'set'
+    if set_is_own and set_own.price2 != blank
+      assign set2_price = set_own.price2 | times: 100 | round
+      assign set2_count = set_own.count2 | default: 6
+      assign set2_free_packs = set_own.free2 | plus: 0
+      assign set2_chip = set_own.chip2
+      assign set2_gifts = set_own.gifts2
+      assign set2_free_ship = set_own.free_ship2
+      assign set2_default = set_own.default2
+    elsif set_kind == 'set' and set_is_own == false
+      assign set2_default = settings.apgo_bundle_set2_default
       assign set2_price = settings.apgo_bundle_set2_price_my | strip | times: 100 | round
       if set2_price > 0
         assign set2_count = settings.apgo_bundle_set2_count | default: 6
@@ -168,7 +195,7 @@
         assign set2_free_ship = settings.apgo_bundle_set2_free_ship_my
       endif
     endif
-    assign tiers_str = '1|0|Single pack|'
+    assign tiers_str = '1|0|Single ' | append: set_unit | append: '|'
     if set_price > 0 and set_free_packs > 0
       assign tiers_str = tiers_str | append: '::' | append: set_count | append: '|' | append: set_free_packs | append: '|Buy ' | append: set_count | append: ' Free ' | append: set_free_packs | append: '|' | append: set_chip
     elsif set_price > 0
@@ -188,7 +215,7 @@
   assign default_tier = 2
   if tiers.size < 2
     assign default_tier = 1
-  elsif set2_price > 0 and settings.apgo_bundle_set2_default
+  elsif set2_price > 0 and set2_default
     assign default_tier = tiers.size
   endif
 
@@ -289,7 +316,7 @@
           {%- assign t_avg_fmt = t_avg_price | money | replace: cart.currency.iso_code, '' | strip -%}
           {%- assign t_save_fmt = t_savings | money | replace: cart.currency.iso_code, '' | strip -%}
           <div class="apgo-bundle__tier-meta">
-            {{ t_total_count }} pack{% if t_total_count > 1 %}s{% endif %} · {{ t_avg_fmt }}/pack
+            {{ t_total_count }} {{ set_unit }}{% if t_total_count > 1 %}s{% endif %} · {{ t_avg_fmt }}/{{ set_unit }}
             {% if t_savings > 0 -%}
               <span class="apgo-bundle__tier-savings">· Save {{ t_save_fmt }}</span>
             {%- endif -%}
@@ -479,7 +506,7 @@
       </div>
 
       <div class="apgo-bundle__min-note">
-        Choose <span data-apgo-bundle-max-note>3</span> scent packs
+        Choose <span data-apgo-bundle-max-note>3</span> scent {{ set_unit }}s
         <span data-apgo-bundle-gift-part{% if set_kind != blank %} hidden{% endif %}>· includes <span data-apgo-bundle-gift-note>1</span> free gift pack</span>
       </div>
     </div>

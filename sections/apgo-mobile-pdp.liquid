@@ -66,7 +66,9 @@
       render 'apgo-bundle-set-config', product: product
     endcapture
     assign apgo_set_kind = apgo_set_kind | strip | split: '|' | first
-    if apgo_set_kind == 'set'
+    if apgo_set_kind == 'set' and product.metafields.apgo.set_offer.value.price != blank
+      assign apgo_subtitle = product.metafields.apgo.set_offer.value.subtitle
+    elsif apgo_set_kind == 'set'
       assign apgo_subtitle = settings.apgo_bundle_set_subtitle_my
     elsif apgo_set_kind == 'vb'
       if localization.country.iso_code == 'SG'
