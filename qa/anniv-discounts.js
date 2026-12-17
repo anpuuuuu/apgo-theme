@@ -4,12 +4,14 @@
 // Runs from /pages/contact: on /cart, AIOD reloads the page after every cart change.
 // Test cart only, emptied after every case; no order is placed.
 //
-//   node qa/anniv-discounts.js
+//   node qa/anniv-discounts.js              all cases
+//   node qa/anniv-discounts.js appreciation only cases whose name contains the word
 const { url, open, sleep, cart, cartPost, clearCart } = require('./lib');
 
 const V = {
   titanium: 68487510917274, glaze: 68487225082010, aurora: 68488981184666,
   glassSetAnniv: 68487562920090, // Oil Film + Quartz set, "4th Year Anniversary Promotion"
+  appreciation: 68876919701658, // 4th Anniversary Appreciation Bundle (12/17), MY RM238 / SG $88
   glassHardSet: 46971481260186, interior: 68489429942426, wiper: 46516524417178,
   shampoo: 46516355006618, glassCleaner: 46901363081370,
   detergent: [48952581488794, 48952581587098, 48952581619866, 48952581652634, 48995858120858, 48995858153626],
@@ -29,7 +31,17 @@ const CASES = [
   { country: 'MY', name: 'Detergent 6+1 = RM168', add: [...V.detergent, V.detergent[0]], total: 168 },
   { country: 'SG', name: 'Aurora + every PWP item', add: [V.aurora, V.glassHardSet, V.interior, V.wiper, V.shampoo, V.glassCleaner],
     expect: { [V.aurora]: 55, [V.glassHardSet]: 39.9, [V.interior]: 16.9, [V.wiper]: 3.5, [V.shampoo]: 3.9, [V.glassCleaner]: 9.9 } },
+  // Appreciation Bundle: in every tier of both AIOD rules (Glass Hard Set too), and opens the cart tab.
+  { country: 'MY', name: 'Appreciation alone opens the cart PWP tab', add: [V.appreciation], expect: { [V.appreciation]: 238 },
+    cartTab: { group: 'tab_bHyPrh', cards: [V.glassHardSet, V.interior, V.wiper, V.shampoo, V.glassCleaner] } },
+  { country: 'MY', name: 'Appreciation + every PWP item', add: [V.appreciation, V.glassHardSet, V.interior, V.wiper, V.shampoo, V.glassCleaner],
+    expect: { [V.appreciation]: 238, [V.glassHardSet]: 88, [V.interior]: 35, [V.wiper]: 7.5, [V.shampoo]: 8.8, [V.glassCleaner]: 19.9 } },
+  { country: 'SG', name: 'Appreciation alone opens the cart PWP tab', add: [V.appreciation], expect: { [V.appreciation]: 88 },
+    cartTab: { group: 'tab_bHyPrh', cards: [V.glassHardSet, V.interior, V.wiper, V.shampoo, V.glassCleaner] } },
+  { country: 'SG', name: 'Appreciation + every PWP item', add: [V.appreciation, V.glassHardSet, V.interior, V.wiper, V.shampoo, V.glassCleaner],
+    expect: { [V.appreciation]: 88, [V.glassHardSet]: 39.9, [V.interior]: 16.9, [V.wiper]: 3.5, [V.shampoo]: 3.9, [V.glassCleaner]: 9.9 } },
 ];
+const ONLY = (process.argv[2] || '').toLowerCase();
 
 async function goto(page, p, params) {
   const r = await page.goto(url(p, params), { waitUntil: 'load', timeout: 60000 });
@@ -43,7 +55,7 @@ async function run() {
   const { browser, page } = await open('desktop-chrome');
   let country = '';
   try {
-    for (const c of CASES) {
+    for (const c of CASES.filter((x) => !ONLY || x.name.toLowerCase().includes(ONLY))) {
       if (c.country !== country) { await goto(page, '/pages/contact', { country: c.country }); country = c.country; }
       console.log(`\n== ${c.country} · ${c.name}`);
       await clearCart(page);
@@ -61,6 +73,20 @@ async function run() {
         if (want !== undefined) ok(Math.abs(unit - want) < 0.005, `${label} (want ${want.toFixed(2)})`);
         else if (!c.total) ok(false, `${label} (unexpected line)`);
         else console.log('       ' + label);
+      }
+      if (c.cartTab) {
+        // /cart renders the tab server-side from the cart; AIOD may reload it once.
+        await goto(page, '/cart', { country: c.country });
+        await sleep(3000);
+        const tab = await page.evaluate((g) => {
+          const el = document.querySelector('[data-offer-group][data-group-id="' + g + '"]');
+          if (!el) return null;
+          const shown = (n) => !n.closest('[hidden]') && getComputedStyle(n).display !== 'none';
+          return { visible: shown(el), cards: [...el.querySelectorAll('[data-offer-card]')].filter(shown).map((n) => +(n.querySelector('[data-offer-add]') || {}).dataset?.variantId || 0) };
+        }, c.cartTab.group);
+        ok(tab && tab.visible, 'cart page shows the 4th Anniversary PWP tab');
+        for (const v of c.cartTab.cards) ok(tab && tab.cards.includes(v), 'card for variant ' + v + ' shown');
+        await goto(page, '/pages/contact', { country: c.country });
       }
       if (c.total !== undefined) ok(Math.abs(ct.total_price / 100 - c.total) < 0.005, `cart total ${(ct.total_price / 100).toFixed(2)} (want ${c.total.toFixed(2)})`);
       await clearCart(page);
