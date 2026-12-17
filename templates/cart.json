@@ -92,7 +92,7 @@
               "apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
               "apgo-4th-anniversary-appreciation-bundle"
             ],
-            "trigger_variant_ids": "68487225082010,68487510917274,68488981184666,68487562920090",
+            "trigger_variant_ids": "68487225082010,68487510917274,68488981184666,68487562920090,68876919701658",
             "trigger_min_quantity": 1,
             "view_all_label": "",
             "view_all_url": ""
@@ -145,7 +145,7 @@
             "card_image": "shopify://shop_images/PWP_MY_Glass_Hard_Set.jpg",
             "card_image_sg": "shopify://shop_images/PWP_SG_Glass_Hard_Set.jpg",
             "variant_id": "46971481260186",
-            "need_variant_ids": "68487225082010,68487510917274,68488981184666",
+            "need_variant_ids": "68487225082010,68487510917274,68488981184666,68876919701658",
             "price_mode": "promo",
             "promo_price_my": "RM 88",
             "promo_price_sg": "$ 39.9",
