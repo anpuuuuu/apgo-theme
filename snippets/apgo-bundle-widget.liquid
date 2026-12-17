@@ -281,7 +281,7 @@
       {%- assign t_savings = t_was_price | minus: t_total_price -%}
       {%- assign t_avg_price = 0 -%}
       {%- if t_total_count > 0 -%}
-        {%- assign t_avg_price = t_total_price | divided_by: t_total_count -%}
+        {%- assign t_avg_price = t_total_price | times: 1.0 | divided_by: t_total_count | round -%}
       {%- endif -%}
 
       {%- assign is_default = false -%}
