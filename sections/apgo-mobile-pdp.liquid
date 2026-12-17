@@ -50,6 +50,13 @@
   # only applies to Malaysian addresses. The bundle picker drops the tier
   # (snippets/apgo-bundle-widget.liquid); the subtitle drops its mention.
   assign apgo_subtitle = product.metafields.apgo.subtitle.value
+
+  # Tag apgo-hide-reviews: no star rating line, no Reviews tab (2026-12-17,
+  # the bottle promotion shares the refill product's reviews of old scents).
+  assign apgo_hide_reviews = false
+  if product.tags contains 'apgo-hide-reviews'
+    assign apgo_hide_reviews = true
+  endif
   if localization.country.iso_code == 'SG' and apgo_subtitle contains '6+3'
     assign apgo_subtitle = apgo_subtitle | remove: '6+3 and ' | remove: ' and 6+3'
     if apgo_subtitle contains '6+3'
@@ -165,7 +172,7 @@
               <p class="apgo-subtitle">{{ apgo_subtitle }}</p>
             {%- endif -%}
 
-            {%- if section.settings.show_rating -%}
+            {%- if section.settings.show_rating and apgo_hide_reviews == false -%}
               <div class="apgo-rating">
                 <span class="apgo-stars">★★★★★</span>
                 <span class="apgo-rating-num">{{ section.settings.rating_score }}</span>
@@ -406,7 +413,7 @@
         <div class="apgo-mpdp-subtitle">{{ apgo_subtitle }}</div>
       {%- endif -%}
 
-      {%- if section.settings.show_rating -%}
+      {%- if section.settings.show_rating and apgo_hide_reviews == false -%}
         <div class="apgo-mpdp-rating">
           <span class="apgo-stars">★★★★★</span>
           <strong>{{ section.settings.rating_score }}</strong>
@@ -566,7 +573,7 @@
         <button type="button" class="apgo-mpdp-tab active" id="apgo-mtab-desc-{{ section.id }}" data-apgo-mtab="desc" role="tab" aria-controls="apgo-mpanel-desc-{{ section.id }}" aria-selected="true">Product Features</button>
         <button type="button" class="apgo-mpdp-tab" id="apgo-mtab-sgs-{{ section.id }}" data-apgo-mtab="sgs" role="tab" aria-controls="apgo-mpanel-sgs-{{ section.id }}" aria-selected="false" tabindex="-1">{{ 'products.apgo_v1s_plus.sgs_certification' | t }}</button>
         <button type="button" class="apgo-mpdp-tab" id="apgo-mtab-spec-{{ section.id }}" data-apgo-mtab="spec" role="tab" aria-controls="apgo-mpanel-spec-{{ section.id }}" aria-selected="false" tabindex="-1">{{ 'products.apgo_v1s_plus.details' | t }}</button>
-        <button type="button" class="apgo-mpdp-tab" id="apgo-mtab-review-{{ section.id }}" data-apgo-mtab="review" role="tab" aria-controls="apgo-mpanel-review-{{ section.id }}" aria-selected="false" tabindex="-1">{{ 'products.apgo_v1s_plus.reviews' | t }}</button>
+        {%- unless apgo_hide_reviews -%}<button type="button" class="apgo-mpdp-tab" id="apgo-mtab-review-{{ section.id }}" data-apgo-mtab="review" role="tab" aria-controls="apgo-mpanel-review-{{ section.id }}" aria-selected="false" tabindex="-1">{{ 'products.apgo_v1s_plus.reviews' | t }}</button>{%- endunless -%}
         <button type="button" class="apgo-mpdp-tab" id="apgo-mtab-faq-{{ section.id }}" data-apgo-mtab="faq" role="tab" aria-controls="apgo-mpanel-faq-{{ section.id }}" aria-selected="false" tabindex="-1">Product FAQ</button>
       </div>
     </div>
@@ -850,6 +857,7 @@
     </div>
 
     {%- comment -%} Tab panel: reviews — prefer metafield, fallback to blocks {%- endcomment -%}
+    {%- unless apgo_hide_reviews -%}
     {%- assign mf_reviews = product.metafields.apgo.reviews.value -%}
     <div class="apgo-mpdp-panel" id="apgo-mpanel-review-{{ section.id }}" data-apgo-mpanel="review" role="tabpanel" aria-labelledby="apgo-mtab-review-{{ section.id }}">
       <div class="apgo-mpdp-rev-summary">
@@ -884,6 +892,7 @@
         {%- endfor -%}
       {%- endif -%}
     </div>
+    {%- endunless -%}
 
     {%- comment -%} Tab panel: FAQ — prefer metafield, fallback to blocks {%- endcomment -%}
     {%- assign mf_faqs = product.metafields.apgo.faqs.value -%}
