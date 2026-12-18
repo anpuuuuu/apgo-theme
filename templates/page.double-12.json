@@ -227,6 +227,27 @@
             "view_all_link": ""
           }
         },
+        "deal_detergent_bottle": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "my",
+            "heading": "New Laundry Detergent",
+            "message": "Exclusive soft launch offer: any 3 bottles for RM99, or any 6 for RM169.",
+            "anchor_id": "new-detergent",
+            "banner": "shopify://shop_images/MY_New_Laundry_Detergent.jpg",
+            "product": "4th-anniversary-laundry-detergent-bottle-promotion",
+            "variant_id": "",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "product_link",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts"
+          }
+        },
         "promo_banner_rYmmhH": {
           "type": "promo_banner",
           "settings": {
@@ -256,6 +277,7 @@
         "deal_aurora",
         "product_carousel_kEdhgy",
         "product_carousel_6th8CL",
+        "deal_detergent_bottle",
         "promo_banner_rYmmhH"
       ],
       "name": "Event Collection Grid",
