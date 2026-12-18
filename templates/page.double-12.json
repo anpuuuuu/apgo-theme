@@ -95,6 +95,28 @@
     "deals": {
       "type": "apgo-event-collection-grid",
       "blocks": {
+        "deal_appreciation": {
+          "type": "promo_banner",
+          "settings": {
+            "market_visibility": "both",
+            "heading": "4th Anniversary Appreciation Set",
+            "message": "Thank you for your support: SEA exclusive special edition coating set, free shipping.",
+            "anchor_id": "appreciation",
+            "banner": "shopify://shop_images/MY_Appreciation_Set.jpg",
+            "product": "apgo-4th-anniversary-appreciation-bundle",
+            "variant_id": "",
+            "banner_sg": "shopify://shop_images/SG_Appreciation_Set.jpg",
+            "product_sg": "",
+            "variant_id_sg": "",
+            "cta_mode": "add_buy",
+            "single_cta_label": "Grab Deals Now",
+            "show_price_range": false,
+            "gift_enabled": false,
+            "gift_pool": [],
+            "gift_count": 2,
+            "gift_heading": "Choose your free gifts"
+          }
+        },
         "deal_titanium": {
           "type": "promo_banner",
           "settings": {
@@ -228,6 +250,7 @@
         }
       },
       "block_order": [
+        "deal_appreciation",
         "deal_titanium",
         "deal_glaze",
         "deal_aurora",
