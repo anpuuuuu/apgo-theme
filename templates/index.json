@@ -35,6 +35,16 @@
         "banner_fAAhJx": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/MY_Appreciation_Set.jpg",
+            "link": "shopify://products/apgo-4th-anniversary-appreciation-bundle",
+            "alt": "",
+            "tracking_id": "",
+            "market_visibility": "my"
+          }
+        },
+        "banner_jKDii3": {
+          "type": "banner",
+          "settings": {
             "image": "shopify://shop_images/MY_Glaze.jpg",
             "link": "shopify://products/apgo-4th-anniversary-celebration-💚atomic-glaze-coating-buy-2-get-2-free",
             "alt": "",
@@ -98,6 +108,7 @@
         "banner_P6xryz",
         "banner_yh4HqK",
         "banner_fAAhJx",
+        "banner_jKDii3",
         "banner_EieiNf",
         "banner_BR8QJM",
         "banner_cP3kmR",
