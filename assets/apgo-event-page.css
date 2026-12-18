@@ -2374,13 +2374,24 @@ html.apgo-event-gift-lock { overflow: hidden; }
   user-select: none;
 }
 
+/* Dots sit on the picture's bottom edge, no row of their own (owner,
+   2026-12-19). */
 .apgo-ebc__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 2px;
-  padding-top: 6px;
   line-height: 0;
+  pointer-events: none;
+}
+
+.apgo-ebc__dots .apgo-ebc__dot {
+  pointer-events: auto;
 }
 
 /* 22px tap target around a small pill. */
@@ -2401,7 +2412,8 @@ html.apgo-event-gift-lock { overflow: hidden; }
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
   transition: width 0.2s ease, background-color 0.2s ease;
 }
 
@@ -2416,11 +2428,10 @@ html.apgo-event-gift-lock { overflow: hidden; }
   border-radius: 4px;
 }
 
-/* Arrows: mouse devices only, shown on hover. Centred on the image, which
-   sits 28px above the bottom of the carousel (the dots row). */
+/* Arrows: mouse devices only, shown on hover. Centred on the image. */
 .apgo-ebc__arrow {
   position: absolute;
-  top: calc(50% - 14px);
+  top: 50%;
   z-index: 3;
   display: none;
   place-items: center;
