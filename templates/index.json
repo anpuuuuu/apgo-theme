@@ -55,6 +55,16 @@
         "banner_EieiNf": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/SG_Appreciation_Set.jpg",
+            "link": "shopify://products/apgo-4th-anniversary-appreciation-bundle",
+            "alt": "",
+            "tracking_id": "",
+            "market_visibility": "sg"
+          }
+        },
+        "banner_qUFwaJ": {
+          "type": "banner",
+          "settings": {
             "image": "shopify://shop_images/SG_Aurora.jpg",
             "link": "shopify://products/apgo-4th-anniversary-special-aurora-coating",
             "alt": "",
@@ -110,6 +120,7 @@
         "banner_fAAhJx",
         "banner_jKDii3",
         "banner_EieiNf",
+        "banner_qUFwaJ",
         "banner_BR8QJM",
         "banner_cP3kmR",
         "banner_fjkTng",
