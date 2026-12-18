@@ -44,12 +44,11 @@
     },
     "thank_you_letter": {
       "type": "apgo-event-banner",
-      "name": "APGO Event Banner",
       "blocks": {
         "slide_thank_you_cn": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/APGO_4th_Thank_You_Long_CN.webp",
+            "image": "shopify://shop_images/IMG_0063.png",
             "image_alt": "APGO 四周年：谢谢你对我们的信任。JC 和 APGO 团队的感谢信",
             "link": "",
             "market_visibility": "all",
@@ -61,8 +60,9 @@
       "block_order": [
         "slide_thank_you_cn"
       ],
+      "name": "APGO Event Banner",
       "settings": {
-        "image": "shopify://shop_images/APGO_4th_Thank_You_Long_EN.webp",
+        "image": "shopify://shop_images/IMG_0064.png",
         "image_alt": "Four Years of APGO: thank you for trusting us. A letter from JC and the APGO team",
         "link": "",
         "image_alt_sg": "",
