@@ -42,6 +42,16 @@
             "market_visibility": "my"
           }
         },
+        "banner_BR8QJM": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/MY_Titanium.jpg",
+            "link": "shopify://products/apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
+            "alt": "",
+            "tracking_id": "",
+            "market_visibility": "my"
+          }
+        },
         "banner_jKDii3": {
           "type": "banner",
           "settings": {
@@ -70,16 +80,6 @@
             "alt": "",
             "tracking_id": "",
             "market_visibility": "sg"
-          }
-        },
-        "banner_BR8QJM": {
-          "type": "banner",
-          "settings": {
-            "image": "shopify://shop_images/MY_Titanium.jpg",
-            "link": "shopify://products/apgo-4th-anniversary-special-titanium-crystal-coating-buy-1-get-2-free-nbsp",
-            "alt": "",
-            "tracking_id": "",
-            "market_visibility": "my"
           }
         },
         "banner_cP3kmR": {
@@ -118,10 +118,10 @@
         "banner_P6xryz",
         "banner_yh4HqK",
         "banner_fAAhJx",
+        "banner_BR8QJM",
         "banner_jKDii3",
         "banner_EieiNf",
         "banner_qUFwaJ",
-        "banner_BR8QJM",
         "banner_cP3kmR",
         "banner_fjkTng",
         "banner_UPjzBF"
