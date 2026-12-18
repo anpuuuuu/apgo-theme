@@ -42,6 +42,48 @@
         "interval": 5
       }
     },
+    "thank_you_letter": {
+      "type": "apgo-event-banner",
+      "name": "APGO Event Banner",
+      "blocks": {
+        "slide_thank_you_cn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/APGO_4th_Thank_You_Long_CN.webp",
+            "image_alt": "APGO 四周年：谢谢你对我们的信任。JC 和 APGO 团队的感谢信",
+            "link": "",
+            "market_visibility": "all",
+            "image_alt_sg": "",
+            "link_sg": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_thank_you_cn"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/APGO_4th_Thank_You_Long_EN.webp",
+        "image_alt": "Four Years of APGO: thank you for trusting us. A letter from JC and the APGO team",
+        "link": "",
+        "image_alt_sg": "",
+        "link_sg": "",
+        "desktop_width_percent": 67,
+        "frame_style": "ticket",
+        "split_left_link": "",
+        "split_left_label": "",
+        "split_left_icon": "car",
+        "split_right_link": "",
+        "split_right_label": "",
+        "split_right_icon": "home",
+        "split_left_link_sg": "",
+        "split_right_link_sg": "",
+        "show_split_buttons": false,
+        "split_button_kicker": "Shop",
+        "color_scheme": "",
+        "autoplay": true,
+        "interval": 5
+      }
+    },
     "intro": {
       "type": "apgo-clearance-intro",
       "blocks": {
@@ -310,6 +352,7 @@
   "order": [
     "tape_top",
     "hero",
+    "thank_you_letter",
     "intro",
     "deals",
     "tape_bottom"

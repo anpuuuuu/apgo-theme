@@ -6,7 +6,10 @@
   the dots and arrows, keyboard arrows, auto-rotate and theme-editor block
   selection. Auto-rotate pauses while a mouse is over the carousel, a
   finger is on it or keyboard focus is inside, while it is off screen or
-  the tab is hidden, and never runs with reduced motion. Each
+  the tab is hidden, and never runs with reduced motion. Once the shopper
+  moves it by hand (dot, arrow, keyboard, swipe or sideways trackpad
+  scroll) it stays on their slide: auto-rotate stops for good (owner,
+  2026-12-19, for the 4th Anniversary thank-you letters). Each
   [data-apgo-ebc] on the page runs on its own.
 */
 (function () {
@@ -36,6 +39,7 @@
     var current = 0;
     var timer = null;
     var hold = false;       /* mouse over, keyboard focus inside, or editor block selected */
+    var byHand = false;     /* the shopper moved it: no more auto-rotate */
     var onScreen = true;
     var ignoreScrollUntil = 0;
     var settleTimer = null;
@@ -95,9 +99,14 @@
       }
     }
 
+    function movedByHand() {
+      byHand = true;
+      stop();
+    }
+
     function start() {
       stop();
-      if (!autoplay || hold || !onScreen || document.visibilityState === 'hidden') return;
+      if (!autoplay || byHand || hold || !onScreen || document.visibilityState === 'hidden') return;
       timer = setInterval(function () { go(current + 1); }, interval);
     }
 
@@ -116,31 +125,41 @@
     dots.forEach(function (d) {
       d.addEventListener('click', function () {
         go(parseInt(d.getAttribute('data-apgo-ebc-dot'), 10) || 0);
-        start();
+        movedByHand();
       });
     });
-    if (prev) prev.addEventListener('click', function () { go(current - 1); start(); });
-    if (next) next.addEventListener('click', function () { go(current + 1); start(); });
+    if (prev) prev.addEventListener('click', function () { go(current - 1); movedByHand(); });
+    if (next) next.addEventListener('click', function () { go(current + 1); movedByHand(); });
 
     root.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         go(current - 1);
+        movedByHand();
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         go(current + 1);
+        movedByHand();
       }
     });
 
-    /* Pauses. A swipe restarts the countdown when the finger lifts. */
+    /* Pauses. A finger that rests on it (or scrolls the page up and down)
+       restarts the countdown when it lifts; a sideways swipe ends it. */
     root.addEventListener('pointerenter', function (e) {
       if (e.pointerType === 'mouse') { hold = true; stop(); }
     });
     root.addEventListener('pointerleave', function (e) {
       if (e.pointerType === 'mouse') { hold = false; start(); }
     });
-    track.addEventListener('touchstart', stop, { passive: true });
-    track.addEventListener('touchend', start, { passive: true });
+    var touchLeft = 0;
+    track.addEventListener('touchstart', function () { touchLeft = track.scrollLeft; stop(); }, { passive: true });
+    track.addEventListener('touchend', function () {
+      if (Math.abs(track.scrollLeft - touchLeft) > 10) movedByHand();
+      else start();
+    }, { passive: true });
+    track.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) movedByHand();
+    }, { passive: true });
     root.addEventListener('focusin', function (e) {
       if (isKeyboardFocus(e.target)) { hold = true; stop(); }
     });
