@@ -619,8 +619,8 @@
         "answer": "一般約可使用 8-10 次，仍會依車型大小、每次用量與施工範圍而有所差異。"
       },
       "qa_pb_04": {
-        "question": "APGO 鍍膜效果通常可維持多久？",
-        "answer": "平均約可維持 2 週至 2 個月，實際表現會受停車環境、氣候、洗車頻率與用車條件影響。"
+        "question": "Atomic 濕式鍍膜通常可以維持多久？",
+        "answer": "Atomic 濕式鍍膜每次施工後，效果通常可維持 2 週至 3 個月。實際時間會受日曬雨淋、停車環境和洗車頻率影響。"
       },
       "qa_am_01": {
         "question": "鍍膜建議使用頻率為何？",
@@ -635,20 +635,42 @@
         "answer": "可以，但建議先再以清水沖洗一次。可降低回程附著細砂與灰塵造成的細紋風險，再進行施工。"
       },
       "qa_am_04": {
-        "question": "鍍膜應該濕上還是乾上？",
-        "answer": "需依產品類型判斷。原子系列屬濕上施工；鈦晶與琉璃柚等則屬乾上施工，應在乾燥表面操作。"
+        "question": "鍍膜要濕車還是乾車施工？",
+        "answer": "Atomic Standard、Crystal、Sealing、Glaze 和 Aurora 請在洗車沖水後、車身還濕時施工；Titanium Crystal 和 Atomic Coloured Glaze 則要先把車身完全擦乾再施工。",
+        "link_1_title": "Titanium Crystal",
+        "link_1_text": "乾式施工：先把車身完全擦乾",
+        "link_2_title": "Atomic Coloured Glaze",
+        "link_2_text": "乾式施工，與濕式的 Atomic Glaze 不同"
       },
       "qa_am_05": {
         "question": "為什麼鍍膜後還是會有灰塵或水珠？",
         "answer": "灰塵與水分受靜電及環境因素影響，無法完全避免。鍍膜可改善附著狀態，使其較不易黏附、後續更容易清潔。"
       },
       "qa_ps_01": {
-        "question": "第一次 DIY 鍍膜建議從哪款開始？",
-        "answer": "新手通常建議先從原子微晶或原子封體等濕上產品入門，施工容錯率較高，也能兼顧日常防護表現。"
+        "question": "第一次 DIY 鍍膜，該先試哪一款？",
+        "answer": "Atomic Crystal 和 Atomic Sealing 都是洗車沖水後、車身還濕時施工。依你最在意的效果選擇：",
+        "link_1_title": "想讓水珠更容易滾落",
+        "link_1_text": "查看 Atomic Crystal",
+        "link_2_title": "經常洗車",
+        "link_2_text": "查看 Atomic Sealing"
       },
       "qa_ps_02": {
         "question": "原子系列各款鍍膜的主要差異是什麼？",
-        "answer": "原子（橙色）為基礎版；微晶（深綠）強化疏水與防塵；封體（褐色）提升持久與耐洗；原子柚（淺綠）為全方位升級；極光（淺藍）為原子系列中整體性能最強版本。"
+        "answer": "五款 Atomic 鍍膜都是洗車沖水後、車身還濕時施工。依你最在意的效果挑選："
+      },
+      "qa_8LkRDQ": {
+        "question": "原子系列各款鍍膜的主要差異是什麼？",
+        "answer": "五款 Atomic 鍍膜都是洗車沖水後、車身還濕時施工。依你最在意的效果挑選：",
+        "link_1_title": "Atomic Standard（橙色）",
+        "link_1_text": "日常亮澤、潑水",
+        "link_2_title": "Atomic Crystal（深綠）",
+        "link_2_text": "加強潑水",
+        "link_3_title": "Atomic Sealing（褐色）",
+        "link_3_text": "經常洗車、重視耐洗",
+        "link_4_title": "Atomic Glaze（淺綠）",
+        "link_4_text": "重視漆面光澤",
+        "link_5_title": "Aurora（淺藍）",
+        "link_5_text": "兼顧光澤、潑水及抗塵"
       },
       "qa_ps_03": {
         "question": "乾上鍍膜與濕上鍍膜有何不同？",

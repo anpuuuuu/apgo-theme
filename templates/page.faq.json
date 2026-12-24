@@ -47,8 +47,8 @@
           "type": "qa",
           "settings": {
             "category_key": "product-basics",
-            "question": "How long does APGO coating typically last?",
-            "answer": "<p>Typical durability ranges from about 2 weeks to 2 months. Actual performance depends on weather exposure, parking conditions, wash frequency, and daily driving environment.</p>"
+            "question": "How long does an Atomic wet-apply coating last?",
+            "answer": "<p>Each application of an Atomic wet-apply coating typically lasts <strong>2 weeks to 3 months</strong>. The actual duration depends on weather exposure, where you park and how often you wash your car.</p>"
           }
         },
         "category_application_maintenance": {
@@ -86,8 +86,15 @@
           "type": "qa",
           "settings": {
             "category_key": "application-maintenance",
-            "question": "Should coating be applied on a wet or dry surface?",
-            "answer": "<p>It depends on product type. The Atomic series is designed for wet application, while dry-application ranges such as Titanium and Atomic Coloured Glaze are intended for dry surfaces.</p>"
+            "question": "Should my car be wet or dry?",
+            "answer": "<p>Apply Atomic Standard, Crystal, Sealing, Glaze and Aurora while the car is still wet after rinsing. For Titanium Crystal and Atomic Coloured Glaze, dry the car completely first.</p>",
+            "links_style": "list",
+            "product_1": "apgo-atomic-titanium-crystal-car-nano-coating-premium",
+            "title_1": "Titanium Crystal",
+            "text_1": "Dry application: dry the car completely first",
+            "product_2": "atomic-coloured-glaze",
+            "title_2": "Atomic Coloured Glaze",
+            "text_2": "Dry application. Not the same as Atomic Glaze, which goes on wet"
           }
         },
         "qa_am_05": {
@@ -109,8 +116,16 @@
           "type": "qa",
           "settings": {
             "category_key": "product-selection",
-            "question": "Which APGO coating is recommended for first-time DIY users?",
-            "answer": "<p>For beginners, we usually recommend Atomic Crystal Coating or Atomic Sealing Coating because these wet-application formulas are easier to handle and provide reliable performance in daily use.</p>"
+            "question": "Which coating should I try first?",
+            "answer": "<p>Both Atomic Crystal and Atomic Sealing go on while your car is still wet after rinsing. Choose based on what matters most to you.</p>",
+            "open_by_default": true,
+            "links_style": "cards",
+            "product_1": "apgo-atomic-crystal-car-nano-coating",
+            "title_1": "I want water to bead and roll off.",
+            "text_1": "View Atomic Crystal",
+            "product_2": "apgo-atomic-sealing-car-nano-coating",
+            "title_2": "I wash my car often.",
+            "text_2": "View Atomic Sealing"
           }
         },
         "qa_8LkRDQ": {
@@ -118,7 +133,23 @@
           "settings": {
             "category_key": "product-selection",
             "question": "What are the main differences in the Atomic coating series?",
-            "answer": "<p>Atomic Car Nano Coating (Orange): Our basic version<br/><br/>Atomic Crystal Car Nano Coating (Dark Green): Upgraded version, improved dust resistance and hydrophobicity<br/><br/>Atomic Sealing Car Nano Coating (Brown): Upgraded version, improved durability and wash resistance<br/><br/>Atomic Glaze Car Nano Coating (Light Green): Comprehensive upgrade, upgraded in all aspect<br/><br/>Atomic Aurora Coating (Light Blue): Our latest coating in the atomic series coating.  It is the strongest in the atomic coating series and has 6 stars across all functions.</p>"
+            "answer": "<p>All five go on while your car is still wet after rinsing. Pick the one that matches what you want most:</p>",
+            "links_style": "list",
+            "product_1": "apgo-atomic-car-nano-coating-standard",
+            "title_1": "Atomic Standard (orange)",
+            "text_1": "Everyday gloss and water beading",
+            "product_2": "apgo-atomic-crystal-car-nano-coating",
+            "title_2": "Atomic Crystal (dark green)",
+            "text_2": "Stronger water repellency",
+            "product_3": "apgo-atomic-sealing-car-nano-coating",
+            "title_3": "Atomic Sealing (brown)",
+            "text_3": "Better resistance to frequent washing",
+            "product_4": "apgo-atomic-glaze-car-nano-coating",
+            "title_4": "Atomic Glaze (light green)",
+            "text_4": "A richer, glossier finish",
+            "product_5": "apgo-aurora-car-nano-coating-premium",
+            "title_5": "Aurora (light blue)",
+            "text_5": "Deep gloss, water beading and dust resistance"
           }
         },
         "qa_ps_03": {
@@ -201,6 +232,11 @@
         }
       },
       "block_order": [
+        "category_product_selection",
+        "qa_ps_01",
+        "qa_8LkRDQ",
+        "qa_ps_03",
+        "qa_ps_04",
         "category_product_basics",
         "qa_pb_01",
         "qa_pb_02",
@@ -212,11 +248,6 @@
         "qa_am_03",
         "qa_am_04",
         "qa_am_05",
-        "category_product_selection",
-        "qa_ps_01",
-        "qa_8LkRDQ",
-        "qa_ps_03",
-        "qa_ps_04",
         "category_shipping_orders",
         "qa_so_01",
         "qa_so_02",
@@ -227,8 +258,12 @@
         "qa_sp_05"
       ],
       "settings": {
-        "heading": "F.A.Q.",
-        "color_scheme": "scheme-1"
+        "heading": "APGO Car Coating FAQ",
+        "color_scheme": "scheme-1",
+        "heading_tag": "h1",
+        "intro": "Find the right coating, learn how to apply it and get help with your order.",
+        "fallback_collection": "atomic-coating-series",
+        "fallback_label": "See all car coatings"
       }
     },
     "apgo_whatsapp_contact_JqDY7a": {

@@ -1,0 +1,218 @@
+{%- comment -%}
+  Award recognition text for the Golden Bull award page (2026-12, SEO/GEO
+  batch 2): eyebrow, the page's one H1, a short paragraph and a button to
+  the organiser's official winners list (opens in a new tab). It sits
+  between the hero banner (which links to #award-recognition) and the
+  photo gallery, styled like the gallery panel on body.apgo-golden-bull-page.
+
+  Only state what the organiser lists: the company won. No product claims,
+  ranks or award categories here.
+{%- endcomment -%}
+{%- liquid
+  assign anchor = section.settings.anchor_id | default: 'award-recognition' | handleize
+  assign heading_tag = 'h2'
+  if section.settings.heading_tag == 'h1'
+    assign heading_tag = 'h1'
+  endif
+-%}
+
+<section id="{{ anchor }}" class="apgo-award-rec" aria-labelledby="{{ anchor }}-title">
+  <div class="apgo-award-rec__panel">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="apgo-award-rec__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <{{ heading_tag }} id="{{ anchor }}-title" class="apgo-award-rec__title">
+      {{- section.settings.heading | escape -}}
+    </{{ heading_tag }}>
+    {%- if section.settings.text != blank -%}
+      <div class="apgo-award-rec__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <a
+        class="apgo-award-rec__btn"
+        href="{{ section.settings.button_link }}"
+        target="_blank"
+        rel="noopener"
+      >
+        {{- section.settings.button_label | escape -}}
+        <span aria-hidden="true">&#8599;</span>
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .apgo-award-rec {
+    padding: 12px 0;
+    scroll-margin-top: 120px;
+  }
+
+  .apgo-award-rec__panel {
+    width: 100%;
+    margin-inline: auto;
+    padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px);
+    text-align: center;
+    background: var(--apgo-event-panel-bg-gradient, #050505);
+    border: 1px solid rgba(242, 227, 179, 0.46);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 252, 237, 0.09),
+      0 18px 44px rgba(0, 0, 0, 0.42);
+    box-sizing: border-box;
+  }
+
+  .apgo-award-rec__eyebrow {
+    margin: 0 0 14px;
+    color: var(--apgo-award-gold-core, #e3b34d);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .apgo-award-rec__title {
+    max-width: 650px;
+    margin: 0 auto 18px;
+    color: var(--apgo-award-gold-core, #e3b34d);
+    background: var(--apgo-event-heading-gradient, linear-gradient(90deg, #d8bf7a, #fffced 48%, #e3b34d));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(26px, 3.6vw, 40px);
+    font-weight: 800;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .apgo-award-rec__text {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #ece7da;
+    font-size: clamp(15px, 1.5vw, 17px);
+    font-weight: 500;
+    line-height: 1.75;
+  }
+
+  .apgo-award-rec__text p {
+    margin: 0;
+  }
+
+  .apgo-award-rec__text p + p {
+    margin-top: 12px;
+  }
+
+  .apgo-award-rec a.apgo-award-rec__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    margin-top: 26px;
+    padding: 0 30px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d8bf7a, #f6e7b0 50%, #e3b34d);
+    color: #0b0b0b;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: filter 0.2s ease;
+  }
+
+  .apgo-award-rec a.apgo-award-rec__btn:hover {
+    filter: brightness(1.08);
+  }
+
+  .apgo-award-rec a.apgo-award-rec__btn:focus-visible {
+    outline: 2px solid #f6e7b0;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 750px) {
+    .apgo-award-rec__panel {
+      width: var(--apgo-event-content-desktop-width, 67%);
+    }
+  }
+
+  @media (max-width: 749px) {
+    .apgo-award-rec {
+      padding: 10px 0;
+    }
+
+    .apgo-award-rec__panel {
+      padding: 28px 20px;
+    }
+
+    .apgo-award-rec a.apgo-award-rec__btn {
+      display: flex;
+      width: 100%;
+      padding: 0 16px;
+      font-size: 15px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "APGO Award recognition",
+  "tag": "section",
+  "class": "section apgo-award-rec-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Banners can link here with #award-recognition.",
+      "default": "award-recognition"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above the heading",
+      "default": "MALAYSIA · 2026"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "APGO Malaysia Wins a Golden Bull Award"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "info": "H1 when this is the page's main heading (one H1 per page).",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>APGO SDN BHD is among the 2026 Golden Bull Award winners in Malaysia.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "See the official winners list"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Opens in a new tab."
+    }
+  ],
+  "presets": [
+    {
+      "name": "APGO Award recognition"
+    }
+  ]
+}
+{% endschema %}

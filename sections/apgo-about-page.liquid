@@ -167,6 +167,9 @@
               <p class="apgo-about2-story__year">{{ block.settings.year | escape }}</p>
               <h3>{{ block.settings.title | escape }}</h3>
               <p class="apgo-about2-story__text">{{ block.settings.text | escape }}</p>
+              {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                <a class="apgo-about2-story__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ol>
@@ -394,6 +397,8 @@
   .apgo-about2-story__year { color: #f08418; font-size: 32px; font-weight: 800; line-height: 1.4; }
   .apgo-about2-story__item h3 { margin: 6px 0 8px; font-size: 19px; }
   .apgo-about2-story__text { font-size: 15px; font-weight: 500; line-height: 1.7; color: #c9c9c9; }
+  .apgo-about2 a.apgo-about2-story__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 6px; color: #f08418; font-size: 15px; font-weight: 700; text-decoration: none; }
+  .apgo-about2 a.apgo-about2-story__link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   .apgo-about2-head-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; }
   .apgo-about2 a.apgo-about2-more { color: #f08418; font-size: 16px; font-weight: 700; text-decoration: none; }
@@ -560,7 +565,9 @@
         { "type": "text", "id": "year", "label": "Year" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "textarea", "id": "text", "label": "Text" },
-        { "type": "checkbox", "id": "highlight", "label": "Highlight", "default": false }
+        { "type": "checkbox", "id": "highlight", "label": "Highlight", "default": false },
+        { "type": "url", "id": "link", "label": "Link (optional)" },
+        { "type": "text", "id": "link_label", "label": "Link label", "info": "The link shows only when both the link and its label are filled in." }
       ]
     },
     {

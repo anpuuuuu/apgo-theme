@@ -629,8 +629,8 @@
         "answer": "As a general guideline, one bottle can be used approximately 8-10 times, depending on vehicle size, application amount, and coverage area."
       },
       "qa_pb_04": {
-        "question": "How long does APGO coating typically last?",
-        "answer": "Typical durability ranges from about 2 weeks to 2 months. Actual performance depends on weather exposure, parking conditions, wash frequency, and daily driving environment."
+        "question": "How long does an Atomic wet-apply coating last?",
+        "answer": "Each application of an Atomic wet-apply coating typically lasts 2 weeks to 3 months. The actual duration depends on weather exposure, where you park and how often you wash your car."
       },
       "qa_am_01": {
         "question": "How often should I apply coating?",
@@ -645,20 +645,42 @@
         "answer": "Yes, but we recommend rinsing once more with clean water before application. This helps remove fine dust picked up during the drive back and reduces the risk of micro-scratches."
       },
       "qa_am_04": {
-        "question": "Should coating be applied on a wet or dry surface?",
-        "answer": "It depends on product type. The Atomic series is designed for wet application, while dry-application ranges such as Titanium and Atomic Coloured Glaze are intended for dry surfaces."
+        "question": "Should my car be wet or dry?",
+        "answer": "Apply Atomic Standard, Crystal, Sealing, Glaze and Aurora while the car is still wet after rinsing. For Titanium Crystal and Atomic Coloured Glaze, dry the car completely first.",
+        "link_1_title": "Titanium Crystal",
+        "link_1_text": "Dry application: dry the car completely first",
+        "link_2_title": "Atomic Coloured Glaze",
+        "link_2_text": "Dry application. Not the same as Atomic Glaze, which goes on wet"
       },
       "qa_am_05": {
         "question": "Why do I still see some dust and water droplets after coating?",
         "answer": "Dust and water cannot be fully eliminated due to static and environmental factors. Coating improves surface behavior so contaminants are less likely to stick firmly and are easier to clean during regular maintenance."
       },
       "qa_ps_01": {
-        "question": "Which APGO coating is recommended for first-time DIY users?",
-        "answer": "For beginners, we usually recommend Atomic Crystal Coating or Atomic Sealing Coating because these wet-application formulas are easier to handle and provide reliable performance in daily use."
+        "question": "Which coating should I try first?",
+        "answer": "Both Atomic Crystal and Atomic Sealing go on while your car is still wet after rinsing. Choose based on what matters most to you.",
+        "link_1_title": "I want water to bead and roll off.",
+        "link_1_text": "View Atomic Crystal",
+        "link_2_title": "I wash my car often.",
+        "link_2_text": "View Atomic Sealing"
       },
       "qa_ps_02": {
         "question": "What are the main differences in the Atomic coating series?",
-        "answer": "Atomic (Orange) is the baseline version; Crystal (Dark Green) improves hydrophobicity and dust resistance; Sealing (Brown) enhances durability and wash resistance; Glaze (Light Green) is an all-round upgrade; Aurora (Light Blue) is the strongest option in the Atomic series."
+        "answer": "All five go on while your car is still wet after rinsing. Pick the one that matches what you want most:"
+      },
+      "qa_8LkRDQ": {
+        "question": "What are the main differences in the Atomic coating series?",
+        "answer": "All five go on while your car is still wet after rinsing. Pick the one that matches what you want most:",
+        "link_1_title": "Atomic Standard (orange)",
+        "link_1_text": "Everyday gloss and water beading",
+        "link_2_title": "Atomic Crystal (dark green)",
+        "link_2_text": "Stronger water repellency",
+        "link_3_title": "Atomic Sealing (brown)",
+        "link_3_text": "Better resistance to frequent washing",
+        "link_4_title": "Atomic Glaze (light green)",
+        "link_4_text": "A richer, glossier finish",
+        "link_5_title": "Aurora (light blue)",
+        "link_5_text": "Deep gloss, water beading and dust resistance"
       },
       "qa_ps_03": {
         "question": "What is the difference between dry-application and wet-application coatings?",

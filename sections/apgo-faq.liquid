@@ -1,12 +1,38 @@
+{%- comment -%}
+  FAQ page. One heading (h1 on the FAQ page template, h2 elsewhere), an
+  optional intro, then categories (h2 under an h1 heading, h3 otherwise)
+  with questions that open and close.
+
+  Question and answer text: a translation under apgo_faq.qas.<block id> in
+  the locale files wins over the block settings (2026-12 change kept that).
+
+  A question can show up to five product links under its answer
+  (product_N with title_N and text_N; "cards" = two big choices side by
+  side, "list" = one row per product). The links are real <a> tags in the
+  page HTML. When the shopper's market can't buy a product, its link goes
+  to the fallback collection instead (or is left out when none is set).
+  Link text can be translated with apgo_faq.qas.<block id>.link_N_title /
+  link_N_text; without a translation the block settings are used.
+{%- endcomment -%}
 {% liquid
   assign categories = section.blocks | where: 'type', 'category'
   assign qas = section.blocks | where: 'type', 'qa'
+  assign heading_tag = 'h2'
+  assign group_tag = 'h3'
+  if section.settings.heading_tag == 'h1'
+    assign heading_tag = 'h1'
+    assign group_tag = 'h2'
+  endif
+  assign fallback_collection = section.settings.fallback_collection
 %}
 
 <section class="apgo-faq" id="apgo-faq-{{ section.id }}" data-faq-section>
   <div class="apgo-faq__container">
     {% if section.settings.heading != blank %}
-      <h2 class="apgo-faq__heading">{{ section.settings.heading }}</h2>
+      <{{ heading_tag }} class="apgo-faq__heading">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+    {% endif %}
+    {% if section.settings.intro != blank %}
+      <p class="apgo-faq__intro">{{ section.settings.intro | escape }}</p>
     {% endif %}
 
     <div class="faq-mobile-submenu-bar">
@@ -101,7 +127,7 @@
           {% endif %}
 
           <section class="apgo-faq__group" id="faq-category-{{ section.id }}-{{ category_anchor }}" data-faq-group>
-            <h3 class="apgo-faq__group-title">{{ category_title_translated }}</h3>
+            <{{ group_tag }} class="apgo-faq__group-title">{{ category_title_translated }}</{{ group_tag }}>
 
             <div class="apgo-faq__qa-list">
               {% assign has_qa = false %}
@@ -126,12 +152,84 @@
                   {% if qa_answer_translated_lc contains 'translation missing' or qa_answer_translated == qa_answer_locale_key %}
                     {% assign qa_answer_translated = qa.settings.answer %}
                   {% endif %}
+                  {%- assign qa_open = qa.settings.open_by_default -%}
+                  {%- capture qa_links -%}
+                    {%- for n in (1..5) -%}
+                      {%- liquid
+                        assign link_key = 'product_' | append: n
+                        assign link_product = qa.settings[link_key]
+                        assign link_key = 'title_' | append: n
+                        assign link_title = qa.settings[link_key] | escape
+                        assign link_key = 'text_' | append: n
+                        assign link_text = qa.settings[link_key] | escape
+
+                        assign link_locale_key = 'apgo_faq.qas.' | append: qa.id | append: '.link_' | append: n | append: '_title'
+                        assign link_translated = link_locale_key | t
+                        assign link_translated_lc = link_translated | downcase
+                        unless link_translated_lc contains 'translation missing' or link_translated == link_locale_key
+                          assign link_title = link_translated
+                        endunless
+                        assign link_locale_key = 'apgo_faq.qas.' | append: qa.id | append: '.link_' | append: n | append: '_text'
+                        assign link_translated = link_locale_key | t
+                        assign link_translated_lc = link_translated | downcase
+                        unless link_translated_lc contains 'translation missing' or link_translated == link_locale_key
+                          assign link_text = link_translated
+                        endunless
+
+                        assign link_href = ''
+                        assign link_fallback = false
+                        if link_product != blank and link_product.available
+                          assign link_href = link_product.url
+                        elsif link_product != blank and fallback_collection != blank
+                          assign link_href = fallback_collection.url
+                          assign link_fallback = true
+                          if qa.settings.links_style == 'cards'
+                            assign link_text = section.settings.fallback_label | escape
+                          endif
+                        endif
+                      -%}
+                      {%- if link_href != blank and link_title != blank -%}
+                        <li>
+                          <a class="apgo-faq__link" href="{{ link_href }}"{% if link_fallback %} data-faq-fallback{% endif %}>
+                            <span class="apgo-faq__link-title">{{ link_title }}</span>
+                            {%- if link_text != blank -%}
+                              <span class="apgo-faq__link-text">{{ link_text }}</span>
+                            {%- endif -%}
+                            <span class="apgo-faq__link-arrow" aria-hidden="true">&rarr;</span>
+                          </a>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endcapture -%}
                   <article class="apgo-faq__qa-item">
-                    <button class="apgo-faq__question" type="button" aria-expanded="false" data-faq-question>
+                    <button
+                      class="apgo-faq__question"
+                      type="button"
+                      id="faq-q-{{ qa.id }}"
+                      aria-expanded="{% if qa_open %}true{% else %}false{% endif %}"
+                      aria-controls="faq-a-{{ qa.id }}"
+                      data-faq-question
+                    >
                       <span class="apgo-faq__question-text">{{ qa_question_translated }}</span>
                       <span class="apgo-faq__icon" aria-hidden="true"></span>
                     </button>
-                    <div class="apgo-faq__answer rte" data-faq-answer hidden>{{ qa_answer_translated }}</div>
+                    <div
+                      class="apgo-faq__answer{% if qa_open %} is-open{% endif %}"
+                      id="faq-a-{{ qa.id }}"
+                      data-faq-answer
+                      {% if qa_open %}
+                        style="max-height: none;"
+                      {% else %}
+                        hidden
+                      {% endif %}
+                    >
+                      <div class="apgo-faq__answer-text rte">{{ qa_answer_translated }}</div>
+                      {%- if qa_links != blank -%}
+                        <ul class="apgo-faq__links apgo-faq__links--{% if qa.settings.links_style == 'cards' %}cards{% else %}list{% endif %}" role="list">
+                          {{- qa_links -}}
+                        </ul>
+                      {%- endif -%}
+                    </div>
                   </article>
                 {% endif %}
               {% endfor %}
@@ -166,8 +264,19 @@
     margin: 0 0 28px;
     text-align: center;
     font-size: clamp(1.75rem, 2.2vw, 2.25rem);
+    font-weight: 800;
     line-height: 1.2;
     color: #f08418;
+  }
+
+  .apgo-faq__intro {
+    max-width: 640px;
+    margin: -14px auto 32px;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #d6d6d6;
   }
 
   .faq-mobile-submenu-bar {
@@ -292,6 +401,93 @@
     opacity: 1;
   }
 
+  .apgo-faq__links {
+    list-style: none;
+    margin: 16px 0 6px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .apgo-faq__links--cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .apgo-faq__links li {
+    margin: 0;
+  }
+
+  .apgo-faq a.apgo-faq__link {
+    display: grid;
+    grid-template-columns: minmax(150px, 34%) minmax(0, 1fr) auto;
+    grid-template-areas: 'title text arrow';
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 4px;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid #2f2f2f;
+    border-radius: 12px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .apgo-faq a.apgo-faq__link:hover,
+  .apgo-faq a.apgo-faq__link:focus-visible {
+    border-color: #f08418;
+    background: #1a1a1a;
+  }
+
+  .apgo-faq a.apgo-faq__link:focus-visible {
+    outline: 2px solid #f08418;
+    outline-offset: 2px;
+  }
+
+  .apgo-faq__link-title {
+    grid-area: title;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #f08418;
+  }
+
+  .apgo-faq__link-text {
+    grid-area: text;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #e6e6e6;
+  }
+
+  .apgo-faq__link-arrow {
+    grid-area: arrow;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f08418;
+  }
+
+  .apgo-faq__links--cards a.apgo-faq__link {
+    height: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'title title' 'text arrow';
+    align-items: end;
+    row-gap: 10px;
+    padding: 16px 18px;
+    box-sizing: border-box;
+  }
+
+  .apgo-faq__links--cards .apgo-faq__link-title {
+    align-self: start;
+    font-size: 1.05rem;
+    color: #ffffff;
+  }
+
+  .apgo-faq__links--cards .apgo-faq__link-text {
+    font-weight: 800;
+    color: #f08418;
+  }
+
   .apgo-faq__empty {
     margin: 0;
     color: #cccccc;
@@ -309,6 +505,21 @@
 
     .apgo-faq__sidebar {
       position: static;
+    }
+  }
+
+  @media screen and (max-width: 640px) {
+    .apgo-faq__links--cards {
+      grid-template-columns: 1fr;
+    }
+
+    .apgo-faq a.apgo-faq__link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'title arrow' 'text arrow';
+    }
+
+    .apgo-faq__links--cards a.apgo-faq__link {
+      grid-template-areas: 'title title' 'text arrow';
     }
   }
 
@@ -460,6 +671,10 @@
       function closeAnswer(button, answer) {
         if (!button || !answer) return;
         button.setAttribute('aria-expanded', 'false');
+        // An open answer has no height limit (it may hold wrapped links), so
+        // pin its current height first; otherwise it would snap shut.
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        void answer.offsetHeight;
         answer.classList.remove('is-open');
         answer.style.maxHeight = '0px';
         setTimeout(function () {
@@ -473,6 +688,9 @@
         answer.classList.add('is-open');
         button.setAttribute('aria-expanded', 'true');
         answer.style.maxHeight = answer.scrollHeight + 'px';
+        setTimeout(function () {
+          if (answer.classList.contains('is-open')) answer.style.maxHeight = 'none';
+        }, 300);
       }
 
       questionButtons.forEach(function (button) {
@@ -608,6 +826,19 @@
         updateActiveNavOnScroll();
       }
 
+      // Arriving with a category link (#faq-category-…): land on that
+      // category below the sticky header, not on the open first question.
+      if (window.location.hash.length > 1) {
+        var hashTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (hashTarget && section.contains(hashTarget)) {
+          window.addEventListener('load', function () {
+            var hashTop = hashTarget.getBoundingClientRect().top + window.scrollY - scrollOffset;
+            window.scrollTo(0, Math.max(hashTop, 0));
+            if (hashTarget.hasAttribute('data-faq-group')) setActiveLinkById('#' + hashTarget.id);
+          });
+        }
+      }
+
       section.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
           setDrawerOpen(false);
@@ -634,6 +865,34 @@
       "id": "heading",
       "label": "Section heading",
       "default": "F.A.Q."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "info": "Use H1 only on the FAQ page itself (one H1 per page). Categories become H2 under an H1.",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h1", "label": "H1 (FAQ page)" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro under the heading"
+    },
+    {
+      "type": "collection",
+      "id": "fallback_collection",
+      "label": "Fallback collection for product links",
+      "info": "Product links in answers go here when the shopper's market can't buy that product. Leave empty to hide those links."
+    },
+    {
+      "type": "text",
+      "id": "fallback_label",
+      "label": "Fallback link text (choice cards)",
+      "default": "See all car coatings"
     },
     {
       "type": "color_scheme",
@@ -684,7 +943,42 @@
           "id": "answer",
           "label": "Answer",
           "default": "<p>Use this area to provide a clear answer for your customers.</p>"
-        }
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open when the page loads",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Product links under the answer"
+        },
+        {
+          "type": "select",
+          "id": "links_style",
+          "label": "Link style",
+          "options": [
+            { "value": "list", "label": "List (one row per product)" },
+            { "value": "cards", "label": "Choice cards (side by side)" }
+          ],
+          "default": "list"
+        },
+        { "type": "product", "id": "product_1", "label": "Product 1" },
+        { "type": "text", "id": "title_1", "label": "Product 1 title" },
+        { "type": "text", "id": "text_1", "label": "Product 1 text" },
+        { "type": "product", "id": "product_2", "label": "Product 2" },
+        { "type": "text", "id": "title_2", "label": "Product 2 title" },
+        { "type": "text", "id": "text_2", "label": "Product 2 text" },
+        { "type": "product", "id": "product_3", "label": "Product 3" },
+        { "type": "text", "id": "title_3", "label": "Product 3 title" },
+        { "type": "text", "id": "text_3", "label": "Product 3 text" },
+        { "type": "product", "id": "product_4", "label": "Product 4" },
+        { "type": "text", "id": "title_4", "label": "Product 4 title" },
+        { "type": "text", "id": "text_4", "label": "Product 4 text" },
+        { "type": "product", "id": "product_5", "label": "Product 5" },
+        { "type": "text", "id": "title_5", "label": "Product 5 title" },
+        { "type": "text", "id": "text_5", "label": "Product 5 text" }
       ]
     }
   ],

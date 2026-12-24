@@ -62,8 +62,8 @@
       "name": "APGO Event Banner",
       "settings": {
         "image": "shopify://shop_images/celebrating_our_1.png",
-        "image_alt": "APGO Golden Bull Award",
-        "link": "#golden-bull-promos",
+        "image_alt": "APGO is honoured to receive the Golden Bull Award. Your trust, our gratitude: celebrating this milestone with you.",
+        "link": "#award-recognition",
         "desktop_width_percent": 67,
         "frame_style": "none",
         "color_scheme": "",
@@ -348,7 +348,7 @@
           "type": "portrait",
           "settings": {
             "image": "shopify://shop_images/IMG_4802.heic",
-            "alt_text": "111",
+            "alt_text": "APGO team member with the Golden Bull Award trophy at the 2026 award night",
             "caption": ""
           }
         },
@@ -486,7 +486,7 @@
       "settings": {
         "heading": "OUR GOLDEN MOMENT",
         "main_image": "shopify://shop_images/GBA26_GroupPic1.jpg",
-        "main_alt": "",
+        "main_alt": "The APGO Malaysia team on stage with the Golden Bull Award 2026 trophy",
         "main_caption": "",
         "portrait_heading": "AWARD NIGHT",
         "landscape_heading": "",
@@ -506,7 +506,7 @@
       "name": "APGO Event Banner",
       "settings": {
         "image": "shopify://shop_images/footer_2.png",
-        "image_alt": "",
+        "image_alt": "Achievement unlocked: this success belongs to you. Thank you for your trust and support!",
         "link": "",
         "desktop_width_percent": 67,
         "frame_style": "none",
@@ -514,12 +514,25 @@
         "autoplay": true,
         "interval": 5
       }
+    },
+    "apgo_award_recognition": {
+      "type": "apgo-award-recognition",
+      "settings": {
+        "anchor_id": "award-recognition",
+        "eyebrow": "MALAYSIA · 2026",
+        "heading": "APGO Malaysia Wins a Golden Bull Award",
+        "heading_tag": "h1",
+        "text": "<p>APGO SDN BHD is among the 2026 Golden Bull Award winners in Malaysia. Thank you to the car owners who have trusted us since APGO Malaysia was established in Kuala Lumpur in 2022.</p>",
+        "button_label": "See the official winners list",
+        "button_link": "https://goldenbullaward.com/winners/my-hall-of-fame/malaysia-2026/"
+      }
     }
   },
   "order": [
     "main",
     "apgo_event_banner_jRgaPP",
     "apgo_event_collection_grid_n3e6dm",
+    "apgo_award_recognition",
     "apgo_gallery_TYBKmf",
     "apgo_event_banner_jBTfGT"
   ]

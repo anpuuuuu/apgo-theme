@@ -1,0 +1,245 @@
+{
+  "desktop-chrome /pages/faq": {
+    "title": "FAQ – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/faq",
+    "h1": [],
+    "h2": [
+      "F.A.Q.",
+      "Chat with us on WhatsApp"
+    ],
+    "faqQuestions": 19,
+    "faqCategories": 5,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [],
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 1440,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "desktop-chrome /pages/golden-bull-award": {
+    "title": "Golden bull award – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/golden-bull-award",
+    "h1": [],
+    "h2": [
+      "★ OUR GOLDEN MOMENT ★"
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": "#golden-bull-promos",
+    "storyLinks": [],
+    "emptyAlts": 10,
+    "layout": {
+      "vw": 1440,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "desktop-chrome /pages/about-us": {
+    "title": "About APGO – Taiwan DIY Car Care Brand in Malaysia – APGO.MY",
+    "description": "APGO is a Taiwan DIY car care brand making car nano coatings in its own factory since 2017. APGO Malaysia (APGO SDN. BHD.) serves Malaysia and Singapore.",
+    "canonical": "https://apgo.my/pages/about-us",
+    "h1": [
+      "About APGO"
+    ],
+    "h2": [
+      "Built to electronics standards. Made for DIY.",
+      "Wet or dry application?",
+      "From electronics to car care, since 2007",
+      "Everything to wash, protect and restore your car",
+      "Your local APGO team",
+      "Questions about APGO",
+      "New to coating? Start with the Atomic Coating Starter Pack."
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [],
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 1440,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "iphone15-safari /pages/faq": {
+    "title": "FAQ – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/faq",
+    "h1": [],
+    "h2": [
+      "F.A.Q.",
+      "Chat with us on WhatsApp"
+    ],
+    "faqQuestions": 19,
+    "faqCategories": 5,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [],
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 393,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "iphone15-safari /pages/golden-bull-award": {
+    "title": "Golden bull award – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/golden-bull-award",
+    "h1": [],
+    "h2": [
+      "★ OUR GOLDEN MOMENT ★"
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": "#golden-bull-promos",
+    "storyLinks": [],
+    "emptyAlts": 10,
+    "layout": {
+      "vw": 393,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "iphone15-safari /pages/about-us": {
+    "title": "About APGO – Taiwan DIY Car Care Brand in Malaysia – APGO.MY",
+    "description": "APGO is a Taiwan DIY car care brand making car nano coatings in its own factory since 2017. APGO Malaysia (APGO SDN. BHD.) serves Malaysia and Singapore.",
+    "canonical": "https://apgo.my/pages/about-us",
+    "h1": [
+      "About APGO"
+    ],
+    "h2": [
+      "Built to electronics standards. Made for DIY.",
+      "Wet or dry application?",
+      "From electronics to car care, since 2007",
+      "Everything to wash, protect and restore your car",
+      "Your local APGO team",
+      "Questions about APGO",
+      "New to coating? Start with the Atomic Coating Starter Pack."
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [],
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 393,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "android-chrome /pages/faq": {
+    "title": "FAQ – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/faq",
+    "h1": [],
+    "h2": [
+      "F.A.Q.",
+      "Chat with us on WhatsApp"
+    ],
+    "faqQuestions": 19,
+    "faqCategories": 5,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [],
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 360,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "android-chrome /pages/golden-bull-award": {
+    "title": "Golden bull award – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/golden-bull-award",
+    "h1": [],
+    "h2": [
+      "★ OUR GOLDEN MOMENT ★"
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": "#golden-bull-promos",
+    "storyLinks": [],
+    "emptyAlts": 10,
+    "layout": {
+      "vw": 360,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "android-chrome /pages/about-us": {
+    "title": "About APGO – Taiwan DIY Car Care Brand in Malaysia – APGO.MY",
+    "description": "APGO is a Taiwan DIY car care brand making car nano coatings in its own factory since 2017. APGO Malaysia (APGO SDN. BHD.) serves Malaysia and Singapore.",
+    "canonical": "https://apgo.my/pages/about-us",
+    "h1": [
+      "About APGO"
+    ],
+    "h2": [
+      "Built to electronics standards. Made for DIY.",
+      "Wet or dry application?",
+      "From electronics to car care, since 2007",
+      "Everything to wash, protect and restore your car",
+      "Your local APGO team",
+      "Questions about APGO",
+      "New to coating? Start with the Atomic Coating Starter Pack."
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [],
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 360,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  }
+}
