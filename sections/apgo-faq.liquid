@@ -9,8 +9,9 @@
   A question can show up to five product links under its answer
   (product_N with title_N and text_N; "cards" = two big choices side by
   side, "list" = one row per product). The links are real <a> tags in the
-  page HTML. When the shopper's market can't buy a product, its link goes
-  to the fallback collection instead (or is left out when none is set).
+  page HTML. When the shopper's market can't buy a product (Shopify then
+  returns no product at all), a row that has a title links to the fallback
+  collection instead (or is left out when none is set).
   Link text can be translated with apgo_faq.qas.<block id>.link_N_title /
   link_N_text; without a translation the block settings are used.
 {%- endcomment -%}
@@ -180,7 +181,8 @@
                         assign link_fallback = false
                         if link_product != blank and link_product.available
                           assign link_href = link_product.url
-                        elsif link_product != blank and fallback_collection != blank
+                        elsif link_title != blank and fallback_collection != blank
+                          # A product outside the shopper's market comes back empty, not unavailable.
                           assign link_href = fallback_collection.url
                           assign link_fallback = true
                           if qa.settings.links_style == 'cards'
@@ -341,6 +343,7 @@
     margin: 0 0 16px;
     font-size: 1.5rem;
     line-height: 1.25;
+    letter-spacing: 0.03em;
     color: #f08418;
   }
 

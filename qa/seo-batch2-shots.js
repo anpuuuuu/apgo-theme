@@ -39,6 +39,8 @@ async function scrollThrough(page) {
     for (const p of PAGES) {
       const target = url(p.path, { country: COUNTRY });
       await page.goto(target, { waitUntil: 'load', timeout: 60000 });
+      // The admin preview bar (preview themes only) would cover part of the shot.
+      await page.addStyleTag({ content: '#preview-bar-iframe,#PBarNextFrameWrapper{display:none!important}' }).catch(() => {});
       const title = await page.title();
       if (/captcha|challenge|too many requests|verifying/i.test(title)) throw new Error(`Blocked (${title}), stopping: ${target}`);
       const info = await page.evaluate(() => ({
@@ -54,6 +56,7 @@ async function scrollThrough(page) {
         awardLinks: [...document.querySelectorAll('#award-recognition a')].map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), target: a.target, rel: a.rel })),
         heroLink: document.querySelector('.apgo-event-banner a, [class*=event-banner] a')?.getAttribute('href') || null,
         storyLinks: [...document.querySelectorAll('#apgo-about-story a')].map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href') })),
+        awardWidth: (() => { const p = document.querySelector('.apgo-award-rec__panel'); const h = document.querySelector('.apgo-event-banner__frame, .apgo-event-banner'); const g = document.querySelector('.apgo-gallery'); return p ? { panel: Math.round(p.getBoundingClientRect().width), hero: h && Math.round(h.getBoundingClientRect().width), gallery: g && Math.round(g.getBoundingClientRect().width) } : null; })(),
         emptyAlts: [...document.querySelectorAll('main img')].filter((i) => !i.getAttribute('alt')).length,
       }));
       info.layout = await layout(page);

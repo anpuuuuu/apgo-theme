@@ -1,0 +1,288 @@
+{
+  "desktop-chrome /pages/faq": {
+    "title": "FAQ – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/faq",
+    "h1": [
+      "APGO Car Coating FAQ"
+    ],
+    "h2": [
+      "Product Selection",
+      "Product Basics",
+      "Application & Maintenance",
+      "Shipping & Orders",
+      "Support & Policies",
+      "Chat with us on WhatsApp"
+    ],
+    "faqQuestions": 19,
+    "faqCategories": 5,
+    "faqOpen": [
+      "Which coating should I try first?"
+    ],
+    "faqLinks": [
+      {
+        "text": "I want water to bead and roll off.View Atomic Crystal→",
+        "href": "/products/apgo-atomic-crystal-car-nano-coating"
+      },
+      {
+        "text": "I wash my car often.View Atomic Sealing→",
+        "href": "/products/apgo-atomic-sealing-car-nano-coating"
+      },
+      {
+        "text": "Atomic Standard (orange)Everyday gloss and water beading→",
+        "href": "/products/apgo-atomic-car-nano-coating-standard"
+      },
+      {
+        "text": "Atomic Crystal (dark green)Stronger water repellency→",
+        "href": "/products/apgo-atomic-crystal-car-nano-coating"
+      },
+      {
+        "text": "Atomic Sealing (brown)Better resistance to frequent washing→",
+        "href": "/products/apgo-atomic-sealing-car-nano-coating"
+      },
+      {
+        "text": "Atomic Glaze (light green)A richer, glossier finish→",
+        "href": "/products/apgo-atomic-glaze-car-nano-coating"
+      },
+      {
+        "text": "Titanium CrystalDry application: dry the car completely first→",
+        "href": "/products/apgo-atomic-titanium-crystal-car-nano-coating-premium"
+      },
+      {
+        "text": "Atomic Coloured GlazeDry application. Not the same as Atomic Glaze, which goes on wet→",
+        "href": "/products/atomic-coloured-glaze"
+      }
+    ],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [],
+    "awardWidth": null,
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 1440,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "desktop-chrome /pages/golden-bull-award": {
+    "title": "Golden bull award – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/golden-bull-award",
+    "h1": [
+      "APGO Malaysia Wins a Golden Bull Award"
+    ],
+    "h2": [
+      "★ OUR GOLDEN MOMENT ★"
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [
+      {
+        "text": "See the official winners list↗\n        (opens in a new tab)",
+        "href": "https://goldenbullaward.com/winners/my-hall-of-fame/malaysia-2026/",
+        "target": "_blank",
+        "rel": "noopener"
+      }
+    ],
+    "heroLink": "#award-recognition",
+    "storyLinks": [],
+    "awardWidth": {
+      "panel": 965,
+      "hero": 1440,
+      "gallery": 965
+    },
+    "emptyAlts": 9,
+    "layout": {
+      "vw": 1440,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "desktop-chrome /pages/about-us": {
+    "title": "About APGO – Taiwan DIY Car Care Brand in Malaysia – APGO.MY",
+    "description": "APGO is a Taiwan DIY car care brand making car nano coatings in its own factory since 2017. APGO Malaysia (APGO SDN. BHD.) serves Malaysia and Singapore.",
+    "canonical": "https://apgo.my/pages/about-us",
+    "h1": [
+      "About APGO"
+    ],
+    "h2": [
+      "Built to electronics standards. Made for DIY.",
+      "Wet or dry application?",
+      "From electronics to car care, since 2007",
+      "Everything to wash, protect and restore your car",
+      "Your local APGO team",
+      "Questions about APGO",
+      "New to coating? Start with our picks for beginners."
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [
+      {
+        "text": "View award highlights →",
+        "href": "/pages/golden-bull-award"
+      }
+    ],
+    "awardWidth": null,
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 1440,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "android-chrome /pages/faq": {
+    "title": "FAQ – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/faq",
+    "h1": [
+      "APGO Car Coating FAQ"
+    ],
+    "h2": [
+      "Product Selection",
+      "Product Basics",
+      "Application & Maintenance",
+      "Shipping & Orders",
+      "Support & Policies",
+      "Chat with us on WhatsApp"
+    ],
+    "faqQuestions": 19,
+    "faqCategories": 5,
+    "faqOpen": [
+      "Which coating should I try first?"
+    ],
+    "faqLinks": [
+      {
+        "text": "I want water to bead and roll off.View Atomic Crystal→",
+        "href": "/products/apgo-atomic-crystal-car-nano-coating"
+      },
+      {
+        "text": "I wash my car often.View Atomic Sealing→",
+        "href": "/products/apgo-atomic-sealing-car-nano-coating"
+      },
+      {
+        "text": "Atomic Standard (orange)Everyday gloss and water beading→",
+        "href": "/products/apgo-atomic-car-nano-coating-standard"
+      },
+      {
+        "text": "Atomic Crystal (dark green)Stronger water repellency→",
+        "href": "/products/apgo-atomic-crystal-car-nano-coating"
+      },
+      {
+        "text": "Atomic Sealing (brown)Better resistance to frequent washing→",
+        "href": "/products/apgo-atomic-sealing-car-nano-coating"
+      },
+      {
+        "text": "Atomic Glaze (light green)A richer, glossier finish→",
+        "href": "/products/apgo-atomic-glaze-car-nano-coating"
+      },
+      {
+        "text": "Titanium CrystalDry application: dry the car completely first→",
+        "href": "/products/apgo-atomic-titanium-crystal-car-nano-coating-premium"
+      },
+      {
+        "text": "Atomic Coloured GlazeDry application. Not the same as Atomic Glaze, which goes on wet→",
+        "href": "/products/atomic-coloured-glaze"
+      }
+    ],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [],
+    "awardWidth": null,
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 360,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "android-chrome /pages/golden-bull-award": {
+    "title": "Golden bull award – APGO.MY",
+    "description": null,
+    "canonical": "https://apgo.my/pages/golden-bull-award",
+    "h1": [
+      "APGO Malaysia Wins a Golden Bull Award"
+    ],
+    "h2": [
+      "★ OUR GOLDEN MOMENT ★"
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [
+      {
+        "text": "See the official winners list↗\n        (opens in a new tab)",
+        "href": "https://goldenbullaward.com/winners/my-hall-of-fame/malaysia-2026/",
+        "target": "_blank",
+        "rel": "noopener"
+      }
+    ],
+    "heroLink": "#award-recognition",
+    "storyLinks": [],
+    "awardWidth": {
+      "panel": 360,
+      "hero": 360,
+      "gallery": 360
+    },
+    "emptyAlts": 9,
+    "layout": {
+      "vw": 360,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  },
+  "android-chrome /pages/about-us": {
+    "title": "About APGO – Taiwan DIY Car Care Brand in Malaysia – APGO.MY",
+    "description": "APGO is a Taiwan DIY car care brand making car nano coatings in its own factory since 2017. APGO Malaysia (APGO SDN. BHD.) serves Malaysia and Singapore.",
+    "canonical": "https://apgo.my/pages/about-us",
+    "h1": [
+      "About APGO"
+    ],
+    "h2": [
+      "Built to electronics standards. Made for DIY.",
+      "Wet or dry application?",
+      "From electronics to car care, since 2007",
+      "Everything to wash, protect and restore your car",
+      "Your local APGO team",
+      "Questions about APGO",
+      "New to coating? Start with our picks for beginners."
+    ],
+    "faqQuestions": 0,
+    "faqCategories": 0,
+    "faqOpen": [],
+    "faqLinks": [],
+    "awardLinks": [],
+    "heroLink": null,
+    "storyLinks": [
+      {
+        "text": "View award highlights →",
+        "href": "/pages/golden-bull-award"
+      }
+    ],
+    "awardWidth": null,
+    "emptyAlts": 0,
+    "layout": {
+      "vw": 360,
+      "overflow": 0,
+      "offenders": [],
+      "brokenImgs": [],
+      "headerVisible": true
+    }
+  }
+}
