@@ -25,7 +25,11 @@
   # description can't be set there; they are set here instead.
   assign apgo_page_title = page_title
   assign apgo_page_description = page_description | replace: "&amp;amp;", "&amp;" | replace: "&amp;nbsp;", " " | replace: "&amp;quot;", "&quot;" | replace: "&amp;#39;", "&#39;" | replace: "&amp;lt;", "&lt;" | replace: "&amp;gt;", "&gt;"
-  if request.page_type == 'collection' and collection.handle == 'all'
+  assign guide_markets = 'MY,SG' | split: ','
+  if request.page_type == 'product' and product.id == 8614539624602 and settings.apgo_oil_enabled and request.locale.iso_code == 'en' and guide_markets contains localization.country.iso_code
+    assign apgo_page_title = settings.apgo_oil_page_title | escape | default: apgo_page_title
+    assign apgo_page_description = settings.apgo_oil_meta_description | default: apgo_page_description
+  elsif request.page_type == 'collection' and collection.handle == 'all'
     assign apgo_page_title = 'All Car Care Products – Coatings, Wash & Detailing'
     assign apgo_page_description = 'All APGO products: DIY car nano coatings, car wash and pre-wash, interior care, restorers, microfiber tools and household cleaners. Ships to MY & SG.'
   endif

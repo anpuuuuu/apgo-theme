@@ -399,6 +399,106 @@
     ]
   },
   {
+    "name": "APGO - Oil film preview",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "apgo_oil_enabled",
+        "label": "Show preview on the 200ml oil film remover page",
+        "info": "English storefront in Malaysia and Singapore. Turn off to use the original product description and search listing.",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Search listing"
+      },
+      {
+        "type": "text",
+        "id": "apgo_oil_page_title",
+        "label": "Page title",
+        "default": "Glass Oil Film Remover 200ml for Car Windscreens"
+      },
+      {
+        "type": "textarea",
+        "id": "apgo_oil_meta_description",
+        "label": "Meta description",
+        "default": "Greasy streaks after every wipe? APGO Glass Oil Film Remover lifts stubborn road film from car glass. Learn how to use it and when to check for water spots."
+      },
+      {
+        "type": "header",
+        "content": "Description"
+      },
+      {
+        "type": "textarea",
+        "id": "apgo_oil_intro",
+        "label": "Opening line",
+        "default": "If your wipers leave a greasy smear even after you’ve cleaned the windscreen, oil film may be the cause."
+      },
+      {
+        "type": "textarea",
+        "id": "apgo_oil_description",
+        "label": "Introduction",
+        "default": "APGO Car Glass Oil Film Remover lifts stubborn grease and road residue from the glass. The 200ml bottle comes with a sponge."
+      },
+      {
+        "type": "header",
+        "content": "FAQ"
+      },
+      {
+        "type": "text",
+        "id": "apgo_oil_question_1",
+        "label": "Question 1",
+        "default": "How do I use glass oil film remover?"
+      },
+      {
+        "type": "textarea",
+        "id": "apgo_oil_answer_1",
+        "label": "Answer 1",
+        "default": "Wash the glass first. Work in the shade on cool, damp glass. Put the remover on the sponge and rub gently in circles. Rinse thoroughly before it dries, then wipe the glass dry."
+      },
+      {
+        "type": "text",
+        "id": "apgo_oil_question_2",
+        "label": "Question 2",
+        "default": "Will it remove white rings left by rain?"
+      },
+      {
+        "type": "textarea",
+        "id": "apgo_oil_answer_2",
+        "label": "Answer 2",
+        "default": "Pale rings that appear as glass dries may be mineral deposits. Oil film remover targets greasy residue. For those rings, check whether a water stain remover suits your glass."
+      },
+      {
+        "type": "text",
+        "id": "apgo_oil_question_3",
+        "label": "Question 3",
+        "default": "Will water bead on the glass afterwards?"
+      },
+      {
+        "type": "textarea",
+        "id": "apgo_oil_answer_3",
+        "label": "Answer 3",
+        "default": "Cleaning removes grease and road film. If you want water to bead and roll off, you’ll need a separate water-repellent coating."
+      },
+      {
+        "type": "header",
+        "content": "Related products"
+      },
+      {
+        "type": "text",
+        "id": "apgo_oil_glass_cleaner",
+        "label": "Glass Cleaner link",
+        "default": "View Glass Cleaner for everyday marks"
+      },
+      {
+        "type": "text",
+        "id": "apgo_oil_water_stains",
+        "label": "Water Stain Remover link",
+        "default": "Check white rings and water spots"
+      }
+    ]
+  },
+  {
     "name": "APGO — Cart add-on offer",
     "settings": [
       {

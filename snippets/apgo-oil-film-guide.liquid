@@ -1,0 +1,168 @@
+{% doc %}
+  Glass oil film remover introduction, buying questions and related cleaners.
+  @param {product} product - The current 200ml glass oil film remover.
+{% enddoc %}
+
+<div class="apgo-oil" id="oil-film-guide">
+  {% if settings.apgo_oil_intro != blank %}
+    <p class="apgo-oil__lead">{{ settings.apgo_oil_intro | escape }}</p>
+  {% endif %}
+  {% if settings.apgo_oil_description != blank %}
+    <p>{{ settings.apgo_oil_description | escape }}</p>
+  {% endif %}
+
+  {%- capture questions -%}
+    {%- for index in (1..3) -%}
+      {%- assign question = 'apgo_oil_question_' | append: index -%}
+      {%- assign answer = 'apgo_oil_answer_' | append: index -%}
+      {%- if settings[question] == blank or settings[answer] == blank -%}{%- continue -%}{%- endif -%}
+      <details class="apgo-oil__item"{% if forloop.first %} open{% endif %}>
+        <summary>{{ settings[question] | escape }}</summary>
+        <p>{{ settings[answer] | escape }}</p>
+      </details>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {% if questions != blank %}
+    <h3 class="apgo-oil__heading">{{ 'product.faq_tab' | t | escape }}</h3>
+    {{ questions }}
+  {% endif %}
+
+  {%- assign handles = 'apgo-glass-cleaner-500ml,apgo-water-stain-remover' | split: ',' -%}
+  {%- capture links -%}
+    {%- for handle in handles -%}
+      {%- assign cleaner = all_products[handle] -%}
+      {%- assign label = settings.apgo_oil_glass_cleaner -%}
+      {%- if handle == 'apgo-water-stain-remover' -%}
+        {%- assign label = settings.apgo_oil_water_stains -%}
+      {%- endif -%}
+      {%- if cleaner == blank or label == blank -%}{%- continue -%}{%- endif -%}
+      <a class="apgo-oil__link" href="{{ cleaner.url | escape }}">
+        {%- if cleaner.featured_image -%}
+          {{ cleaner.featured_image | image_url: width: 96 | image_tag: width: 44, height: 44, loading: 'lazy', alt: '' }}
+        {%- endif -%}
+        <span>{{ label | escape }}</span>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {% if links != blank %}
+    <h3 class="apgo-oil__heading">{{ 'product.related_via_metafield' | t | escape }}</h3>
+    {{ links }}
+  {% endif %}
+
+  <details class="apgo-oil__item apgo-oil__original">
+    <summary>{{ 'content.product_information' | t | escape }} &amp; {{ 'product.precautions' | t | escape }}</summary>
+    <div class="apgo-looping-desc-block apgo-looping-desc-block--description">
+      {{ product.description }}
+    </div>
+  </details>
+</div>
+
+{% stylesheet %}
+  #oil-film-guide {
+    scroll-margin-top: calc(var(--apgo-pdp-tabs-sticky-top, 110px) + 52px);
+  }
+
+  .apgo-oil {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    text-align: start;
+    text-wrap: pretty;
+  }
+
+  .apgo-oil .apgo-oil__lead {
+    color: var(--text-white);
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.38;
+  }
+
+  .apgo-oil__heading {
+    margin: 22px 0 6px;
+    color: var(--primary-orange);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .apgo-oil__item,
+  .apgo-oil__link {
+    border-top: 1px solid var(--border-color);
+  }
+
+  .apgo-oil__item > summary,
+  .apgo-oil__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding-block: 12px;
+    color: var(--text-white);
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .apgo-oil__item > summary {
+    list-style: none;
+  }
+
+  .apgo-oil__item > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .apgo-oil__item > summary::after {
+    content: '';
+    flex: 0 0 10px;
+    height: 10px;
+    margin: 0 5px 4px auto;
+    border: solid var(--secondary-orange);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .apgo-oil__item[open] > summary::after {
+    transform: rotate(225deg);
+    margin-bottom: -4px;
+  }
+
+  .apgo-oil__item > p {
+    margin: 0 0 16px;
+  }
+
+  .apgo-oil__link {
+    padding-block: 9px;
+    text-decoration: none;
+  }
+
+  .apgo-oil__link img {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .apgo-oil__link svg {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--secondary-orange);
+  }
+
+  .apgo-oil__original > summary {
+    color: var(--text-light-gray);
+  }
+
+  .apgo-oil__link:hover span,
+  .apgo-oil__item > summary:hover {
+    color: var(--secondary-orange);
+  }
+
+  .apgo-oil__item > summary:focus-visible,
+  .apgo-oil__link:focus-visible {
+    outline: 2px solid var(--secondary-orange);
+    outline-offset: 2px;
+  }
+{% endstylesheet %}
