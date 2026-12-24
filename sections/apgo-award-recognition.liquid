@@ -1,7 +1,9 @@
 {%- comment -%}
   Award recognition text for the Golden Bull award page (2026-12, SEO/GEO
-  batch 2): eyebrow, the page's one H1, a short paragraph and a button to
-  the organiser's official winners list (opens in a new tab). It sits
+  batch 2): eyebrow, the page's one H1, a short paragraph, a button that
+  keeps shoppers on the site (2026-12-24: Car Coatings collection) and a
+  small source line linking the organiser's official winners list (new
+  tab), so search engines still see where the award is listed. It sits
   between the hero banner (which links to #award-recognition) and the
   photo gallery, styled like the gallery panel on body.apgo-golden-bull-page.
 
@@ -28,16 +30,18 @@
       <div class="apgo-award-rec__text">{{ section.settings.text }}</div>
     {%- endif -%}
     {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-      <a
-        class="apgo-award-rec__btn"
-        href="{{ section.settings.button_link }}"
-        target="_blank"
-        rel="noopener"
-      >
+      <a class="apgo-award-rec__btn" href="{{ section.settings.button_link }}">
         {{- section.settings.button_label | escape -}}
-        <span aria-hidden="true">&#8599;</span>
-        <span class="visually-hidden">(opens in a new tab)</span>
+        <span aria-hidden="true">&rarr;</span>
       </a>
+    {%- endif -%}
+    {%- if section.settings.source_label != blank and section.settings.source_link != blank -%}
+      <p class="apgo-award-rec__source">
+        <a href="{{ section.settings.source_link }}" target="_blank" rel="noopener">
+          {{- section.settings.source_label | escape -}}
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </p>
     {%- endif -%}
   </div>
 </section>
@@ -130,6 +134,24 @@
     outline-offset: 3px;
   }
 
+  .apgo-award-rec__source {
+    max-width: 650px;
+    margin: 18px auto 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #9a968c;
+  }
+
+  .apgo-award-rec__source a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .apgo-award-rec__source a:hover {
+    color: #d8bf7a;
+  }
+
   @media (min-width: 750px) {
     .apgo-award-rec__panel {
       width: var(--apgo-event-content-desktop-width, 67%);
@@ -200,13 +222,25 @@
       "type": "text",
       "id": "button_label",
       "label": "Button label",
-      "default": "See the official winners list"
+      "default": "Shop car coatings"
     },
     {
       "type": "url",
       "id": "button_link",
       "label": "Button link",
-      "info": "Opens in a new tab."
+      "info": "Opens in the same tab. Keep it on our own site."
+    },
+    {
+      "type": "text",
+      "id": "source_label",
+      "label": "Source line",
+      "default": "Source: Golden Bull Award official winners list, Malaysia 2026"
+    },
+    {
+      "type": "url",
+      "id": "source_link",
+      "label": "Source link",
+      "info": "The organiser's official list. Shown as small text and opens in a new tab."
     }
   ],
   "presets": [

@@ -9,11 +9,11 @@
 | sections/apgo-faq.liquid | 可设 H1、简介、答案下的商品连结（卡片／列表）、预设展开、带 # 进来时对准分类 |
 | templates/page.faq.json | H1「APGO Car Coating FAQ」＋简介；Product Selection 排第一；qa_pb_04、qa_ps_01、qa_8LkRDQ、qa_am_04 新文案和连结 |
 | locales/en.default.json、locales/zh-TW.json | 上面四题的中英文；qa_8LkRDQ 新增翻译键（原本只有 qa_ps_02，前台读不到） |
-| sections/apgo-award-recognition.liquid（新） | 金牛奖页的 H1、得奖说明、主办方名单按钮 |
+| sections/apgo-award-recognition.liquid（新） | 金牛奖页的 H1、得奖说明、站内按钮「Shop car coatings」（12/24 用户选：不把人带去外站）、一行小字出处连主办方名单（新分页） |
 | templates/page.golden-bull-award.json | 插入上面的区块；主视觉连结 `#golden-bull-promos` → `#award-recognition`；替代文字 |
 | sections/apgo-about-page.liquid、templates/page.about-us.json | 时间轴可加连结；新增 2026「Golden Bull Award, Malaysia」→ 奖项页 |
 
-回复：`git revert b923bca`。
+回复：revert 这批提交（b923bca 起，SEO/GEO batch 2 那几个）。
 
 ## 2. Shopify 共用问答（Metaobject，改了马上在 7 个在售商品页生效）
 

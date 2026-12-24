@@ -523,8 +523,10 @@
         "heading": "APGO Malaysia Wins a Golden Bull Award",
         "heading_tag": "h1",
         "text": "<p>APGO SDN BHD is among the 2026 Golden Bull Award winners in Malaysia. Thank you to the car owners who have trusted us since APGO Malaysia was established in Kuala Lumpur in 2022.</p>",
-        "button_label": "See the official winners list",
-        "button_link": "https://goldenbullaward.com/winners/my-hall-of-fame/malaysia-2026/"
+        "button_label": "Shop car coatings",
+        "button_link": "shopify://collections/atomic-coating-series",
+        "source_label": "Source: Golden Bull Award official winners list, Malaysia 2026",
+        "source_link": "https://goldenbullaward.com/winners/my-hall-of-fame/malaysia-2026/"
       }
     }
   },
