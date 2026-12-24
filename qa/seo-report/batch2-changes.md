@@ -43,3 +43,11 @@
 
 - 金牛奖：主办方马来西亚 2026 名单 https://goldenbullaward.com/winners/my-hall-of-fame/malaysia-2026/ 列有「APGO SDN BHD」（12/24 核对，在 Emerging Bull 分页）。文案只写公司得奖，不写类别、名次、商品效果。
 - 耐久期：7 个在售湿式镀膜的商品说明都写 2 weeks to 3 months；About Us 对照表也是。
+
+## 发布纪录（2026-12-24，用户核准）
+
+- 15:48（MYT）主题推 main（a36b88a..e2797f9）。线上主题 150443032730：三个 .liquid 的 md5 与提交一致，JSON 模板与语系档 07:48Z 已更新。
+- 15:48 共用问答 metaobject answer 改为新值（updatedAt 2026-12-24T07:48:36Z）。
+- 15:49 FAQ、Golden bull award 两页的 global.title_tag / description_tag 写入新值。
+- 上线后检查（qa/seo-report/batch2-after/，MY 三种装置）：三页各一个 H1、标题与描述生效、FAQ 19 题 5 类 9 个商品连结、金牛奖主视觉连 #award-recognition、按钮连 Car Coatings 分类、出处小字新分页、About 时间轴连结；无横向溢出、无坏图。Atomic Standard 与 Aurora 商品页显示新答案、旧答案已无。SG 的 Aurora 列连到 Car Coatings 分类。
+- 28 天追踪：2027-01-21 前后在 Search Console / Bing 看 /pages/faq、/pages/golden-bull-award 的曝光、点击、排名。
