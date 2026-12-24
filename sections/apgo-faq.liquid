@@ -25,6 +25,17 @@
     assign group_tag = 'h2'
   endif
   assign fallback_collection = section.settings.fallback_collection
+  assign fallback_label = section.settings.fallback_label
+  if localization.country.iso_code == 'SG'
+    assign fallback_label = section.settings.fallback_label_sg
+    if fallback_label == blank
+      if request.locale.iso_code == 'zh-TW'
+        assign fallback_label = '查看新加坡可購買的鍍膜產品'
+      else
+        assign fallback_label = 'View available coatings in Singapore'
+      endif
+    endif
+  endif
 %}
 
 <section class="apgo-faq" id="apgo-faq-{{ section.id }}" data-faq-section>
@@ -186,7 +197,7 @@
                           assign link_href = fallback_collection.url
                           assign link_fallback = true
                           if qa.settings.links_style == 'cards'
-                            assign link_text = section.settings.fallback_label | escape
+                            assign link_text = ''
                           endif
                         endif
                       -%}
@@ -194,8 +205,13 @@
                         <li>
                           <a class="apgo-faq__link" href="{{ link_href }}"{% if link_fallback %} data-faq-fallback{% endif %}>
                             <span class="apgo-faq__link-title">{{ link_title }}</span>
-                            {%- if link_text != blank -%}
-                              <span class="apgo-faq__link-text">{{ link_text }}</span>
+                            {%- if link_text != blank or link_fallback -%}
+                              <span class="apgo-faq__link-text">
+                                {{- link_text -}}
+                                {%- if link_fallback -%}
+                                  <span class="apgo-faq__fallback">{{ fallback_label | escape }}</span>
+                                {%- endif -%}
+                              </span>
                             {%- endif -%}
                             <span class="apgo-faq__link-arrow" aria-hidden="true">&rarr;</span>
                           </a>
@@ -249,6 +265,10 @@
 
 {% stylesheet %}
   .apgo-faq {
+    /* The measured stack includes the marquee and the non-sticky phone menu.
+       The header sticks at -1px (see free-shipping-popup.liquid). */
+    --faq-pinned-height: calc(var(--apgo-stack-h, var(--header-group-height, 0px)) - var(--apgo-menu-row-h, 0px) - 1px + env(safe-area-inset-top, 0px));
+    --faq-nav-offset: calc(max(0px, var(--faq-pinned-height)) + 12px);
     padding: 48px 0;
     background: #000000;
     color: #ffffff;
@@ -302,7 +322,7 @@
 
   .apgo-faq__sidebar {
     position: sticky;
-    top: 96px;
+    top: var(--faq-nav-offset);
   }
 
   .apgo-faq__category-list {
@@ -337,6 +357,16 @@
     display: flex;
     flex-direction: column;
     gap: 40px;
+  }
+
+  .apgo-faq__group {
+    scroll-margin-top: var(--faq-nav-offset);
+  }
+
+  /* Native fragment restoration must not race the theme's smooth scroll.
+     Explicit category clicks still animate. */
+  html:has(.apgo-faq__group:target) {
+    scroll-behavior: auto;
   }
 
   .apgo-faq__group-title {
@@ -463,6 +493,17 @@
     color: #e6e6e6;
   }
 
+  .apgo-faq__fallback {
+    display: block;
+    text-wrap: balance;
+    font-weight: 700;
+    color: #f08418;
+  }
+
+  .apgo-faq__links--list .apgo-faq__fallback {
+    margin-top: 4px;
+  }
+
   .apgo-faq__link-arrow {
     grid-area: arrow;
     font-size: 1.1rem;
@@ -523,6 +564,15 @@
 
     .apgo-faq__links--cards a.apgo-faq__link {
       grid-template-areas: 'title title' 'text arrow';
+    }
+  }
+
+  /* On phones the navigation drawer is above the categories. Following a
+     link scrolls down and hides the header (apgo-scroll-hide.js). */
+  @media screen and (max-width: 749px) {
+    body.apgo-scroll-hide .apgo-faq,
+    .apgo-faq:has([data-faq-mobile-subdrawer].is-open) {
+      --faq-pinned-height: 0px;
     }
   }
 
@@ -708,9 +758,6 @@
         });
       });
 
-      var stickyTop = 96;
-      var scrollOffset = stickyTop + 12;
-
       function isMobile() {
         return window.matchMedia('(max-width: 768px)').matches;
       }
@@ -787,26 +834,22 @@
           var target = section.querySelector(targetId);
           if (!target) return;
           event.preventDefault();
-          var targetTop = target.getBoundingClientRect().top + window.scrollY - scrollOffset;
-          window.scrollTo({
-            top: Math.max(targetTop, 0),
-            behavior: 'smooth'
-          });
-          setActiveLinkById(targetId);
+          target.scrollIntoView({ block: 'start', behavior: 'smooth' });
           if (link.hasAttribute('data-faq-drawer-link') && isMobile()) {
             setDrawerOpen(false);
           }
+          setActiveLinkById(targetId);
           history.replaceState(null, '', targetId);
         });
       });
 
       if (groups.length && navLinks.length) {
         function updateActiveNavOnScroll() {
-          var currentY = window.scrollY + scrollOffset + 2;
+          var currentY = parseFloat(getComputedStyle(groups[0]).scrollMarginTop) + 2;
           var activeGroupId = '#' + groups[0].id;
 
           groups.forEach(function (group) {
-            if (group.offsetTop <= currentY) {
+            if (group.getBoundingClientRect().top <= currentY) {
               activeGroupId = '#' + group.id;
             }
           });
@@ -829,18 +872,23 @@
         updateActiveNavOnScroll();
       }
 
-      // Arriving with a category link (#faq-category-…): land on that
-      // category below the sticky header, not on the open first question.
-      if (window.location.hash.length > 1) {
-        var hashTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-        if (hashTarget && section.contains(hashTarget)) {
-          window.addEventListener('load', function () {
-            var hashTop = hashTarget.getBoundingClientRect().top + window.scrollY - scrollOffset;
-            window.scrollTo(0, Math.max(hashTop, 0));
-            if (hashTarget.hasAttribute('data-faq-group')) setActiveLinkById('#' + hashTarget.id);
-          });
+      // A direct jump can itself hide or reveal the phone header. Align
+      // once more after its scroll listener has updated the stack.
+      window.addEventListener('load', function () {
+        if (!window.location.hash) return;
+        var hashTarget = document.getElementById(window.location.hash.slice(1));
+        if (!hashTarget || !section.contains(hashTarget) || !hashTarget.hasAttribute('data-faq-group')) return;
+        function alignHash() {
+          hashTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
+          setActiveLinkById('#' + hashTarget.id);
         }
-      }
+        window.requestAnimationFrame(function () {
+          alignHash();
+          if (window.matchMedia('(max-width: 749px)').matches) {
+            window.requestAnimationFrame(function () { window.requestAnimationFrame(alignHash); });
+          }
+        });
+      });
 
       section.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
@@ -894,8 +942,14 @@
     {
       "type": "text",
       "id": "fallback_label",
-      "label": "Fallback link text (choice cards)",
+      "label": "Fallback link text outside Singapore",
       "default": "See all car coatings"
+    },
+    {
+      "type": "text",
+      "id": "fallback_label_sg",
+      "label": "Fallback link text in Singapore",
+      "info": "Leave blank for the localised default: View available coatings in Singapore."
     },
     {
       "type": "color_scheme",
