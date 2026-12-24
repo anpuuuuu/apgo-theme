@@ -287,6 +287,71 @@ const CHECKS = [
     },
   },
   {
+    id: 'R19',
+    title: 'FAQ 分类跳转、重载和直接打开链接均避开吸顶栏',
+    async run() {
+      const out = [];
+      for (const device of ['desktop-chrome', 'android-chrome', 'iphone15-safari']) {
+        const { browser, page } = await open(device);
+        try {
+          await goto(page, '/pages/faq', { country: 'MY' });
+          const mobile = device !== 'desktop-chrome';
+          if (mobile) await page.locator('[data-faq-menu-trigger]').click();
+          const nav = mobile ? '[data-faq-drawer-link]' : '[data-faq-desktop-link]';
+          await page.locator(nav + '[href$="-application-maintenance"]').click();
+          const deepLink = page.url();
+          for (const action of ['click', 'reload', 'direct']) {
+            if (action === 'reload') await page.reload({ waitUntil: 'load' });
+            if (action === 'direct') {
+              await page.goto('about:blank');
+              await page.goto(deepLink, { waitUntil: 'load' });
+            }
+            await sleep(1000);
+            const r = await page.evaluate(() => {
+              const group = document.querySelector('[data-faq-group][id$="-application-maintenance"]');
+              const bars = document.querySelectorAll('#header-group > .header-section, #shopify-section-free-shipping-popup');
+              const bottom = Math.max(0, ...Array.from(bars, el => el.getBoundingClientRect().bottom));
+              const top = group.querySelector('.apgo-faq__group-title').getBoundingClientRect().top;
+              const active = document.querySelector('[data-faq-desktop-link].is-active');
+              const closed = document.querySelector('[data-faq-menu-trigger]').getAttribute('aria-expanded') === 'false';
+              return { gap: Math.round(top - bottom), active: active?.hash === '#' + group.id && location.hash === active.hash, closed };
+            });
+            const ok = r.active && r.closed && r.gap >= 8 && r.gap <= 16;
+            out.push({ ok, detail: `${device} ${action}: gap=${r.gap}px, active=${r.active}, closed=${r.closed}` });
+          }
+        } finally {
+          await browser.close();
+        }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'R20',
+    title: 'FAQ 比较表保留 Aurora 说明，转往分类时明确标注目的地',
+    async run() {
+      const out = [];
+      for (const country of ['MY', 'SG']) {
+        const { browser, page } = await open('android-chrome');
+        try {
+          await goto(page, '/pages/faq', { country });
+          await page.locator('#faq-q-qa_8LkRDQ').click();
+          const link = page.locator('.apgo-faq__links--list a').filter({ hasText: 'Aurora' });
+          const href = await link.getAttribute('href');
+          const text = await link.innerText();
+          const label = await link.locator('.apgo-faq__fallback').allTextContents();
+          const ok = country === 'SG'
+            ? href === '/collections/atomic-coating-series' && label[0] === 'View available coatings in Singapore'
+            : href === '/products/apgo-aurora-car-nano-coating-premium' && label.length === 0;
+          out.push({ ok: ok && text.includes('Deep gloss') && !(await layout(page)).overflow, detail: `${country}: ${href} ${label.join(' ')}` });
+        } finally {
+          await browser.close();
+        }
+      }
+      return out;
+    },
+  },
+  {
     id: 'R9',
     title: '清仓页对新加坡开放（10/8 重新开放）',
     async run() {
