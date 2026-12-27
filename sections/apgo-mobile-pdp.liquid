@@ -572,7 +572,7 @@
           <span class="apgo-mpdp-feature-kicker">— FEATURES —</span>
           <h3 class="apgo-mpdp-feature-title apgo-serif">Product Features</h3>
           {%- if ph_spec != blank -%}
-            <div class="apgo-muted">{{ 'apgo_product.product_specs_title' | t | escape }} · {{ ph_spec | escape }}</div>
+            <div class="apgo-muted">{{ ph_spec | escape }}</div>
           {%- endif -%}
         </div>
         {{ feature_text }}
