@@ -11,6 +11,13 @@
     <p>{{ settings.apgo_oil_description | escape }}</p>
   {% endif %}
 
+  <details class="apgo-oil__item apgo-oil__original" open>
+    <summary>{{ 'apgo_product.product_description_title' | t | escape }} &amp; {{ 'product.precautions' | t | downcase | escape }}</summary>
+    <div class="apgo-looping-desc-block apgo-looping-desc-block--description">
+      {{ product.description }}
+    </div>
+  </details>
+
   {%- capture questions -%}
     {%- for index in (1..3) -%}
       {%- assign question = 'apgo_oil_question_' | append: index -%}
@@ -51,13 +58,6 @@
     <h3 class="apgo-oil__heading">{{ 'product.related_via_metafield' | t | escape }}</h3>
     {{ links }}
   {% endif %}
-
-  <details class="apgo-oil__item apgo-oil__original">
-    <summary>{{ 'content.product_information' | t | escape }} &amp; {{ 'product.precautions' | t | escape }}</summary>
-    <div class="apgo-looping-desc-block apgo-looping-desc-block--description">
-      {{ product.description }}
-    </div>
-  </details>
 </div>
 
 {% stylesheet %}
@@ -151,8 +151,23 @@
     color: var(--secondary-orange);
   }
 
+  .apgo-oil__original {
+    margin-block-start: 16px;
+    border-block-end: 1px solid var(--border-color);
+  }
+
   .apgo-oil__original > summary {
-    color: var(--text-light-gray);
+    color: var(--primary-orange);
+    font-weight: 700;
+  }
+
+  .apgo-oil__original strong,
+  .apgo-oil__original b {
+    color: var(--text-white);
+  }
+
+  .apgo-oil__original[open] {
+    padding-block-end: 8px;
   }
 
   .apgo-oil__link:hover span,
