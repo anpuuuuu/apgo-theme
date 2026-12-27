@@ -5082,21 +5082,12 @@
       if looping_video_media != blank
         assign has_looping_video = true
       endif
-      assign looping_description_value = product.metafields.custom.looping_description
-
       assign how_to_use_raw = product.metafields.custom.how_to_use.value | default: '' | strip
       assign variation_raw = product.metafields.custom.variation.value | default: '' | strip
 
-      assign desc_has = false
-      if product.description != blank
-        assign desc_has = true
-      endif
-
-      assign loop_desc_has = false
-      if looping_description_value != blank
-        assign loop_desc_has = true
-      endif
-
+      capture guide_preview
+        render 'apgo-guide-enabled', product: product
+      endcapture
       assign gallery_has = false
       if tab_desc_media != blank
         assign gallery_has = true
@@ -5144,6 +5135,9 @@
       endif
 
       assign product_faq_list = product.metafields.custom.product_faq.value
+      if guide_preview == '1' and product.metafields.apgo_guide.faqs.value != blank
+        assign product_faq_list = nil
+      endif
       assign faq_has_any = false
       if product_faq_list != blank
         for faq_entry in product_faq_list
@@ -5156,12 +5150,11 @@
         endfor
       endif
 
-      assign lead_has_text = false
-      if desc_has or loop_desc_has or sf != blank
-        assign lead_has_text = true
-      endif
+      capture lead_content
+        render 'apgo-product-description', product: product, preview: guide_preview, fallback: sf
+      endcapture
       assign lead_has_visual = false
-      if lead_has_text or gallery_has or has_looping_video
+      if lead_content != blank or gallery_has or has_looping_video
         assign lead_has_visual = true
       endif
     %}
@@ -5209,17 +5202,9 @@
             {% unless lead_has_visual or var_has %}
               <p class="apgo-tab-empty">No description available.</p>
             {% endunless %}
-            {% if lead_has_text %}
+            {% if lead_content != blank %}
               <div class="apgo-looping-desc-content">
-                {% if desc_has %}
-                  {% render 'apgo-v3-description', product: product %}
-                {% elsif loop_desc_has %}
-                  {{ looping_description_value | metafield_tag }}
-                {% elsif sf != blank %}
-                  <div class="apgo-looping-desc-block apgo-looping-desc-block--description">
-                    {{ sf | escape | newline_to_br }}
-                  </div>
-                {% endif %}
+                {{ lead_content }}
               </div>
             {% endif %}
 
@@ -5656,6 +5641,9 @@
     {% liquid
       assign rel_mf = product.metafields.custom.related_products
       assign rel_list = nil
+      if guide_preview == '1' and product.metafields.apgo_guide.links.value != blank
+        assign rel_mf = nil
+      endif
       if rel_mf != blank
         assign rel_list = rel_mf.value
       endif

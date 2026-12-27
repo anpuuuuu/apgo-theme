@@ -1,0 +1,29 @@
+{% doc %}
+  Outputs the original product description and its fallbacks, with an optional preview.
+  @param {product} product - The current product.
+  @param {string} preview - The result of apgo-guide-enabled.
+  @param {string} [fallback] - Plain text for products without an HTML description.
+  @param {boolean} [light] - Use the household product template.
+{% enddoc %}
+{%- capture original -%}
+  {%- if light -%}
+    {{ product.description | replace: '<!-- apgo:sections -->', '' | strip }}
+  {%- elsif product.description != blank -%}
+    {{ product.description }}
+  {%- elsif product.metafields.custom.looping_description != blank -%}
+    {{ product.metafields.custom.looping_description | metafield_tag }}
+  {%- elsif fallback != blank -%}
+    {{ fallback | escape | newline_to_br }}
+  {%- endif -%}
+{%- endcapture -%}
+{% if preview == '1' %}
+  {% render 'apgo-product-guide', product: product, description: original, light: light %}
+{% elsif light and original != blank %}
+  <div class="apgo-mpdp-feature-body rte">{{ original }}</div>
+{% elsif product.description == blank and product.metafields.custom.looping_description != blank %}
+  {{ original }}
+{% elsif original != blank %}
+  <div class="apgo-looping-desc-block apgo-looping-desc-block--description">
+    {{ original }}
+  </div>
+{% endif %}

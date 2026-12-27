@@ -545,16 +545,19 @@
       Description). Strips the <!-- apgo:sections --> marker so it
       doesn't leak into the rendered card.
     {%- endcomment -%}
-    {%- assign feature_text = product.description | replace: '<!-- apgo:sections -->', '' | strip -%}
+    {%- capture guide_preview -%}
+      {%- render 'apgo-guide-enabled', product: product -%}
+    {%- endcapture -%}
+    {%- capture feature_text -%}
+      {%- render 'apgo-product-description', product: product, preview: guide_preview, light: true -%}
+    {%- endcapture -%}
     {%- if feature_text != blank -%}
       <div class="apgo-mpdp-feature-card">
         <div class="apgo-mpdp-feature-head">
           <span class="apgo-mpdp-feature-kicker">— FEATURES —</span>
           <h3 class="apgo-mpdp-feature-title apgo-serif">Product Features</h3>
         </div>
-        <div class="apgo-mpdp-feature-body rte">
-          {{ feature_text }}
-        </div>
+        {{ feature_text }}
       </div>
     {%- endif -%}
 

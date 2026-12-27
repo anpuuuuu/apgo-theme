@@ -1,0 +1,19 @@
+{% doc %}
+  Checks whether this product can use the English guides on the staging theme.
+  @param {product} product - The product whose guide is being requested.
+{% enddoc -%}
+{%- liquid
+  if settings.apgo_product_guides_enabled and theme.id == 188964503706 and theme.role == 'unpublished'
+    if request.page_type == 'product' and request.locale.iso_code == 'en' and product.metafields.apgo_guide.intro.value != blank
+      if template.suffix == 'v3' or template.suffix == 'apgo-v1s-plus'
+        assign country = localization.country.iso_code
+        assign markets = product.metafields.apgo_guide.markets.value
+        if country == 'MY' or country == 'SG'
+          if markets == blank or markets contains country
+            echo '1'
+          endif
+        endif
+      endif
+    endif
+  endif
+-%}

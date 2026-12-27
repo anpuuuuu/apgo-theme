@@ -1,0 +1,219 @@
+{% doc %}
+  Shows a guide from the product's APGO guide metafields and keeps its original description visible.
+  @param {product} product - The current product.
+  @param {string} description - Original product HTML from the template.
+  @param {boolean} [light] - Use the household template's colours.
+{% enddoc %}
+
+{%- liquid
+  assign guide = product.metafields.apgo_guide
+  assign intro = guide.intro.value | strip
+  assign lead = intro | newline_to_br | split: '<br />' | first | strip
+  assign body = intro | remove_first: lead | strip
+  assign questions = guide.faqs.value
+  assign destinations = guide.links.value
+-%}
+
+<div id="product-guide" class="apgo-guide{% if light %} apgo-guide--light{% endif %}">
+  <p class="apgo-guide__lead"{% if product.id == 8614539624602 %} id="oil-film-guide"{% endif %}>{{ lead | escape }}</p>
+  {% if body != blank %}
+    <p>{{ body | escape | newline_to_br }}</p>
+  {% endif %}
+
+  {% if description != blank %}
+    <details class="apgo-guide__item apgo-guide__original" open>
+      <summary>{{ 'apgo_product.product_description_title' | t | escape }} &amp; {{ 'product.precautions' | t | downcase | escape }}</summary>
+      <div class="{% if light %}apgo-mpdp-feature-body rte{% else %}apgo-looping-desc-block apgo-looping-desc-block--description{% endif %}">
+        {{ description }}
+      </div>
+    </details>
+  {% endif %}
+
+  {%- assign first_question = true -%}
+  {%- for entry in questions -%}
+    {%- assign question = entry.question.value | strip -%}
+    {%- assign answer = entry.answer.value | strip -%}
+    {%- if question == blank or answer == blank -%}{%- continue -%}{%- endif -%}
+    {% if first_question %}
+      <h3 class="apgo-guide__heading">{{ 'product.faq_tab' | t | escape }}</h3>
+    {% endif %}
+    <details class="apgo-guide__item"{% if first_question %} open{% endif %}>
+      <summary>{{ question | escape }}</summary>
+      <p>{{ answer | escape | newline_to_br }}</p>
+    </details>
+    {%- assign first_question = false -%}
+  {%- endfor -%}
+
+  {%- assign has_product = false -%}
+  {%- capture links -%}
+    {%- for entry in destinations -%}
+      {%- liquid
+        assign label = entry.label.value | strip
+        assign variant = entry.target_variant.value
+        assign item = variant.product | default: entry.target_product.value
+        assign target = variant | default: item | default: entry.target_page.value | default: entry.target_collection.value
+        if label == blank or target.url == blank or item.id == product.id
+          continue
+        endif
+        assign thumbnail = variant.featured_image | default: item.featured_image
+        if item != blank
+          assign has_product = true
+        endif
+      -%}
+      <a class="apgo-guide__link" href="{{ target.url | escape }}">
+        {%- if thumbnail != blank -%}
+          {{ thumbnail | image_url: width: 96 | image_tag: width: 44, height: 44, loading: 'lazy', alt: '' }}
+        {%- endif -%}
+        <span>{{ label | escape }}</span>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {% if links != blank %}
+    <h3 class="apgo-guide__heading">
+      {% if has_product %}{{ 'product.related_via_metafield' | t | escape }}{% else %}{{ 'apgo_trust.modal_subtitle' | t | escape }}{% endif %}
+    </h3>
+    {{ links }}
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  #product-guide,
+  #oil-film-guide {
+    scroll-margin-top: calc(var(--apgo-pdp-tabs-sticky-top, 110px) + 52px);
+  }
+
+  .apgo-guide {
+    --guide-ink: var(--text-white, #fff);
+    --guide-accent: var(--primary-orange, #f08418);
+    --guide-action: var(--secondary-orange, #ff9a3c);
+    --guide-line: var(--border-color, #393939);
+    overflow-wrap: anywhere;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    text-align: start;
+    text-wrap: pretty;
+  }
+
+  .apgo-guide--light {
+    --guide-ink: var(--apgo-ink);
+    --guide-accent: var(--apgo-sage);
+    --guide-action: var(--apgo-sage);
+    --guide-line: var(--apgo-line);
+  }
+
+  .apgo-guide > p {
+    margin: 0 0 8px;
+  }
+
+  .apgo-guide .apgo-guide__lead {
+    color: var(--guide-ink);
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.38;
+  }
+
+  .apgo-guide__heading {
+    margin: 22px 0 6px;
+    color: var(--guide-accent);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .apgo-guide__item,
+  .apgo-guide__link {
+    border-top: 1px solid var(--guide-line);
+  }
+
+  .apgo-guide__item > summary,
+  .apgo-guide__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding-block: 12px;
+    color: var(--guide-ink);
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .apgo-guide__item > summary {
+    list-style: none;
+  }
+
+  .apgo-guide__item > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .apgo-guide__item > summary::after {
+    content: '';
+    flex: 0 0 10px;
+    height: 10px;
+    margin: 0 5px 4px auto;
+    border: solid var(--guide-action);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .apgo-guide__item[open] > summary::after {
+    transform: rotate(225deg);
+    margin-bottom: -4px;
+  }
+
+  .apgo-guide__item > p {
+    margin: 0 0 16px;
+  }
+
+  .apgo-guide__link {
+    padding-block: 9px;
+    text-decoration: none;
+  }
+
+  .apgo-guide__link img {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .apgo-guide__link svg {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--guide-action);
+  }
+
+  .apgo-guide__original {
+    margin-block-start: 16px;
+    border-block-end: 1px solid var(--guide-line);
+  }
+
+  .apgo-guide__original > summary {
+    color: var(--guide-accent);
+    font-weight: 700;
+  }
+
+  .apgo-guide__original strong,
+  .apgo-guide__original b {
+    color: var(--guide-ink);
+  }
+
+  .apgo-guide__original[open] {
+    padding-block-end: 8px;
+  }
+
+  .apgo-guide__link:hover span,
+  .apgo-guide__item > summary:hover {
+    color: var(--guide-action);
+  }
+
+  .apgo-guide__item > summary:focus-visible,
+  .apgo-guide__link:focus-visible {
+    outline: 2px solid var(--guide-action);
+    outline-offset: 2px;
+  }
+{% endstylesheet %}
