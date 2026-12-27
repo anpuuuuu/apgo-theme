@@ -1,0 +1,121 @@
+{% doc %}
+  Shows the guide's related products or information below the product tabs.
+  @param {product} product - The current product.
+  @param {boolean} [light] - Use the household template's colours.
+{% enddoc -%}
+{%- assign destinations = product.metafields.apgo_guide.links.value -%}
+{%- assign has_product = false -%}
+{%- capture links -%}
+  {%- for entry in destinations -%}
+    {%- liquid
+      assign label = entry.label.value | strip
+      assign variant = entry.target_variant.value
+      assign item = variant.product | default: entry.target_product.value
+      assign target = variant | default: item | default: entry.target_page.value | default: entry.target_collection.value
+      if label == blank or target.url == blank or item.id == product.id
+        continue
+      endif
+      assign thumbnail = variant.featured_image | default: item.featured_image
+      if item != blank
+        assign has_product = true
+      endif
+    -%}
+    <a class="apgo-guide__link" href="{{ target.url | escape }}">
+      {%- if thumbnail != blank -%}
+        {{ thumbnail | image_url: width: 104 | image_tag: width: 52, height: 52, loading: 'lazy', alt: '' }}
+      {%- endif -%}
+      <span>{{ label | escape }}</span>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if links != blank -%}
+  <div id="product-guide-links" class="apgo-guide-links{% if light %} apgo-guide-links--light{% endif %}">
+    <h3 id="apgo-guide-links-title">
+      {% if has_product %}{{ 'product.related_via_metafield' | t | escape }}{% else %}{{ 'apgo_trust.modal_subtitle' | t | escape }}{% endif %}
+    </h3>
+    <div class="apgo-guide-links__grid">{{ links }}</div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .apgo-guide-links {
+    --guide-ink: var(--text-white, #fff);
+    --guide-accent: var(--primary-orange, #f08418);
+    --guide-line: var(--border-color, #393939);
+    --guide-surface: #0f0f0f;
+    overflow-wrap: anywhere;
+    scroll-margin-top: calc(var(--apgo-pdp-tabs-sticky-top, 110px) + 22px);
+  }
+
+  .apgo-guide-links--light {
+    --guide-ink: var(--apgo-ink);
+    --guide-accent: var(--apgo-sage);
+    --guide-line: var(--apgo-line);
+    --guide-surface: var(--apgo-bg-alt);
+    margin: 20px 16px 28px;
+  }
+
+  @media (min-width: 769px) {
+    .apgo-guide-links--light {
+      width: 66.6667%;
+      margin-inline: auto;
+      scroll-margin-top: calc(var(--apgo-stack-h, 130px) + 84px);
+    }
+  }
+
+  .apgo-guide-links h3 {
+    margin: 0 0 14px;
+    color: var(--guide-accent);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .apgo-guide-links__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+  }
+
+  .apgo-guide__link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--guide-line);
+    background: var(--guide-surface);
+    color: var(--guide-ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .apgo-guide__link img {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .apgo-guide__link svg {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--guide-accent);
+  }
+
+  .apgo-guide__link:hover {
+    border-color: var(--guide-accent);
+  }
+
+  .apgo-guide__link:focus-visible {
+    outline: 2px solid var(--guide-accent);
+    outline-offset: 2px;
+  }
+{% endstylesheet %}

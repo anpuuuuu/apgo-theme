@@ -25,12 +25,26 @@
   # description can't be set there; they are set here instead.
   assign apgo_page_title = page_title
   assign apgo_page_description = page_description | replace: "&amp;amp;", "&amp;" | replace: "&amp;nbsp;", " " | replace: "&amp;quot;", "&quot;" | replace: "&amp;#39;", "&#39;" | replace: "&amp;lt;", "&lt;" | replace: "&amp;gt;", "&gt;"
-  if request.page_type == 'collection' and collection.handle == 'all'
+  if request.page_type == 'product'
+    capture guide_enabled
+      render 'apgo-guide-enabled', product: product
+    endcapture
+    if guide_enabled == '1'
+      assign guide_title = product.metafields.apgo_guide.title.value | strip
+      if guide_title != blank
+        assign apgo_page_title = guide_title | escape
+      endif
+      assign apgo_page_description = product.metafields.apgo_guide.description.value | strip | default: apgo_page_description
+    endif
+  elsif request.page_type == 'collection' and collection.handle == 'all'
     assign apgo_page_title = 'All Car Care Products – Coatings, Wash & Detailing'
     assign apgo_page_description = 'All APGO products: DIY car nano coatings, car wash and pre-wash, interior care, restorers, microfiber tools and household cleaners. Ships to MY & SG.'
   endif
 
   assign og_title = apgo_page_title | default: shop.name
+  if guide_enabled == '1' and guide_title != blank
+    assign og_title = guide_title
+  endif
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = apgo_page_description | default: shop.description | default: shop.name

@@ -1,0 +1,49 @@
+{% doc %}
+  Renders valid questions in the existing product FAQ panel.
+  @param {object[]} questions - FAQ metaobject references.
+  @param {boolean} [is_guide] - Mark the guide questions and open the first one.
+  @param {boolean} [light] - Use the household template's accordion.
+{% enddoc -%}
+{%- assign first_question = true -%}
+{%- for entry in questions -%}
+  {%- liquid
+    assign question = entry.question.value
+    assign answer = entry.answer.value
+    unless is_guide
+      assign question = question | default: entry.question
+      assign answer = answer | default: entry.answer
+    endunless
+    assign question = question | strip
+    assign answer = answer | strip
+  -%}
+  {%- if question == blank or answer == blank -%}{%- continue -%}{%- endif -%}
+  <details
+    class="{% if light %}apgo-mpdp-faq{% else %}apgo-pdp-faq-card{% endif %}"
+    {% if is_guide %}data-guide-question{% if first_question %} id="product-faq" open{% endif %}{% endif %}
+  >
+    {% if light %}
+      <summary>
+        <span class="apgo-serif">Q. {{ question | escape }}</span>
+        <span class="apgo-mpdp-faq-toggle" aria-hidden="true">+</span>
+      </summary>
+      <p>A. {{ answer | escape | newline_to_br }}</p>
+    {% else %}
+      <summary class="apgo-pdp-faq-summary">
+        <span class="apgo-pdp-faq-q">{{ question | escape }}</span>
+        <span class="apgo-pdp-faq-chevron" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </span>
+      </summary>
+      <div class="apgo-pdp-faq-a">{{ answer | escape | newline_to_br }}</div>
+    {% endif %}
+  </details>
+  {%- assign first_question = false -%}
+{%- endfor -%}
+
+{% stylesheet %}
+  #product-faq {
+    scroll-margin-top: calc(var(--apgo-pdp-tabs-sticky-top, 110px) + 78px);
+  }
+{% endstylesheet %}

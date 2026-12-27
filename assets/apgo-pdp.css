@@ -503,6 +503,19 @@
 }
 .apgo-mpdp-tab.active { color: var(--apgo-ink); border-bottom-color: var(--apgo-ink); }
 
+@media (max-width: 600px) {
+  .apgo-mpdp-tabs[data-guide] .apgo-mpdp-tab {
+    flex: 1 1 min-content;
+    min-width: min-content;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: clamp(11px, 3vw, 12px);
+    letter-spacing: 0;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
 .apgo-mpdp-panel { display: none; }
 .apgo-mpdp-panel.active { display: block; }
 
@@ -1546,6 +1559,17 @@ body.template-suffix-apgo-v1s-plus [id^="shopify-section-apgo_tactical_hub"] {
   font-size: 10px;
   letter-spacing: 0.035em;
   line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.apgo-sgs-chips.apgo-sgs-chips--reports {
+  display: flex;
+  flex-wrap: wrap;
+}
+.apgo-sgs-chips--reports .apgo-sgs-chip {
+  flex: 1 1 116px;
+}
+.apgo-sgs-chips--reports .apgo-sgs-chip-val {
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 

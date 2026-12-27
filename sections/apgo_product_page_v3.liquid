@@ -687,6 +687,19 @@
     }
   }
 
+  @container apgo-pdp-tabs (max-width: 400px) {
+    .apgo-pdp-tablist[data-guide] {
+      gap: 2px;
+      justify-content: safe center;
+    }
+    .apgo-pdp-tablist[data-guide] .apgo-pdp-tab {
+      padding-inline: clamp(3px, 1.5cqi, 7px);
+      font-size: clamp(0.67rem, 3.42cqi, 0.78rem);
+      letter-spacing: 0.02em;
+      min-height: 44px;
+    }
+  }
+
   .apgo-pdp-tab[aria-selected="true"] {
     color: var(--primary-orange);
   }
@@ -5082,21 +5095,14 @@
       if looping_video_media != blank
         assign has_looping_video = true
       endif
-      assign looping_description_value = product.metafields.custom.looping_description
-
-      assign how_to_use_raw = product.metafields.custom.how_to_use.value | default: '' | strip
       assign variation_raw = product.metafields.custom.variation.value | default: '' | strip
 
-      assign desc_has = false
-      if product.description != blank
-        assign desc_has = true
+      capture guide_enabled
+        render 'apgo-guide-enabled', product: product
+      endcapture
+      if guide_enabled == '1'
+        assign guide_fields = product.metafields.apgo_guide
       endif
-
-      assign loop_desc_has = false
-      if looping_description_value != blank
-        assign loop_desc_has = true
-      endif
-
       assign gallery_has = false
       if tab_desc_media != blank
         assign gallery_has = true
@@ -5110,26 +5116,13 @@
 
       assign sf = subtitle_display | strip
 
-      assign how_has = false
-      if how_to_use_raw != blank
-        assign how_has = true
-      endif
-
       assign insidebox_image = product.metafields.custom.insidebox.value | default: product.metafields.custom.insidebox
-      assign precautions_text = product.metafields.custom.precautions.value | default: product.metafields.custom.precautions
-      assign precautions_has = false
-      if precautions_text != blank
-        assign precautions_has = true
-      endif
-
+      assign insidebox_subline = 'product.whats_included_subline' | t
+      assign how_to_use_raw = guide_fields.how_to_use.value | default: product.metafields.custom.how_to_use.value | strip
+      assign precautions_text = guide_fields.precautions.value | default: product.metafields.custom.precautions.value | default: product.metafields.custom.precautions
       assign how_tab_has_any = false
-      if how_has or precautions_has
+      if how_to_use_raw != blank or precautions_text != blank
         assign how_tab_has_any = true
-      endif
-
-      assign var_has = false
-      if variation_raw != blank
-        assign var_has = true
       endif
 
       assign customer_review_image = product.metafields.custom.customer_review.value | default: product.metafields.custom.customer_review
@@ -5143,25 +5136,26 @@
         assign review_has_any = true
       endif
 
-      assign product_faq_list = product.metafields.custom.product_faq.value
+      capture faq_cards
+        if guide_enabled == '1'
+          render 'apgo-guide-faq', questions: product.metafields.apgo_guide.faqs.value, is_guide: true
+        endif
+      endcapture
+      if faq_cards == blank
+        capture faq_cards
+          render 'apgo-guide-faq', questions: product.metafields.custom.product_faq.value
+        endcapture
+      endif
       assign faq_has_any = false
-      if product_faq_list != blank
-        for faq_entry in product_faq_list
-          assign faq_q = faq_entry.question.value | default: faq_entry.question | strip
-          assign faq_a = faq_entry.answer.value | default: faq_entry.answer | strip
-          if faq_q != blank and faq_a != blank
-            assign faq_has_any = true
-            break
-          endif
-        endfor
+      if faq_cards != blank
+        assign faq_has_any = true
       endif
 
-      assign lead_has_text = false
-      if desc_has or loop_desc_has or sf != blank
-        assign lead_has_text = true
-      endif
+      capture lead_content
+        render 'apgo-product-description', product: product, guide_enabled: guide_enabled, fallback: sf
+      endcapture
       assign lead_has_visual = false
-      if lead_has_text or gallery_has or has_looping_video
+      if lead_content != blank or gallery_has or has_looping_video
         assign lead_has_visual = true
       endif
     %}
@@ -5206,22 +5200,12 @@
               </div>
             {% endif %}
 
-            {% unless lead_has_visual or var_has %}
+            {% unless lead_has_visual or variation_raw != blank %}
               <p class="apgo-tab-empty">No description available.</p>
             {% endunless %}
-            {% if lead_has_text %}
+            {% if lead_content != blank %}
               <div class="apgo-looping-desc-content">
-                {% if desc_has %}
-                  <div class="apgo-looping-desc-block apgo-looping-desc-block--description">
-                    {{ product.description }}
-                  </div>
-                {% elsif loop_desc_has %}
-                  {{ looping_description_value | metafield_tag }}
-                {% elsif sf != blank %}
-                  <div class="apgo-looping-desc-block apgo-looping-desc-block--description">
-                    {{ sf | escape | newline_to_br }}
-                  </div>
-                {% endif %}
+                {{ lead_content }}
               </div>
             {% endif %}
 
@@ -5230,11 +5214,10 @@
               for reference. The variant-aware "currently active" block lives in
               the right-side inline picker (desktop) / confirm modal (mobile).
             {%- endcomment -%}
-            {%- assign variation_lead_raw = product.metafields.custom.variation.value | default: '' | strip -%}
-            {%- if variation_lead_raw != blank -%}
+            {%- if variation_raw != blank -%}
               <section class="apgo-lead-variation" aria-label="Variation contents">
                 <h4 class="apgo-lead-variation__title">{{ 'product.variation' | t }}</h4>
-                <div class="apgo-lead-variation__body">{{ variation_lead_raw | escape | newline_to_br }}</div>
+                <div class="apgo-lead-variation__body">{{ variation_raw | escape | newline_to_br }}</div>
               </section>
             {%- endif -%}
           </div>
@@ -5246,7 +5229,7 @@
       <section class="apgo-insidebox">
         <div class="apgo-insidebox-inner">
           <h3 class="apgo-insidebox-title">{{ 'product.whats_included' | t }}</h3>
-          <p class="apgo-insidebox-subline">{{ 'product.whats_included_subline' | t }}</p>
+          <p class="apgo-insidebox-subline">{{ guide_fields.box_contents.value | default: insidebox_subline | escape }}</p>
           <img
             class="apgo-insidebox-image"
             src="{{ insidebox_image | image_url: width: 2000 }}"
@@ -5443,7 +5426,7 @@
     >
       <div class="apgo-pdp-tabs-inner">
         <div class="apgo-pdp-tablist-wrap">
-          <div class="apgo-pdp-tablist" role="tablist">
+          <div class="apgo-pdp-tablist" role="tablist"{% if guide_enabled == '1' %} data-guide{% endif %}>
             {%- if desc_tab_has -%}
               <button
                 type="button"
@@ -5537,11 +5520,11 @@
             {% if first_tab_id != 'how' %}hidden{% endif %}
           >
             <div class="apgo-looping-desc-content">
-              {% if how_has %}
+              {% if how_to_use_raw != blank %}
                 <h4 class="apgo-looping-desc-block-title">{{ 'product.how_to_use' | t }}</h4>
                 <div class="apgo-tab-plain-body">{{ how_to_use_raw | escape | newline_to_br }}</div>
               {% endif %}
-              {% if precautions_has %}
+              {% if precautions_text != blank %}
                 <h4 class="apgo-looping-desc-block-title">{{ 'product.precautions' | t }}</h4>
                 <div class="apgo-tab-plain-body">{{ precautions_text | escape | newline_to_br }}</div>
               {% endif %}
@@ -5555,26 +5538,10 @@
               id="apgo-tab-panel-faq-{{ section.id }}"
               role="tabpanel"
               aria-labelledby="apgo-tab-faq-{{ section.id }}"
-              hidden
+              {% if first_tab_id != 'faq' %}hidden{% endif %}
             >
               <div class="apgo-pdp-faq-list">
-                {% for faq_entry in product_faq_list %}
-                  {% assign fq = faq_entry.question.value | default: faq_entry.question | strip %}
-                  {% assign fa = faq_entry.answer.value | default: faq_entry.answer | strip %}
-                  {% if fq != blank and fa != blank %}
-                    <details class="apgo-pdp-faq-card">
-                      <summary class="apgo-pdp-faq-summary">
-                        <span class="apgo-pdp-faq-q">{{ fq | escape }}</span>
-                        <span class="apgo-pdp-faq-chevron" aria-hidden="true">
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M6 9l6 6 6-6"/>
-                          </svg>
-                        </span>
-                      </summary>
-                      <div class="apgo-pdp-faq-a">{{ fa | escape | newline_to_br }}</div>
-                    </details>
-                  {% endif %}
-                {% endfor %}
+                {{ faq_cards }}
               </div>
             </div>
           {% endif %}
@@ -5620,6 +5587,15 @@
     </section>
     {%- endif -%}{%- comment -%} / first_tab_id != '' {%- endcomment -%}
 
+    {%- if guide_enabled == '1' -%}
+      {%- capture guide_links -%}{%- render 'apgo-guide-links', product: product -%}{%- endcapture -%}
+      {%- if guide_links != blank -%}
+        <section class="apgo-related-mf" aria-labelledby="apgo-guide-links-title">
+          <div class="apgo-related-mf-inner">{{ guide_links }}</div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+
     {% liquid
       assign cs_mf = product.metafields.custom.construction_steps
       assign cs_steps = nil
@@ -5658,7 +5634,7 @@
     {% liquid
       assign rel_mf = product.metafields.custom.related_products
       assign rel_list = nil
-      if rel_mf != blank
+      if guide_links == blank and rel_mf != blank
         assign rel_list = rel_mf.value
       endif
     %}
@@ -5838,7 +5814,7 @@
               <div
   class="apgo-variant-option {% if variant == first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}"
   {% if variant.available %}
-    onclick="apgoSelectVariant(this, {{ variant.id }}, {{ variant.price | divided_by: 100.0 }}, '{{ variant.featured_media | image_url: width: 800 }}')"
+    onclick="apgoSelectVariant(this, {{ variant.id }}, {{ variant.price | divided_by: 100.0 }}, this.dataset.variantImage)"
   {% endif %}
   {% if variant.featured_media %}
     data-variant-image="{{ variant.featured_media | image_url: width: 800 }}"
@@ -5888,7 +5864,7 @@
                 <div
   class="apgo-variant-option {% if variant == first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}"
   {% if variant.available %}
-    onclick="apgoSelectVariant(this, {{ variant.id }}, {{ variant.price | divided_by: 100.0 }}, '{{ variant.featured_media | image_url: width: 800 }}')"
+    onclick="apgoSelectVariant(this, {{ variant.id }}, {{ variant.price | divided_by: 100.0 }}, this.dataset.variantImage)"
   {% endif %}
   {% if variant.featured_media %}
     data-variant-image="{{ variant.featured_media | image_url: width: 800 }}"

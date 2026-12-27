@@ -554,22 +554,43 @@
       Description). Strips the <!-- apgo:sections --> marker so it
       doesn't leak into the rendered card.
     {%- endcomment -%}
-    {%- assign feature_text = product.description | replace: '<!-- apgo:sections -->', '' | strip -%}
+    {%- capture guide_enabled -%}
+      {%- render 'apgo-guide-enabled', product: product -%}
+    {%- endcapture -%}
+    {%- liquid
+      assign mf_spec_rows = product.metafields.apgo.spec_rows.value
+      if guide_enabled == '1'
+        assign guide_sgs_note = product.metafields.apgo_guide.sgs_note.value | strip
+        if guide_sgs_note != blank
+          for entry in mf_spec_rows
+            assign spec_key = entry.key.value | strip | downcase | remove_last: ' value'
+            if spec_key == 'ph'
+              assign ph_spec = entry.value.value | strip
+              break
+            endif
+          endfor
+        endif
+      endif
+    -%}
+    {%- capture feature_text -%}
+      {%- render 'apgo-product-description', product: product, guide_enabled: guide_enabled, light: true -%}
+    {%- endcapture -%}
     {%- if feature_text != blank -%}
       <div class="apgo-mpdp-feature-card">
         <div class="apgo-mpdp-feature-head">
           <span class="apgo-mpdp-feature-kicker">— FEATURES —</span>
           <h3 class="apgo-mpdp-feature-title apgo-serif">Product Features</h3>
+          {%- if ph_spec != blank -%}
+            <div class="apgo-muted">{{ ph_spec | escape }}</div>
+          {%- endif -%}
         </div>
-        <div class="apgo-mpdp-feature-body rte">
-          {{ feature_text }}
-        </div>
+        {{ feature_text }}
       </div>
     {%- endif -%}
 
     {%- comment -%} Tabs {%- endcomment -%}
     <div class="apgo-mpdp-tabs-sticky" data-apgo-mtabs-sticky>
-      <div class="apgo-mpdp-tabs" role="tablist" data-apgo-mtabs>
+      <div class="apgo-mpdp-tabs" role="tablist" data-apgo-mtabs{% if guide_enabled == '1' %} data-guide{% endif %}>
         <button type="button" class="apgo-mpdp-tab active" id="apgo-mtab-desc-{{ section.id }}" data-apgo-mtab="desc" role="tab" aria-controls="apgo-mpanel-desc-{{ section.id }}" aria-selected="true">Product Features</button>
         <button type="button" class="apgo-mpdp-tab" id="apgo-mtab-sgs-{{ section.id }}" data-apgo-mtab="sgs" role="tab" aria-controls="apgo-mpanel-sgs-{{ section.id }}" aria-selected="false" tabindex="-1">{{ 'products.apgo_v1s_plus.sgs_certification' | t }}</button>
         <button type="button" class="apgo-mpdp-tab" id="apgo-mtab-spec-{{ section.id }}" data-apgo-mtab="spec" role="tab" aria-controls="apgo-mpanel-spec-{{ section.id }}" aria-selected="false" tabindex="-1">{{ 'products.apgo_v1s_plus.details' | t }}</button>
@@ -714,104 +735,7 @@
       {%- if sgs_reports == blank or sgs_reports.size == 0 -%}
         <div class="apgo-sgs-empty apgo-muted">SGS test reports not yet available</div>
       {%- else -%}
-      <div class="apgo-sgs">
-        <div class="apgo-sgs-header">
-          <div class="apgo-sgs-kicker">— CERTIFIED BY SGS —</div>
-          <h2 class="apgo-sgs-title apgo-serif">SGS National-Level Testing Certification</h2>
-          <div class="apgo-sgs-meta">Commissioned by: Guangshidai Technology Co., Ltd.</div>
-          <div class="apgo-sgs-meta">Five complete SGS test reports in total</div>
-        </div>
-
-        <div class="apgo-sgs-defs">
-          <div class="apgo-sgs-def">
-            <div class="apgo-sgs-def-head">
-              <span class="apgo-display apgo-sgs-def-abbr">N.D.</span>
-              <span class="apgo-sgs-def-name">Not Detected</span>
-            </div>
-            <p class="apgo-sgs-def-body">Concentration below the instrument's accurate quantification limit, treated as "not present".</p>
-          </div>
-          <div class="apgo-sgs-def">
-            <div class="apgo-sgs-def-head">
-              <span class="apgo-display apgo-sgs-def-abbr">LOQ</span>
-              <span class="apgo-sgs-def-name">Limit of Quantification</span>
-            </div>
-            <p class="apgo-sgs-def-body">The lowest concentration the instrument can accurately quantify. SGS's LOQ is typically 10–100 times stricter than regulations.</p>
-          </div>
-        </div>
-
-        <div class="apgo-sgs-cta-line">Tap to see why we test</div>
-
-        <div class="apgo-sgs-cards">
-          {%- for r in sgs_reports -%}
-            {%- if r.report_image != blank -%}
-              <article class="apgo-sgs-card" data-sgs-card>
-              <div class="apgo-sgs-card-head">
-                {%- if r.report_image != blank -%}
-                  <a class="apgo-sgs-thumb" href="{{ r.report_image | image_url: width: 5760 }}" target="_blank" rel="noopener" aria-label="Open SGS report image">
-                    <img src="{{ r.report_image | image_url: width: 240 }}" alt="SGS report {{ r.report_no }}" width="{{ r.report_image.width }}" height="{{ r.report_image.height }}" loading="lazy">
-                    <span class="apgo-sgs-thumb-badge">VIEW</span>
-                  </a>
-                {%- else -%}
-                  <div class="apgo-sgs-thumb apgo-sgs-thumb--static">
-                  </div>
-                {%- endif -%}
-
-                <button type="button" class="apgo-sgs-card-meta" data-sgs-toggle aria-expanded="false">
-                  <div class="apgo-sgs-card-no">
-                    <span>{{ r.report_no }}</span>
-                    {%- if r.report_date != blank -%}
-                      <span class="apgo-sgs-card-sep" aria-hidden="true">·</span>
-                      <span class="apgo-sgs-card-date">{{ r.report_date }}</span>
-                    {%- endif -%}
-                  </div>
-                  <div class="apgo-sgs-card-test apgo-serif">{{ r.test_name }}</div>
-                  <div class="apgo-sgs-card-result-row">
-                    <div class="apgo-sgs-card-result apgo-display">{{ r.test_result }}</div>
-                    <div class="apgo-sgs-card-why">
-                      <span>WHY</span>
-                      <span class="apgo-sgs-card-arrow">↓</span>
-                    </div>
-                  </div>
-                </button>
-              </div>
-
-              <div class="apgo-sgs-card-body" hidden>
-                {%- if r.what_is_it != blank -%}
-                  <div class="apgo-sgs-card-row">
-                    <div class="apgo-sgs-card-row-label apgo-display">WHAT IS IT</div>
-                    <div class="apgo-sgs-card-row-text">{% render 'apgo-richtext', content: r.what_is_it %}</div>
-                  </div>
-                {%- endif -%}
-                {%- if r.impact != blank -%}
-                  <div class="apgo-sgs-card-row">
-                    <div class="apgo-sgs-card-row-label apgo-display">IMPACT · Effect on the body</div>
-                    <div class="apgo-sgs-card-row-text">{% render 'apgo-richtext', content: r.impact %}</div>
-                  </div>
-                {%- endif -%}
-                {%- if r.why_we_test != blank -%}
-                  <div class="apgo-sgs-card-row">
-                    <div class="apgo-sgs-card-row-label apgo-display">WHY WE TEST</div>
-                    <div class="apgo-sgs-card-row-text">{% render 'apgo-richtext', content: r.why_we_test %}</div>
-                  </div>
-                {%- endif -%}
-              </div>
-              </article>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-
-        <div class="apgo-sgs-overview">
-          <h3 class="apgo-sgs-overview-title apgo-serif">Test Results Overview</h3>
-          <p class="apgo-sgs-overview-sub">All harmful substances N.D., pH 6.4 mildly acidic and skin-friendly</p>
-          <div class="apgo-sgs-chips">
-            <div class="apgo-sgs-chip"><span class="apgo-sgs-chip-val apgo-display">N.D.</span><span class="apgo-sgs-chip-label">Nonylphenol</span></div>
-            <div class="apgo-sgs-chip"><span class="apgo-sgs-chip-val apgo-display">N.D.</span><span class="apgo-sgs-chip-label">Formaldehyde</span></div>
-            <div class="apgo-sgs-chip"><span class="apgo-sgs-chip-val apgo-display">6.4</span><span class="apgo-sgs-chip-label">pH</span></div>
-            <div class="apgo-sgs-chip"><span class="apgo-sgs-chip-val apgo-display">Negative</span><span class="apgo-sgs-chip-label">Fluorescent agent</span></div>
-            <div class="apgo-sgs-chip"><span class="apgo-sgs-chip-val apgo-display">Negative</span><span class="apgo-sgs-chip-label">Coliform bacteria</span></div>
-          </div>
-        </div>
-      </div>
+      {%- render 'apgo-sgs-results', sgs_reports: sgs_reports, guide_sgs_note: guide_sgs_note, ph_spec: ph_spec -%}
 
       <script>
         (function () {
@@ -835,7 +759,6 @@
     </div>
 
     {%- comment -%} Tab panel: specifications — prefer metafield, fallback to blocks {%- endcomment -%}
-    {%- assign mf_spec_rows = product.metafields.apgo.spec_rows.value -%}
     <div class="apgo-mpdp-panel" id="apgo-mpanel-spec-{{ section.id }}" data-apgo-mpanel="spec" role="tabpanel" aria-labelledby="apgo-mtab-spec-{{ section.id }}">
       {%- if mf_spec_rows != blank and mf_spec_rows.size > 0 -%}
         {%- for entry in mf_spec_rows -%}
@@ -897,6 +820,9 @@
     {%- comment -%} Tab panel: FAQ — prefer metafield, fallback to blocks {%- endcomment -%}
     {%- assign mf_faqs = product.metafields.apgo.faqs.value -%}
     <div class="apgo-mpdp-panel" id="apgo-mpanel-faq-{{ section.id }}" data-apgo-mpanel="faq" role="tabpanel" aria-labelledby="apgo-mtab-faq-{{ section.id }}">
+      {%- if guide_enabled == '1' -%}
+        {%- render 'apgo-guide-faq', questions: product.metafields.apgo_guide.faqs.value, is_guide: true, light: true -%}
+      {%- endif -%}
       {%- if mf_faqs != blank and mf_faqs.size > 0 -%}
         {%- for entry in mf_faqs -%}
           <details class="apgo-mpdp-faq">
@@ -921,6 +847,10 @@
         {%- endfor -%}
       {%- endif -%}
     </div>
+
+    {%- if guide_enabled == '1' -%}
+      {%- render 'apgo-guide-links', product: product, light: true -%}
+    {%- endif -%}
 
     {%- comment -%} Related products (horizontal scroll) {%- endcomment -%}
     {%- if section.settings.related_collection != blank -%}

@@ -399,6 +399,18 @@
     ]
   },
   {
+    "name": "APGO - Product guides",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "apgo_product_guides_enabled",
+        "label": "Show product guides",
+        "info": "Uses APGO guide metafields on eligible English MY and SG product pages. Turn off to restore the original content and search listings.",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "APGO — Cart add-on offer",
     "settings": [
       {
