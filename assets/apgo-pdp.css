@@ -1561,6 +1561,17 @@ body.template-suffix-apgo-v1s-plus [id^="shopify-section-apgo_tactical_hub"] {
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
+.apgo-sgs-chips.apgo-sgs-chips--reports {
+  display: flex;
+  flex-wrap: wrap;
+}
+.apgo-sgs-chips--reports .apgo-sgs-chip {
+  flex: 1 1 116px;
+}
+.apgo-sgs-chips--reports .apgo-sgs-chip-val {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
 /* Mobile tweaks */
 @media (max-width: 480px) {

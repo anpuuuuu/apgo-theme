@@ -5095,12 +5095,14 @@
       if looping_video_media != blank
         assign has_looping_video = true
       endif
-      assign how_to_use_raw = product.metafields.custom.how_to_use.value | default: '' | strip
       assign variation_raw = product.metafields.custom.variation.value | default: '' | strip
 
       capture guide_preview
         render 'apgo-guide-enabled', product: product
       endcapture
+      if guide_preview == '1'
+        assign guide_fields = product.metafields.apgo_guide
+      endif
       assign gallery_has = false
       if tab_desc_media != blank
         assign gallery_has = true
@@ -5114,26 +5116,13 @@
 
       assign sf = subtitle_display | strip
 
-      assign how_has = false
-      if how_to_use_raw != blank
-        assign how_has = true
-      endif
-
       assign insidebox_image = product.metafields.custom.insidebox.value | default: product.metafields.custom.insidebox
-      assign precautions_text = product.metafields.custom.precautions.value | default: product.metafields.custom.precautions
-      assign precautions_has = false
-      if precautions_text != blank
-        assign precautions_has = true
-      endif
-
+      assign insidebox_subline = 'product.whats_included_subline' | t
+      assign how_to_use_raw = guide_fields.how_to_use.value | default: product.metafields.custom.how_to_use.value | strip
+      assign precautions_text = guide_fields.precautions.value | default: product.metafields.custom.precautions.value | default: product.metafields.custom.precautions
       assign how_tab_has_any = false
-      if how_has or precautions_has
+      if how_to_use_raw != blank or precautions_text != blank
         assign how_tab_has_any = true
-      endif
-
-      assign var_has = false
-      if variation_raw != blank
-        assign var_has = true
       endif
 
       assign customer_review_image = product.metafields.custom.customer_review.value | default: product.metafields.custom.customer_review
@@ -5211,7 +5200,7 @@
               </div>
             {% endif %}
 
-            {% unless lead_has_visual or var_has %}
+            {% unless lead_has_visual or variation_raw != blank %}
               <p class="apgo-tab-empty">No description available.</p>
             {% endunless %}
             {% if lead_content != blank %}
@@ -5225,11 +5214,10 @@
               for reference. The variant-aware "currently active" block lives in
               the right-side inline picker (desktop) / confirm modal (mobile).
             {%- endcomment -%}
-            {%- assign variation_lead_raw = product.metafields.custom.variation.value | default: '' | strip -%}
-            {%- if variation_lead_raw != blank -%}
+            {%- if variation_raw != blank -%}
               <section class="apgo-lead-variation" aria-label="Variation contents">
                 <h4 class="apgo-lead-variation__title">{{ 'product.variation' | t }}</h4>
-                <div class="apgo-lead-variation__body">{{ variation_lead_raw | escape | newline_to_br }}</div>
+                <div class="apgo-lead-variation__body">{{ variation_raw | escape | newline_to_br }}</div>
               </section>
             {%- endif -%}
           </div>
@@ -5241,7 +5229,7 @@
       <section class="apgo-insidebox">
         <div class="apgo-insidebox-inner">
           <h3 class="apgo-insidebox-title">{{ 'product.whats_included' | t }}</h3>
-          <p class="apgo-insidebox-subline">{{ 'product.whats_included_subline' | t }}</p>
+          <p class="apgo-insidebox-subline">{{ guide_fields.box_contents.value | default: insidebox_subline | escape }}</p>
           <img
             class="apgo-insidebox-image"
             src="{{ insidebox_image | image_url: width: 2000 }}"
@@ -5532,11 +5520,11 @@
             {% if first_tab_id != 'how' %}hidden{% endif %}
           >
             <div class="apgo-looping-desc-content">
-              {% if how_has %}
+              {% if how_to_use_raw != blank %}
                 <h4 class="apgo-looping-desc-block-title">{{ 'product.how_to_use' | t }}</h4>
                 <div class="apgo-tab-plain-body">{{ how_to_use_raw | escape | newline_to_br }}</div>
               {% endif %}
-              {% if precautions_has %}
+              {% if precautions_text != blank %}
                 <h4 class="apgo-looping-desc-block-title">{{ 'product.precautions' | t }}</h4>
                 <div class="apgo-tab-plain-body">{{ precautions_text | escape | newline_to_br }}</div>
               {% endif %}

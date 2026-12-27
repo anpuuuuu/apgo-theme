@@ -89,4 +89,40 @@ assert.match(v3, /if faq_cards == blank[\s\S]*product.metafields.custom.product_
 assert.match(v3, /apgo-tab-panel--faq[\s\S]*{{ faq_cards }}[\s\S]*apgo-tab-panel--review[\s\S]*<\/section>[\s\S]*render 'apgo-guide-links'/);
 const household = read('sections/apgo-mobile-pdp.liquid');
 assert.match(household, /data-apgo-mpanel="faq"[\s\S]*render 'apgo-guide-faq'[\s\S]*if mf_faqs[\s\S]*<\/div>[\s\S]*render 'apgo-guide-links'/);
-console.log('PASS product guides: staging isolation, original descriptions, FAQ panels, fallback and related links');
+// Exercise the same optional copy and fallbacks the two product templates render.
+const carFields = v3.slice(v3.indexOf("      if guide_preview == '1'"), v3.indexOf('      assign customer_review_image'));
+const carCopy = "{% liquid\n" + carFields + "\n%}{{ how_to_use_raw }}|{{ precautions_text }}|{{ guide_fields.box_contents.value | default: insidebox_subline | escape }}";
+const car = { product: { metafields: {
+  custom: { how_to_use: field('Original use'), precautions: field('Original caution') },
+  apgo_guide: { how_to_use: field('Sponge'), precautions: field('No screens'), box_contents: field('Bottle & sponge') }
+} } };
+const carText = preview => engine.parseAndRenderSync(carCopy, { ...car, guide_preview: preview });
+assert.equal(carText(''), 'Original use|Original caution|' + language.product.whats_included_subline);
+assert.equal(carText('1'), 'Sponge|No screens|Bottle &amp; sponge');
+delete car.product.metafields.apgo_guide.how_to_use;
+delete car.product.metafields.apgo_guide.precautions;
+assert.equal(carText('1'), 'Original use|Original caution|Bottle &amp; sponge');
+
+const specStart = household.indexOf('assign mf_spec_rows =');
+const specs = '{% liquid\n' + household.slice(specStart, household.indexOf('-%}', specStart)) + '%}';
+const reports = snippet('apgo-sgs-results').replace(/{% render 'apgo-richtext'.*?%}/g, 'Original explanation');
+const report = { report_image: 'report.jpg', test_name: field('pH Value'), test_result: field('6.4'), why_we_test: 'Old' };
+const householdData = {
+  product: { metafields: {
+    apgo: { spec_rows: field([{ key: field('pH Value'), value: field('Neutral (pH 7.0 ± 0.5)') }]) },
+    apgo_guide: { sgs_note: field('Specific sample <only>') }
+  } },
+  sgs_reports: [report, { test_name: field('No report image'), test_result: field('Unlinked') }]
+};
+const reportHTML = preview => engine.parseAndRenderSync(specs + reports, { ...householdData, guide_preview: preview });
+const sample = reportHTML('1');
+assert.match(sample, /Specific sample &lt;only&gt;/);
+assert.match(sample, /Product specifications[\s\S]*Neutral \(pH 7\.0 ± 0\.5\)/);
+assert.match(sample, /apgo-sgs-chips--reports[\s\S]*>6\.4<\/span>/);
+assert.doesNotMatch(sample, /Five complete|Coliform bacteria|Unlinked|Original explanation/);
+report.test_result = field('6.8');
+assert.match(reportHTML('1'), /apgo-sgs-chips--reports[\s\S]*>6\.8<\/span>/);
+assert.doesNotMatch(reportHTML(''), /Specific sample|apgo-sgs-chips--reports|7\.0/);
+delete householdData.product.metafields.apgo_guide.sgs_note;
+assert.equal(reportHTML('1'), reportHTML(''));
+console.log('PASS product guides: isolation, original descriptions, FAQs, related links, usage, box contents and SGS samples');
