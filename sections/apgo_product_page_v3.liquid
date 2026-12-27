@@ -687,6 +687,19 @@
     }
   }
 
+  @container apgo-pdp-tabs (max-width: 400px) {
+    .apgo-pdp-tablist[data-guide] {
+      gap: 2px;
+      justify-content: safe center;
+    }
+    .apgo-pdp-tablist[data-guide] .apgo-pdp-tab {
+      padding-inline: clamp(3px, 1.5cqi, 7px);
+      font-size: clamp(0.67rem, 3.42cqi, 0.78rem);
+      letter-spacing: 0.02em;
+      min-height: 44px;
+    }
+  }
+
   .apgo-pdp-tab[aria-selected="true"] {
     color: var(--primary-orange);
   }
@@ -5134,20 +5147,19 @@
         assign review_has_any = true
       endif
 
-      assign product_faq_list = product.metafields.custom.product_faq.value
-      if guide_preview == '1' and product.metafields.apgo_guide.faqs.value != blank
-        assign product_faq_list = nil
+      capture faq_cards
+        if guide_preview == '1'
+          render 'apgo-guide-faq', questions: product.metafields.apgo_guide.faqs.value, preview: true
+        endif
+      endcapture
+      if faq_cards == blank
+        capture faq_cards
+          render 'apgo-guide-faq', questions: product.metafields.custom.product_faq.value
+        endcapture
       endif
       assign faq_has_any = false
-      if product_faq_list != blank
-        for faq_entry in product_faq_list
-          assign faq_q = faq_entry.question.value | default: faq_entry.question | strip
-          assign faq_a = faq_entry.answer.value | default: faq_entry.answer | strip
-          if faq_q != blank and faq_a != blank
-            assign faq_has_any = true
-            break
-          endif
-        endfor
+      if faq_cards != blank
+        assign faq_has_any = true
       endif
 
       capture lead_content
@@ -5426,7 +5438,7 @@
     >
       <div class="apgo-pdp-tabs-inner">
         <div class="apgo-pdp-tablist-wrap">
-          <div class="apgo-pdp-tablist" role="tablist">
+          <div class="apgo-pdp-tablist" role="tablist"{% if guide_preview == '1' %} data-guide{% endif %}>
             {%- if desc_tab_has -%}
               <button
                 type="button"
@@ -5538,26 +5550,10 @@
               id="apgo-tab-panel-faq-{{ section.id }}"
               role="tabpanel"
               aria-labelledby="apgo-tab-faq-{{ section.id }}"
-              hidden
+              {% if first_tab_id != 'faq' %}hidden{% endif %}
             >
               <div class="apgo-pdp-faq-list">
-                {% for faq_entry in product_faq_list %}
-                  {% assign fq = faq_entry.question.value | default: faq_entry.question | strip %}
-                  {% assign fa = faq_entry.answer.value | default: faq_entry.answer | strip %}
-                  {% if fq != blank and fa != blank %}
-                    <details class="apgo-pdp-faq-card">
-                      <summary class="apgo-pdp-faq-summary">
-                        <span class="apgo-pdp-faq-q">{{ fq | escape }}</span>
-                        <span class="apgo-pdp-faq-chevron" aria-hidden="true">
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M6 9l6 6 6-6"/>
-                          </svg>
-                        </span>
-                      </summary>
-                      <div class="apgo-pdp-faq-a">{{ fa | escape | newline_to_br }}</div>
-                    </details>
-                  {% endif %}
-                {% endfor %}
+                {{ faq_cards }}
               </div>
             </div>
           {% endif %}
@@ -5603,6 +5599,15 @@
     </section>
     {%- endif -%}{%- comment -%} / first_tab_id != '' {%- endcomment -%}
 
+    {%- if guide_preview == '1' -%}
+      {%- capture guide_links -%}{%- render 'apgo-guide-links', product: product -%}{%- endcapture -%}
+      {%- if guide_links != blank -%}
+        <section class="apgo-related-mf" aria-labelledby="apgo-guide-links-title">
+          <div class="apgo-related-mf-inner">{{ guide_links }}</div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+
     {% liquid
       assign cs_mf = product.metafields.custom.construction_steps
       assign cs_steps = nil
@@ -5641,10 +5646,7 @@
     {% liquid
       assign rel_mf = product.metafields.custom.related_products
       assign rel_list = nil
-      if guide_preview == '1' and product.metafields.apgo_guide.links.value != blank
-        assign rel_mf = nil
-      endif
-      if rel_mf != blank
+      if guide_links == blank and rel_mf != blank
         assign rel_list = rel_mf.value
       endif
     %}

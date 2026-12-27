@@ -563,7 +563,7 @@
 
     {%- comment -%} Tabs {%- endcomment -%}
     <div class="apgo-mpdp-tabs-sticky" data-apgo-mtabs-sticky>
-      <div class="apgo-mpdp-tabs" role="tablist" data-apgo-mtabs>
+      <div class="apgo-mpdp-tabs" role="tablist" data-apgo-mtabs{% if guide_preview == '1' %} data-guide{% endif %}>
         <button type="button" class="apgo-mpdp-tab active" id="apgo-mtab-desc-{{ section.id }}" data-apgo-mtab="desc" role="tab" aria-controls="apgo-mpanel-desc-{{ section.id }}" aria-selected="true">Product Features</button>
         <button type="button" class="apgo-mpdp-tab" id="apgo-mtab-sgs-{{ section.id }}" data-apgo-mtab="sgs" role="tab" aria-controls="apgo-mpanel-sgs-{{ section.id }}" aria-selected="false" tabindex="-1">{{ 'products.apgo_v1s_plus.sgs_certification' | t }}</button>
         <button type="button" class="apgo-mpdp-tab" id="apgo-mtab-spec-{{ section.id }}" data-apgo-mtab="spec" role="tab" aria-controls="apgo-mpanel-spec-{{ section.id }}" aria-selected="false" tabindex="-1">{{ 'products.apgo_v1s_plus.details' | t }}</button>
@@ -889,6 +889,9 @@
     {%- comment -%} Tab panel: FAQ — prefer metafield, fallback to blocks {%- endcomment -%}
     {%- assign mf_faqs = product.metafields.apgo.faqs.value -%}
     <div class="apgo-mpdp-panel" id="apgo-mpanel-faq-{{ section.id }}" data-apgo-mpanel="faq" role="tabpanel" aria-labelledby="apgo-mtab-faq-{{ section.id }}">
+      {%- if guide_preview == '1' -%}
+        {%- render 'apgo-guide-faq', questions: product.metafields.apgo_guide.faqs.value, preview: true, light: true -%}
+      {%- endif -%}
       {%- if mf_faqs != blank and mf_faqs.size > 0 -%}
         {%- for entry in mf_faqs -%}
           <details class="apgo-mpdp-faq">
@@ -913,6 +916,10 @@
         {%- endfor -%}
       {%- endif -%}
     </div>
+
+    {%- if guide_preview == '1' -%}
+      {%- render 'apgo-guide-links', product: product, light: true -%}
+    {%- endif -%}
 
     {%- comment -%} Related products (horizontal scroll) {%- endcomment -%}
     {%- if section.settings.related_collection != blank -%}

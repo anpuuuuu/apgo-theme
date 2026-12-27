@@ -503,6 +503,19 @@
 }
 .apgo-mpdp-tab.active { color: var(--apgo-ink); border-bottom-color: var(--apgo-ink); }
 
+@media (max-width: 600px) {
+  .apgo-mpdp-tabs[data-guide] .apgo-mpdp-tab {
+    flex: 1 1 min-content;
+    min-width: min-content;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: clamp(11px, 3vw, 12px);
+    letter-spacing: 0;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
 .apgo-mpdp-panel { display: none; }
 .apgo-mpdp-panel.active { display: block; }
 

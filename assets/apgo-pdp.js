@@ -754,8 +754,9 @@
       t.addEventListener('click', function () { activate(t.getAttribute('data-apgo-mtab'), true); });
     });
 
-    // Default → first tab active if none is
-    if (!$$('[data-apgo-mtab].active', root).length) {
+    if (window.location.hash === '#product-faq' && $('#product-faq', root)) {
+      activate('faq', true);
+    } else if (!$$('[data-apgo-mtab].active', root).length) {
       activate(tabs[0].getAttribute('data-apgo-mtab'), false);
     } else {
       activate($('[data-apgo-mtab].active', root).getAttribute('data-apgo-mtab'), false);
