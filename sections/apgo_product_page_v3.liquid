@@ -5824,7 +5824,7 @@
               <div
   class="apgo-variant-option {% if variant == first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}"
   {% if variant.available %}
-    onclick="apgoSelectVariant(this, {{ variant.id }}, {{ variant.price | divided_by: 100.0 }}, '{{ variant.featured_media | image_url: width: 800 }}')"
+    onclick="apgoSelectVariant(this, {{ variant.id }}, {{ variant.price | divided_by: 100.0 }}, this.dataset.variantImage)"
   {% endif %}
   {% if variant.featured_media %}
     data-variant-image="{{ variant.featured_media | image_url: width: 800 }}"
@@ -5874,7 +5874,7 @@
                 <div
   class="apgo-variant-option {% if variant == first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}"
   {% if variant.available %}
-    onclick="apgoSelectVariant(this, {{ variant.id }}, {{ variant.price | divided_by: 100.0 }}, '{{ variant.featured_media | image_url: width: 800 }}')"
+    onclick="apgoSelectVariant(this, {{ variant.id }}, {{ variant.price | divided_by: 100.0 }}, this.dataset.variantImage)"
   {% endif %}
   {% if variant.featured_media %}
     data-variant-image="{{ variant.featured_media | image_url: width: 800 }}"
