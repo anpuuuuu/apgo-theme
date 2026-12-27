@@ -29,6 +29,11 @@
 </div>
 
 {% stylesheet %}
+  /* Let the browser keep the target anchored while the variant picker settles. */
+  html:has(#product-faq:target, #product-guide-links:target) {
+    scroll-behavior: auto;
+  }
+
   #product-guide,
   #oil-film-guide {
     scroll-margin-top: calc(var(--apgo-pdp-tabs-sticky-top, 110px) + 52px);
