@@ -8,6 +8,9 @@
 //   the cart (2026-12-03, window.apgoRememberPromotion).
 // - The exit event is not sent after 25+ idle minutes (it would open a GA4
 //   session with no source).
+// - GA4 never gets an event parameter named source / medium / campaign /
+//   term / content (2026-12-28): GA4 took homepage banner events'
+//   source: 'homepage' as the visit's source.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -129,6 +132,13 @@ async function run() {
     assert.equal(p.lastAttribute(), '11-11_deal01_banner');
   });
   p.clickHome();
+  check('首页 banner 事件送 GA4 时不带 source / medium 等参数（GA4 会把它当成访客来源，2026-12-28 修）', () => {
+    const home = p.ga.find((e) => e.name === 'apgo_homepage_campaign_click');
+    assert.ok(home, 'homepage click event missing');
+    assert.equal(home.params.apgo_source, 'homepage');
+    const leaked = p.ga.filter((e) => ['source', 'medium', 'campaign', 'term', 'content'].some((k) => k in e.params));
+    assert.deepEqual(leaked.map((e) => e.name), []);
+  });
   p.click(p.promo);
   check('多次点击：新的放最后、不重复', () => assert.equal(p.lastAttribute(), 'homepage_hero, 11-11_deal01_banner'));
   p.win.document.cookie = 'cart=tokB%3Fkey%3Dxyz';
