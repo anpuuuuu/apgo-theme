@@ -132,11 +132,15 @@
   // show the block they came from.
   window.apgoRememberPromotion = rememberPromotionClick;
 
-  // GA4 reads an event parameter called source / medium / campaign / term /
-  // content as where the visit came from, so homepage banner events used to
-  // turn ad visits into "homepage / (not set)". GA4 gets them as apgo_*;
-  // the Shopify event keeps the original names.
-  var GA_TRAFFIC_KEYS = ['source', 'medium', 'campaign', 'term', 'content'];
+  // GA4 reads these event parameters as where the visit came from: homepage
+  // events (source: 'homepage') turned ad visits into "homepage / (not set)",
+  // and every event page's campaign_id started a "(not set)" visit. GA4 gets
+  // them as apgo_*; the Shopify event keeps the original names.
+  var GA_TRAFFIC_KEYS = [
+    'source', 'medium', 'campaign', 'term', 'content', 'campaign_id',
+    'campaign_name', 'campaign_source', 'campaign_medium', 'campaign_term',
+    'campaign_content'
+  ];
 
   function gaEvent(name, payload) {
     var params = Object.assign({}, payload);

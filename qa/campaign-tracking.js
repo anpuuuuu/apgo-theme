@@ -9,8 +9,9 @@
 // - The exit event is not sent after 25+ idle minutes (it would open a GA4
 //   session with no source).
 // - GA4 never gets an event parameter named source / medium / campaign /
-//   term / content (2026-12-28): GA4 took homepage banner events'
-//   source: 'homepage' as the visit's source.
+//   term / content / campaign_id (2026-12-28): GA4 took homepage events'
+//   source: 'homepage' as the visit's source, and event pages'
+//   campaign_id started visits with source "(not set)".
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -132,12 +133,16 @@ async function run() {
     assert.equal(p.lastAttribute(), '11-11_deal01_banner');
   });
   p.clickHome();
-  check('首页 banner 事件送 GA4 时不带 source / medium 等参数（GA4 会把它当成访客来源，2026-12-28 修）', () => {
+  check('送 GA4 的事件不带 source / campaign_id 等来源参数（GA4 会把它当成访客来源，2026-12-28 修）', () => {
     const home = p.ga.find((e) => e.name === 'apgo_homepage_campaign_click');
     assert.ok(home, 'homepage click event missing');
     assert.equal(home.params.apgo_source, 'homepage');
-    const leaked = p.ga.filter((e) => ['source', 'medium', 'campaign', 'term', 'content'].some((k) => k in e.params));
+    assert.equal(home.params.apgo_campaign_id, 'homepage');
+    const reserved = ['source', 'medium', 'campaign', 'term', 'content', 'campaign_id', 'campaign_name',
+      'campaign_source', 'campaign_medium', 'campaign_term', 'campaign_content'];
+    const leaked = p.ga.filter((e) => reserved.some((k) => k in e.params));
     assert.deepEqual(leaked.map((e) => e.name), []);
+    assert.ok(p.ga.some((e) => e.params.apgo_campaign_id === '11-11'), 'event page campaign id kept as apgo_campaign_id');
   });
   p.click(p.promo);
   check('多次点击：新的放最后、不重复', () => assert.equal(p.lastAttribute(), 'homepage_hero, 11-11_deal01_banner'));
