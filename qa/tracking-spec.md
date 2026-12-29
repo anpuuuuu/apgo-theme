@@ -36,7 +36,7 @@
 | 名称 | 原因 |
 |---|---|
 | `source`、`medium`、`campaign`、`term`、`content`、`campaign_id`，以及 `campaign_` 开头的 | GA4 会把它当成访客来源，盖掉真正的广告来源（2026-12-28 查到：首页事件把约 4,100 次访问变成 homepage / (not set)） |
-| `page_location`、`page_referrer`、`page_title` | GA4 用它们算主机名称、页面和来源。主题只送路径的话，这些事件的主机名称会变成空白（2026-12-29 查到：活动页、首页事件 12 月有约 11 万笔主机名称空白）。让 gtag 自己带，不要自己送 |
+| `page_location`、`page_referrer`、`page_title` | GA4 用它们算主机名称、页面和来源。主题只送路径的话，这些事件的主机名称会变成空白（2026-12-29 查到：活动页、首页事件 12 月约 11.3 万笔主机名称空白，当天修好）。让 gtag 自己带；送 GA4 时 `apgo-campaign-tracking.js` 的 `GA_PAGE_KEYS` 会拿掉，来源页路径改名 `apgo_referrer_path` |
 | `currency`、`value`、`transaction_id`、`items` | 只给推荐的购物或推广事件用，自订事件不要用 |
 | `cid`、`uid`、`user_id`、`session_id`、`sid`、`gclid`、`dclid`、`customer_id` 等 | Google 保留的参数名 |
 | `_`、`ga_`、`google_`、`firebase_`、`gtag.` 开头 | Google 保留的前缀 |
@@ -102,7 +102,7 @@
 | `apgo_homepage_campaign_view` / `apgo_homepage_campaign_click` | `assets/apgo-campaign-tracking.js` | 首页 banner 看到／点击 | `apgo_campaign_id=homepage`、`promotion_id`、`slide_position` | 2026-11 |
 | `view_item_list` / `select_item` | 同上 | 首页、活动页商品列看到／点击 | `item_list_id`、`items[].item_id` | 2026-11 |
 | `apgo_home_card_cta_click`、`apgo_home_category_click` | 同上 | 首页商品卡按钮、分类 | `cta_type`、`section_id` | 2026-11 |
-| `apgo_campaign_view` | 同上 | 活动页打开 | `apgo_campaign_id`、`apgo_source`（从哪进来） | 2026-11 |
+| `apgo_campaign_view` | 同上 | 活动页打开 | `apgo_campaign_id`、`apgo_source`（从哪进来）、`apgo_referrer_path`（2026-12-29 起） | 2026-11 |
 | `apgo_campaign_3s` / `10s` / `30s` / `60s` | 同上 | 活动页停留到该秒数 | `apgo_campaign_id` | 2026-11 |
 | `apgo_campaign_section_view` | 同上 | 活动页区块看到 | `section_id`、`section_name`、`section_position` | 2026-11 |
 | `view_promotion` / `select_promotion` | 同上 | 活动页、首页 banner 看到／点击 | `promotion_id`、`creative_slot`、`items[].item_id` | 2026-11 |
@@ -137,3 +137,5 @@
 |---|---|---|
 | 2026-12-28 | 送 GA4 的 `source`、`campaign_id` 等改成 `apgo_source`、`apgo_campaign_id`（main 7f84a03、1031833） | 事件名没变，次数照接。之前那些访问的来源已被盖成 homepage / (not set)，GA4 里改不回来 |
 | 2026-12-29 | 新增 `apgo_pwp_view`、`apgo_pwp_scroll_start`、`apgo_pwp_scroll_end`、`apgo_pwp_add` | 新事件，从这天开始有数据 |
+| 2026-12-29 | 首页、活动页事件送 GA4 时不再带 `page_location`／`page_referrer`／`page_title`（gtag 自己带完整网址）；来源页路径改名 `apgo_referrer_path` | 事件名、次数照接。这天以前这些事件的主机名称是空白，看页面要用 page path，不要用主机名称筛选 |
+| 2026-12-29 | 删掉 Footer 的 `social_click`（旧写法、设定没开、从来没送出过）和它的两个设定 | 没有旧数据 |

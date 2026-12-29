@@ -12,6 +12,8 @@
 //   term / content / campaign_id (2026-12-28): GA4 took homepage events'
 //   source: 'homepage' as the visit's source, and event pages'
 //   campaign_id started visits with source "(not set)".
+// - GA4 copies carry no page_location / page_referrer / page_title of ours
+//   (2026-12-29): they were path only, so GA4 showed no hostname.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -143,6 +145,10 @@ async function run() {
     const leaked = p.ga.filter((e) => reserved.some((k) => k in e.params));
     assert.deepEqual(leaked.map((e) => e.name), []);
     assert.ok(p.ga.some((e) => e.params.apgo_campaign_id === '11-11'), 'event page campaign id kept as apgo_campaign_id');
+  });
+  check('送 GA4 的事件不带 page_location / page_referrer / page_title（让 gtag 自己带完整网址，主机名称才不会空白，2026-12-29 修）', () => {
+    const withPage = p.ga.filter((e) => ['page_location', 'page_referrer', 'page_title'].some((k) => k in e.params));
+    assert.deepEqual(withPage.map((e) => e.name), []);
   });
   p.click(p.promo);
   check('多次点击：新的放最后、不重复', () => assert.equal(p.lastAttribute(), 'homepage_hero, 11-11_deal01_banner'));

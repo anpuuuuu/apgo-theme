@@ -267,9 +267,7 @@
         "back_to_top_color": "#ffffff",
         "back_to_top_shadow": "#f084184d",
         "back_to_top_hover_shadow": "#f0841880",
-        "back_to_top_threshold": 300,
-        "enable_tracking": false,
-        "ga_tracking_id": ""
+        "back_to_top_threshold": 300
       }
     }
   },

@@ -659,24 +659,6 @@
     });
     {% endif %}
   
-    // 社群媒體連結點擊統計（可選）
-    {% if section.settings.enable_tracking %}
-    document.querySelectorAll('.apgo-social-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        const platform = e.currentTarget.getAttribute('title');
-        console.log(`Clicked on ${platform}`);
-        // 這裡可以加入 Google Analytics 或其他追蹤代碼
-        {% if section.settings.ga_tracking_id != blank %}
-        if (typeof gtag !== 'undefined') {
-          gtag('event', 'social_click', {
-            'event_category': 'engagement',
-            'event_label': platform
-          });
-        }
-        {% endif %}
-      });
-    });
-    {% endif %}
   </script>
   
   {% schema %}
@@ -1720,22 +1702,6 @@
         "step": 50,
         "unit": "px",
         "default": 300
-      },
-      {
-        "type": "header",
-        "content": "追蹤設定"
-      },
-      {
-        "type": "checkbox",
-        "id": "enable_tracking",
-        "label": "啟用點擊追蹤",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "ga_tracking_id",
-        "label": "Google Analytics ID",
-        "info": "輸入您的 GA 追蹤 ID (可選)"
       }
     ],
     "blocks": [

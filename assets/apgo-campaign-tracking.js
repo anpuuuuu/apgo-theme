@@ -142,6 +142,13 @@
     'campaign_content'
   ];
 
+  // GA4 fills page_location / page_referrer / page_title itself. Ours are
+  // path only (privacy filter), and sending them left these events without
+  // a hostname in GA4 (about 113,000 in December, found 2026-12-29). GA4
+  // gets the referrer path as apgo_referrer_path; the Shopify event keeps
+  // all three.
+  var GA_PAGE_KEYS = ['page_location', 'page_referrer', 'page_title'];
+
   function gaEvent(name, payload) {
     var params = Object.assign({}, payload);
     var eventName = name;
@@ -149,6 +156,10 @@
     GA_TRAFFIC_KEYS.forEach(function (key) {
       if (!(key in params)) return;
       params['apgo_' + key] = params[key];
+      delete params[key];
+    });
+    if (params.page_referrer) params.apgo_referrer_path = params.page_referrer;
+    GA_PAGE_KEYS.forEach(function (key) {
       delete params[key];
     });
 

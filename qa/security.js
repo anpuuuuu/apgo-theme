@@ -92,8 +92,13 @@ async function main() {
   assert.ok(campaign.ga.some(event => event.name === 'apgo_campaign_view'));
   noSensitive(campaign.ga);
   noSensitive(campaign.analytics);
-  assert.equal(campaign.ga[0].data.page_location, '/cart');
-  assert.equal(campaign.ga[0].data.page_referrer, '/account');
+  // GA4 gets no page_location / page_referrer of ours (it fills them itself,
+  // with the hostname); the Shopify event keeps them, path only.
+  assert.equal('page_location' in campaign.ga[0].data, false);
+  assert.equal('page_referrer' in campaign.ga[0].data, false);
+  assert.equal(campaign.ga[0].data.apgo_referrer_path, '/account');
+  assert.equal(campaign.analytics[0].data.page_location, '/cart');
+  assert.equal(campaign.analytics[0].data.page_referrer, '/account');
 
   const video = environment();
   const videoSource = read('snippets/apgo-inview-video.liquid').match(/\{% javascript %\}([\s\S]*?)\{% endjavascript %\}/)[1];
