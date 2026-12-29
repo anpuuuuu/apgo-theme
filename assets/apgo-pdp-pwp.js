@@ -18,6 +18,16 @@
  * Header count, toasts: window.apgoSyncCartUi / apgoShowCartToast /
  * apgoShowCartErrorToast from assets/apgo-cc-pdp-picker.js, with a plain
  * fallback if that script has not run.
+ *
+ * Tracking (2026-12-29, rules in qa/tracking-spec.md, offline test
+ * qa/pdp-pwp-tracking.js). Four events, each to GA4 and to Shopify customer
+ * events, through the theme's privacy filter:
+ * - apgo_pwp_view: half the area on screen for 1 second, once per page view;
+ * - apgo_pwp_scroll_start: the shopper moves the row sideways, once;
+ * - apgo_pwp_scroll_end: the last card is mostly in view, once;
+ * - apgo_pwp_add: each press of + Add, with its result.
+ * The scroll events only happen when the row is wider than the screen.
+ * add_to_cart itself still comes from Shopify's Google app.
  */
 (function () {
   var root = document.querySelector('[data-apgo-pdp-pwp]');
@@ -25,6 +35,105 @@
   var cards = Array.prototype.slice.call(root.querySelectorAll('[data-apgo-pwp-card]'));
   if (!cards.length) return;
   var busy = false;
+  var grid = root.querySelector('.apgo-pdp-pwp__grid');
+  var context = {
+    section_id: 'pdp_pwp',
+    section_name: 'PDP PWP',
+    product_id: root.getAttribute('data-product-id') || undefined,
+    product_handle: root.getAttribute('data-product-handle') || undefined,
+    market: root.getAttribute('data-market') || undefined,
+    cards_total: cards.length
+  };
+  var gaQueue = [];
+  var gaTimer = 0;
+  var gaTries = 0;
+
+  /* GA4 may load after this script: keep events until gtag exists (10s). */
+  function flushGa() {
+    gaTimer = 0;
+    if (typeof window.gtag !== 'function') {
+      gaTries += 1;
+      if (gaTries <= 20) gaTimer = setTimeout(flushGa, 500);
+      return;
+    }
+    gaQueue.splice(0).forEach(function (event) {
+      try { window.gtag('event', event.name, event.params); } catch (error) {}
+    });
+  }
+
+  function track(name, extra) {
+    var privacy = window.apgoTelemetryPrivacy;
+    if (!privacy) return;
+    var params = privacy.payload(Object.assign({}, context, extra));
+    try {
+      var analytics = window.Shopify && window.Shopify.analytics;
+      var sent = analytics && analytics.publish && analytics.publish(name, params);
+      if (sent && sent.catch) sent.catch(function () {});
+    } catch (error) {}
+    gaQueue.push({ name: name, params: params });
+    if (!gaTimer) flushGa();
+  }
+
+  function shareInView(el, box) {
+    var r = el.getBoundingClientRect();
+    if (!r.width) return 0;
+    return Math.max(0, Math.min(r.right, box.right) - Math.max(r.left, box.left)) / r.width;
+  }
+
+  function cardsInView() {
+    if (!grid) return cards.length;
+    var box = grid.getBoundingClientRect();
+    return cards.filter(function (card) { return shareInView(card, box) >= 0.6; }).length;
+  }
+
+  if ('IntersectionObserver' in window) {
+    var viewTimer = 0;
+    var watcher = new IntersectionObserver(function (entries) {
+      var seen = entries.some(function (e) { return e.isIntersecting && e.intersectionRatio >= 0.5; });
+      if (seen && !viewTimer) {
+        viewTimer = setTimeout(function () {
+          watcher.disconnect();
+          track('apgo_pwp_view', { cards_visible: cardsInView() });
+        }, 1000);
+      } else if (!seen && viewTimer) {
+        clearTimeout(viewTimer);
+        viewTimer = 0;
+      }
+    }, { threshold: [0, 0.5] });
+    watcher.observe(root);
+  }
+
+  if (grid) {
+    var method = '';
+    var startLeft = grid.scrollLeft;
+    var scrolled = false;
+    var reachedEnd = false;
+    var frame = 0;
+    var noteInput = function (kind) {
+      method = kind;
+      startLeft = grid.scrollLeft;
+    };
+    var checkScroll = function () {
+      frame = 0;
+      if (grid.scrollWidth - grid.clientWidth <= 8) return;
+      if (!scrolled && Math.abs(grid.scrollLeft - startLeft) > 4) {
+        scrolled = true;
+        track('apgo_pwp_scroll_start', { input_method: method || 'scroll' });
+      }
+      if (scrolled && !reachedEnd && shareInView(cards[cards.length - 1], grid.getBoundingClientRect()) >= 0.6) {
+        reachedEnd = true;
+        track('apgo_pwp_scroll_end', { input_method: method || 'scroll' });
+      }
+    };
+    grid.addEventListener('pointerdown', function (event) {
+      noteInput(event.pointerType === 'touch' ? 'swipe' : 'drag');
+    }, { passive: true });
+    grid.addEventListener('wheel', function () { noteInput('wheel'); }, { passive: true });
+    grid.addEventListener('keydown', function () { noteInput('keyboard'); });
+    grid.addEventListener('scroll', function () {
+      if (!frame) frame = window.requestAnimationFrame(checkScroll);
+    }, { passive: true });
+  }
 
   function readCart() {
     return fetch('/cart.js', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
@@ -147,6 +256,8 @@
     btn.setAttribute('aria-busy', 'true');
     var label = btn.textContent;
     btn.textContent = 'Adding…';
+    var result = 'error';
+    var itemProduct = card.getAttribute('data-item-product-id');
 
     readCart()
       .then(function (cart) {
@@ -173,16 +284,19 @@
       })
       .then(readCart)
       .then(function (cart) {
+        result = 'added';
         syncUi(cart);
         render(cart);
         toast(c.title, 'Added to cart · PWP');
       })
       .catch(function (error) {
         if (error && error.code === 'max') {
+          result = 'limit';
           errorToast('Limited to ' + error.max + ' per order.');
           return;
         }
         if (error && error.code === 'locked') {
+          result = 'locked';
           errorToast('Add the coating to your cart first.');
           return;
         }
@@ -196,6 +310,13 @@
       .then(function () {
         busy = false;
         btn.removeAttribute('aria-busy');
+        /* item_id in the Google app's format, so it matches add_to_cart. */
+        track('apgo_pwp_add', {
+          card_position: cards.indexOf(card) + 1,
+          item_id: itemProduct ? 'shopify_ZZ_' + itemProduct + '_' + c.id : undefined,
+          item_name: c.title,
+          result: result
+        });
       });
   });
 })();

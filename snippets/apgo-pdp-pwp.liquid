@@ -24,6 +24,10 @@
   Left out: an item the shopper's market can't buy (all_products is empty for
   it there), a block without an image for this market, or a missing option.
 
+  Tracking (assets/apgo-pdp-pwp.js, 2026-12-29): the section's product id,
+  handle and market, and each card's item product id, go with the
+  apgo_pwp_* events.
+
   Rendered right after snippets/apgo-pdp-banner.liquid at the end of
   .apgo-cc-pdp__buy-col (sections/apgo_product_page_v3.liquid). Script:
   assets/apgo-pdp-pwp.js.
@@ -128,6 +132,7 @@
       class="apgo-pdp-pwp__card"
       data-apgo-pwp-card
       data-variant-id="{{ apgo_pwp_variant.id }}"
+      data-item-product-id="{{ apgo_pwp_live.id }}"
       data-max="{{ apgo_pwp_max }}"
       data-title="{{ apgo_pwp_name | escape }}"
       data-needs="{{ apgo_pwp_needs }}"
@@ -172,7 +177,7 @@
   {%- endfor -%}
 {%- endcapture -%}
 {%- if apgo_pwp_count > 0 -%}
-  <section class="apgo-pdp-pwp" data-apgo-pdp-pwp aria-labelledby="ApgoPdpPwpTitle">
+  <section class="apgo-pdp-pwp" data-apgo-pdp-pwp data-product-id="{{ product.id }}" data-product-handle="{{ product.handle | escape }}" data-market="{{ apgo_pwp_market }}" aria-labelledby="ApgoPdpPwpTitle">
     <div class="apgo-pdp-pwp__head">
       <h2 class="apgo-pdp-pwp__title" id="ApgoPdpPwpTitle">{{ heading | default: 'Purchase with Purchase' | escape }}</h2>
       {%- if note != blank -%}

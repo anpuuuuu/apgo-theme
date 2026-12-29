@@ -30,6 +30,7 @@ jobs:
       - run: node qa/security.js
       - run: node qa/order-limits.js
       - run: node qa/campaign-tracking.js
+      - run: node qa/pdp-pwp-tracking.js
 
   secrets:
     name: Secrets (Gitleaks)

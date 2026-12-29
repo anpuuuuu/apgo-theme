@@ -53,7 +53,7 @@
 
 `.github/workflows/security.yml` 在 PR、main/staging 更新及手动运行时检查密钥（Gitleaks）、代码（Semgrep）、依赖（OSV-Scanner）及离线安全回归。工具版本、Action SHA、镜像 digest／二进制校验和固定；不继承部署凭证，也不自动修复或发布。PR 的密钥扫描检查新增提交；Semgrep 在 PR 和 main/staging 都检查完整代码，依赖扫描检查完整 lockfile。
 
-`node qa/security.js` 也会运行 `qa/semgrep-regression.js`：检查实际视频组件的消息目标域名、测试文件读取边界和购物车请求目标，不连接网站。CI 另运行 `qa/order-limits.js` 和 `qa/campaign-tracking.js`，检查最新的限购设定与活动追踪。20 条 Semgrep 告警（原有 16 条及 11/23 新增的 4 条）的逐条判断见 [semgrep-triage-20261108.md](semgrep-triage-20261108.md)；已确认的误报只在对应行标注精确规则 ID，不排除整个测试目录。
+`node qa/security.js` 也会运行 `qa/semgrep-regression.js`：检查实际视频组件的消息目标域名、测试文件读取边界和购物车请求目标，不连接网站。CI 另运行 `qa/order-limits.js`、`qa/campaign-tracking.js` 和 `qa/pdp-pwp-tracking.js`，检查最新的限购设定、活动追踪和商品页 PWP 追踪。20 条 Semgrep 告警（原有 16 条及 11/23 新增的 4 条）的逐条判断见 [semgrep-triage-20261108.md](semgrep-triage-20261108.md)；已确认的误报只在对应行标注精确规则 ID，不排除整个测试目录。
 
 密钥扫描报告删除匹配原文后才上传。报告保留 7 天。分支保护是否强制这些检查，由仓库管理员另外配置。
 
@@ -77,6 +77,7 @@
 | R16 | v3 商品页：alt 标 [MY]／[SG] 的图只在该市场出现，选规格跳到对的图（Paint Restorer、Oil Film × MY/SG） | 17aee83 | — |
 | R17 | v3 商品页 Variation 文字：选规格显示后台同位置的那段；中间有规格只在另一市场卖时，总表不列它 | 40f9d2d | — |
 | R18 | Year End 活动页：按 banner 和商品列的 Add to cart 后，购物车属性 `apgo_promo_clicked` 记下该区块（`…_add`），MY／SG。会被 Shopify 限流（429），一次只跑这一项 | 2026-12-03 | Year End 活动页下架 |
+| R19 | 商品页 PWP 卡片追踪（`assets/apgo-pdp-pwp.js`，`node qa/pdp-pwp-tracking.js`）：`apgo_pwp_view` 停 1 秒才送、每次浏览一次；`apgo_pwp_scroll_start`／`apgo_pwp_scroll_end` 只在能滑时送、各一次；`apgo_pwp_add` 带第几张卡、`shopify_ZZ_商品_规格`、结果；GA4 和 Shopify 自订事件内容一样，没有 GA4 来源字段；GA4 晚载入时会补送（本地，CI 也跑） | 2026-12-29 | — |
 | R13 | 实际购物车模块及 section morph：删除首行/中间行后保留其他商品；慢速与失败请求、同规格拆行、抽屉同步、减少动态效果 | 2026-10-31 | — |
 
 另外 `node qa/sg-checkout.js`：新加坡的清仓 Bundle 能走到结帐页（不下单），确认金额是 SGD、没有「无法配送」之类的讯息，而且看得到付款区块。新加坡的结帐转换被监控标成异常时，先跑这个。
