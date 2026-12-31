@@ -5,6 +5,7 @@
 //
 //   node qa/free-ship-variants.js
 //   THEME_ID=188964503706 node qa/free-ship-variants.js   (staging)
+//   COUNTRIES=SG SKIP_PDP=1 node qa/free-ship-variants.js   (fewer requests after a 429)
 const fs = require('fs');
 const path = require('path');
 const { url, THEME_ID, open, sleep, cart, cartPost, clearCart } = require('./lib');
@@ -18,9 +19,19 @@ const PAINT_FREE = 68487842627738; // 4th Anniversary Special Promotion (listed)
 const PAINT_PLAIN = 46971396391066; // Car Paint Restorer Bottle (not listed)
 // SG-only variants added to the AIOD rule and the list on 2026-12-16
 const SG_ONLY = [[68488736538778, /Oil Film/], [68504940740762, /Prewash|Iron|Bundle/i]];
+// Taken off free shipping by the owner (AIOD and the list), 2026-12-31
+const REMOVED = [68489429942426]; // APGO Car Interior Bundle — Interior Essential Set
 
 async function goto(page, p, params) {
-  const r = await page.goto(url(p, params), { waitUntil: 'load', timeout: 60000 });
+  let r;
+  try {
+    r = await page.goto(url(p, params), { waitUntil: 'load', timeout: 60000 });
+  } catch (e) {
+    // AIOD reloads /cart after a cart change, which can abort our navigation
+    if (!/ERR_ABORTED/.test(e.message)) throw e;
+    await sleep(3000);
+    r = await page.goto(url(p, params), { waitUntil: 'load', timeout: 60000 });
+  }
   await sleep(1500);
   const body = await page.content();
   if (r.status() === 429 || /Verifying your connection/i.test(body)) throw new Error('rate limited / bot check — stop');
@@ -34,7 +45,7 @@ async function run() {
   const errors = [];
   page.on('pageerror', (e) => { if (!/tiktok|facebook|google/i.test(e.message)) errors.push(e.message); }); // blocked trackers are expected
   try {
-    for (const country of ['MY', 'SG']) {
+    for (const country of (process.env.COUNTRIES || 'MY,SG').split(',')) {
       console.log(`\n== ${country}`);
 
       // 1. Event page cards
@@ -49,8 +60,10 @@ async function run() {
       for (const c of cards) ok(c.free === listed(c.vid), `card ${c.title} [${c.vid}] free=${c.free}${c.color ? ' ' + c.color : ''}`);
 
       // 2. v3 product page: no free-shipping line (owner had it taken off, 2026-12-12)
-      await goto(page, PAINT, { country, variant: PAINT_FREE });
-      ok(!(await page.$('[data-apgo-cc-free-ship]')), 'PDP: no free-shipping line under the price');
+      if (!process.env.SKIP_PDP) {
+        await goto(page, PAINT, { country, variant: PAINT_FREE });
+        ok(!(await page.$('[data-apgo-cc-free-ship]')), 'PDP: no free-shipping line under the price');
+      }
 
       // 3. Cart
       await clearCart(page);
@@ -67,6 +80,14 @@ async function run() {
       ok(/Paint Restorer/.test(t2 || ''), `cart + listed variant: JS title = ${t2}`);
       const m = txt2.match(/[^.!]{0,40}free shipping with[^.!]{0,50}/i);
       ok(!!m, `cart + listed variant: server text "${m ? m[0].trim() : ''}"`);
+      for (const vid of REMOVED) {
+        await clearCart(page);
+        await cartPost(page, '/cart/add.js', { items: [{ id: vid, quantity: 1 }] });
+        await goto(page, '/cart', { country });
+        const t = await page.evaluate(async () => window.apgoFreeShippingTitle ? window.apgoFreeShippingTitle(await (await fetch('/cart.js')).json()) : 'NO_FN');
+        const txt = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+        ok(!listed(vid) && t === null && !/free shipping with/i.test(txt), `cart, removed variant ${vid} only: JS title = ${t}, no "free shipping with"`);
+      }
       if (country === 'SG') {
         for (const [vid, re] of SG_ONLY) {
           await clearCart(page);
