@@ -1,0 +1,67 @@
+{%- doc -%}
+  "Last few hours" label above the price on v3 product pages (2026-12-31,
+  first for the 4th Anniversary Appreciation Bundle). Fixed text, not a
+  countdown: it shows the same words until the product is taken off the list.
+
+  Shows only on the products picked in Theme settings > APGO — Urgency label;
+  the text is set there too. Red pill with a blinking dot and a pulse ring;
+  both stop when the device asks for less motion.
+
+  Rendered at the top of the price card in sections/apgo_product_page_v3.liquid.
+
+  @param {product} product - Current product.
+{%- enddoc -%}
+{%- liquid
+  assign apgo_urg_on = false
+  for apgo_urg_p in settings.apgo_urgency_products
+    if apgo_urg_p.id == product.id
+      assign apgo_urg_on = true
+      break
+    endif
+  endfor
+-%}
+{%- if apgo_urg_on -%}
+  <p class="apgo-pdp-urgency">
+    <span class="apgo-pdp-urgency__dot" aria-hidden="true"></span>
+    {{- settings.apgo_urgency_text | default: 'LAST FEW HOURS' | escape -}}
+  </p>
+  <style>
+    .apgo-pdp-urgency {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      max-width: 100%;
+      margin: 0 0 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e5322d;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: apgo-urgency-ring 1.4s ease-out infinite;
+    }
+    .apgo-pdp-urgency__dot {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      animation: apgo-urgency-blink 1s steps(2) infinite;
+    }
+    @keyframes apgo-urgency-ring {
+      0% { box-shadow: 0 0 0 0 rgba(229, 50, 45, 0.55); }
+      100% { box-shadow: 0 0 0 10px rgba(229, 50, 45, 0); }
+    }
+    @keyframes apgo-urgency-blink {
+      50% { opacity: 0.25; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .apgo-pdp-urgency,
+      .apgo-pdp-urgency__dot { animation: none; }
+    }
+  </style>
+{%- endif -%}

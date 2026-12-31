@@ -4623,6 +4623,7 @@
         market's currency via Intl.NumberFormat.
       {%- endcomment -%}
       <div class="apgo-cc-pdp__price-card{% if on_sale %} apgo-cc-pdp__price-card--sale{% endif %}">
+        {%- render 'apgo-pdp-urgency', product: product -%}
         {%- if on_sale -%}
           {%- comment -%}
             Deal countdown design:

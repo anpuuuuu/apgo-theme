@@ -9,6 +9,10 @@
  */
 {
   "current": {
+    "apgo_urgency_products": [
+      "apgo-4th-anniversary-appreciation-bundle"
+    ],
+    "apgo_urgency_text": "LAST FEW HOURS",
     "apgo_gwp_enabled": false,
     "apgo_cart_gift_enabled": false,
     "apgo_cart_gift_triggers": [

@@ -399,6 +399,27 @@
     ]
   },
   {
+    "name": "APGO — Urgency label",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Red \"last few hours\" label with a blinking dot above the price on the picked product pages. Fixed text, not a countdown: remove the product here when the offer ends."
+      },
+      {
+        "type": "product_list",
+        "id": "apgo_urgency_products",
+        "label": "Show on these products",
+        "limit": 20
+      },
+      {
+        "type": "text",
+        "id": "apgo_urgency_text",
+        "label": "Text",
+        "default": "LAST FEW HOURS"
+      }
+    ]
+  },
+  {
     "name": "APGO - Product guides",
     "settings": [
       {
